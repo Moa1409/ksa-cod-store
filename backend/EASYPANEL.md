@@ -8,13 +8,13 @@
 | Build path | `/` |
 
 ## Checkout stuck / old build ID?
-Live `/health` must show `build: health-fast-2026-08-09` (or newer).
+Live `/health` must show `build: fix-orders-view-2026-08-09` (or newer).
 
 If it shows an older build id, EasyPanel reused a **cached Docker image**.
 
-1. EasyPanel → **backend** → set env `CACHEBUST=health-fast-2026-08-09`
+1. EasyPanel → **backend** → set env `CACHEBUST=fix-orders-view-2026-08-09`
 2. Click **Deploy** — wait for new image
-3. Confirm https://api.lamsaglow.shop/health shows `"build":"health-fast-2026-08-09"`
+3. Confirm https://api.lamsaglow.shop/health shows `"build":"fix-orders-view-2026-08-09"`
 
 `0550000000` skips MaxMind entirely after this deploy (any IP).
 
@@ -30,6 +30,18 @@ it into Docker/EasyPanel health checks.
 
 After deploying `CACHEBUST=health-fast-2026-08-09`, the backend dot should turn green
 within ~1 minute of the container starting.
+
+## Second root cause (2026-08-09): migration 0004 crash loop
+Alembic migration `0004_order_number_sku_length` tried to widen `orders.order_number`
+from VARCHAR(32) to VARCHAR(64). Production has a manual convenience view
+`orders_list` (see `scripts/create_orders_list_view.sql`) whose rule depends on that
+column, so Postgres refused with `cannot alter type of a column used by a view or
+rule`. `docker-entrypoint.sh` treats a failed migration as fatal → the container
+exited every ~15-30s in an endless restart loop (visible as 5+ short-lived
+`lamsaglow_backend.1.*` containers in `docker ps -a`) → Cloudflare 502 "Host Error".
+
+**Fixed:** migration 0004 now drops `orders_list` before the ALTER COLUMN and
+recreates it right after. Safe even if the view doesn't exist in an environment.
 
 ## Service settings
 | Field | Value |
