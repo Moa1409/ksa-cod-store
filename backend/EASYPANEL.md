@@ -8,15 +8,28 @@
 | Build path | `/` |
 
 ## Checkout stuck / old build ID?
-Live `/health` must show `build: tiktok-capi-2026-08-06` (or newer).
+Live `/health` must show `build: health-fast-2026-08-09` (or newer).
 
 If it shows an older build id, EasyPanel reused a **cached Docker image**.
 
-1. EasyPanel → **backend** → set env `CACHEBUST=tiktok-capi-2026-08-06`
+1. EasyPanel → **backend** → set env `CACHEBUST=health-fast-2026-08-09`
 2. Click **Deploy** — wait for new image
-3. Confirm https://api.lamsaglow.shop/health shows `"build":"tiktok-capi-2026-08-06"`
+3. Confirm https://api.lamsaglow.shop/health shows `"build":"health-fast-2026-08-09"`
 
 `0550000000` skips MaxMind entirely after this deploy (any IP).
+
+## Backend stuck "yellow" / container restarting in a loop
+**Root cause found:** `/health` used to call the Google Sheet webhook **synchronously**
+(up to 12s) on every check, but Docker's `HEALTHCHECK` only allows 5s. If the Apps
+Script was slow even once, Docker marked the container unhealthy → EasyPanel showed
+**yellow** and kept restarting it → `api.lamsaglow.shop` returned 502.
+
+**Fixed:** `/health` is now DB-only (fast, no outbound calls). The sheet ping moved to
+a separate `GET /health/sheet` — call that manually to check Google Sheets, never wire
+it into Docker/EasyPanel health checks.
+
+After deploying `CACHEBUST=health-fast-2026-08-09`, the backend dot should turn green
+within ~1 minute of the container starting.
 
 ## Service settings
 | Field | Value |

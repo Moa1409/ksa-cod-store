@@ -11,7 +11,7 @@ from app.services.sheets import ping_sheet_webhook
 
 router = APIRouter()
 
-BUILD_ID = "tiktok-capi-2026-08-06"
+BUILD_ID = "health-fast-2026-08-09"
 
 
 @router.get("/")
@@ -21,6 +21,8 @@ def root() -> dict:
 
 @router.get("/health")
 def health(db: Session = Depends(get_db)) -> dict:
+    """Fast liveness/readiness check — Docker HEALTHCHECK hits this every 30s
+    with a 5s timeout. Never make outbound network calls here (see /health/sheet)."""
     db_ok = "ok"
     tables = 0
     try:
@@ -47,5 +49,11 @@ def health(db: Session = Depends(get_db)) -> dict:
         "require_ksa": settings.MAXMIND_REQUIRE_KSA,
         "sheet_webhook": "configured" if settings.GOOGLE_SHEET_WEBHOOK_URL else "missing",
         "sheet_secret": "configured" if settings.SHEET_SHARED_SECRET else "missing",
-        "sheet_ping": ping_sheet_webhook(),
     }
+
+
+@router.get("/health/sheet")
+def health_sheet() -> dict:
+    """Slow diagnostic — actually pings the Google Apps Script webhook.
+    Call manually; never wire this into Docker/EasyPanel healthchecks."""
+    return {"sheet_ping": ping_sheet_webhook()}

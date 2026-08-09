@@ -2,7 +2,7 @@
 set -eu
 
 echo "=== Lamsa Glow API startup ==="
-echo "Build target: tiktok-capi-2026-08-06"
+echo "Build target: health-fast-2026-08-09"
 
 # If alembic_version was manually seeded with BOTH 0001 and 0002 rows,
 # Alembic fails with "overlaps". Keep a single head revision.

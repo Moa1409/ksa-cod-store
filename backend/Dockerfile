@@ -14,7 +14,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # EasyPanel "Deploy" can reuse a cached image. Bump CACHEBUST to force a real rebuild.
-ARG CACHEBUST=tiktok-capi-2026-08-06
+ARG CACHEBUST=health-fast-2026-08-09
 RUN echo "cachebust=$CACHEBUST"
 
 COPY . .
@@ -22,7 +22,7 @@ RUN sed -i 's/\r$//' docker-entrypoint.sh && chmod +x docker-entrypoint.sh
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=5 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=5 \
   CMD curl -fsS http://localhost:8000/health || exit 1
 
 ENTRYPOINT ["sh", "docker-entrypoint.sh"]
