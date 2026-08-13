@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 from app.core.config import settings
-from app.services.capi.common import TIKTOK_EVENTS, ConversionEvent, post_json
+from app.services.capi.common import TIKTOK_EVENTS, ConversionEvent, log_result, post_json
 from app.services.hashing import hash_phone_tiktok, sha256_norm
 
 log = logging.getLogger(__name__)
@@ -33,6 +33,7 @@ def send(ev: ConversionEvent) -> dict:
     if ev.value is not None:
         properties["value"] = ev.value
     if ev.contents:
+        properties["content_type"] = "product"
         properties["contents"] = [
             {
                 "content_id": c["id"],
@@ -65,6 +66,5 @@ def send(ev: ConversionEvent) -> dict:
     result = post_json(
         ENDPOINT, payload, headers={"Access-Token": settings.TIKTOK_CAPI_TOKEN}
     )
-    if not result.get("ok"):
-        log.error("tiktok capi failed: %s", result)
+    log_result("tiktok", ev, result)
     return result

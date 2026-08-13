@@ -8,13 +8,13 @@
 | Build path | `/` |
 
 ## Checkout stuck / old build ID?
-Live `/health` must show `build: fix-orders-view-2026-08-09` (or newer).
+Live `/health` must show `build: capi-payloads-2026-08-12` (or newer).
 
 If it shows an older build id, EasyPanel reused a **cached Docker image**.
 
-1. EasyPanel → **backend** → set env `CACHEBUST=fix-orders-view-2026-08-09`
+1. EasyPanel → **backend** → set env `CACHEBUST=capi-payloads-2026-08-12`
 2. Click **Deploy** — wait for new image
-3. Confirm https://api.lamsaglow.shop/health shows `"build":"fix-orders-view-2026-08-09"`
+3. Confirm https://api.lamsaglow.shop/health shows `"build":"capi-payloads-2026-08-12"`
 
 `0550000000` skips MaxMind entirely after this deploy (any IP).
 
@@ -42,6 +42,21 @@ exited every ~15-30s in an endless restart loop (visible as 5+ short-lived
 
 **Fixed:** migration 0004 now drops `orders_list` before the ALTER COLUMN and
 recreates it right after. Safe even if the view doesn't exist in an environment.
+
+## Viewing CAPI logs
+Every Meta/TikTok/Snap Conversions API call logs one line (no PII — only masked/
+hashed values ever leave the browser, and logs never print raw phone numbers):
+```
+capi dispatch start event=Purchase event_id=purchase_LG-...
+capi meta ok event=Purchase event_id=purchase_LG-... status=200
+capi tiktok ok event=Purchase event_id=purchase_LG-... status=200
+capi snap ok event=Purchase event_id=purchase_LG-... status=200
+capi dispatch done event=Purchase event_id=purchase_LG-... [meta=ok, tiktok=ok, snap=ok]
+```
+Tail them with `docker logs <backend_container_id> --tail 200 -f` (find the container
+via `docker ps --filter name=lamsaglow_backend`). Failures log the full response body
+at ERROR level (`capi <platform> FAILED ... body=...`) so you can see exactly why
+Meta/TikTok/Snap rejected an event.
 
 ## Service settings
 | Field | Value |

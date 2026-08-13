@@ -79,7 +79,12 @@ export function CheckoutModal() {
     setTouched(true);
     if (!canSubmit) return;
     eventIdRef.current = newEventId();
-    track("InitiateCheckout", { value: subtotal, num_items: count });
+    track(
+      "InitiateCheckout",
+      { value: subtotal, num_items: count },
+      eventIdRef.current,
+      { phone, firstName: name.trim().split(" ")[0] },
+    );
     if (upsellProduct) {
       setSeconds(UPSELL_SECONDS);
       setStage("upsell");
@@ -115,7 +120,12 @@ export function CheckoutModal() {
       if (upsell && upsellProduct) {
         contents.push({ id: upsellProduct.slug, quantity: 1, price: UPSELL_PRICE, name: upsellProduct.name });
       }
-      track("Purchase", { value: total, num_items: count + (upsell ? 1 : 0), contents }, eventId);
+      track(
+        "Purchase",
+        { value: total, num_items: count + (upsell ? 1 : 0), contents },
+        eventId,
+        { phone, firstName: name.trim().split(" ")[0] },
+      );
 
       saveLastOrder({
         order_number: res.order_number,

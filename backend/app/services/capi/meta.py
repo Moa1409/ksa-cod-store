@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 from app.core.config import settings
-from app.services.capi.common import META_EVENTS, ConversionEvent, post_json
+from app.services.capi.common import META_EVENTS, ConversionEvent, log_result, post_json
 from app.services.hashing import hash_phone_meta_snap, sha256_norm
 
 log = logging.getLogger(__name__)
@@ -66,6 +66,5 @@ def send(ev: ConversionEvent) -> dict:
         f"/{settings.META_PIXEL_ID}/events?access_token={settings.META_CAPI_TOKEN}"
     )
     result = post_json(url, payload)
-    if not result.get("ok"):
-        log.error("meta capi failed: %s", result)
+    log_result("meta", ev, result)
     return result

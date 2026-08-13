@@ -59,7 +59,7 @@ class Settings(BaseSettings):
     META_PIXEL_ID: str | None = None
     META_CAPI_TOKEN: str | None = None
     META_TEST_EVENT_CODE: str | None = None
-    META_API_VERSION: str = "v21.0"
+    META_API_VERSION: str = "v26.0"
 
     TIKTOK_PIXEL_ID: str | None = None
     TIKTOK_CAPI_TOKEN: str | None = None

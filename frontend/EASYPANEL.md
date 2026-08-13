@@ -32,7 +32,7 @@ NEXT_PUBLIC_ENABLE_PIXELS=true
 NEXT_PUBLIC_META_PIXEL_ID=
 NEXT_PUBLIC_TIKTOK_PIXEL_ID=D9QCPGRC77U97D5QCMK0
 NEXT_PUBLIC_SNAP_PIXEL_ID=df328e90-b942-4e26-8b36-1e90da17865b
-CACHEBUST=tiktok-before-2026-08-06
+CACHEBUST=capi-payloads-2026-08-12
 ```
 
 Runtime:
@@ -48,7 +48,7 @@ API_URL=https://api.lamsaglow.shop
 2. Paste the env block above **exactly** (clear wrong Meta ID / tokens).
 3. Keep **Build cache ON** — click normal **Deploy** (not Force Rebuild).
 4. Wait until **Running**.
-5. Open `https://lamsaglow.shop/DEPLOY_STAMP.txt` → must say `tiktok-before-2026-08-06`.
+5. Open `https://lamsaglow.shop/DEPLOY_STAMP.txt` → must say `capi-payloads-2026-08-12`.
 6. Test Pixel Helper with **ad-block / VPN OFF**.
 7. Hard-refresh (`Ctrl+Shift+R`) or use a private window.
 

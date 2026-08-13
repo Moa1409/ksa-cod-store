@@ -43,6 +43,23 @@ def post_json(url: str, payload: dict, headers: dict | None = None) -> dict:
     return {"ok": ok, "status": resp.status_code, "body": body}
 
 
+def log_result(platform: str, ev: "ConversionEvent", result: dict) -> None:
+    """One consistent INFO/ERROR line per CAPI call — no PII, safe to grep in prod."""
+    status = result.get("status")
+    if result.get("ok"):
+        log.info(
+            "capi %s ok event=%s event_id=%s status=%s",
+            platform, ev.event_name, ev.event_id, status,
+        )
+    elif result.get("skipped"):
+        log.info("capi %s skipped event=%s reason=%s", platform, ev.event_name, result["skipped"])
+    else:
+        log.error(
+            "capi %s FAILED event=%s event_id=%s status=%s body=%s",
+            platform, ev.event_name, ev.event_id, status, result.get("body"),
+        )
+
+
 # canonical -> platform specific event names
 META_EVENTS = {
     "PageView": "PageView",

@@ -11,7 +11,7 @@ from app.services.sheets import ping_sheet_webhook
 
 router = APIRouter()
 
-BUILD_ID = "fix-orders-view-2026-08-09"
+BUILD_ID = "capi-payloads-2026-08-12"
 
 
 @router.get("/")

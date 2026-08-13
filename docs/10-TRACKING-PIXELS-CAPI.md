@@ -12,11 +12,12 @@ Goal: **maximize match quality & event coverage** for paid social (TikTok, Snapc
 
 ## Phone / identifier normalization
 KSA mobile canonical = `9665XXXXXXXX` (12 digits, country code 966, no `+`, no leading 0).
-| Platform | Web pixel phone | CAPI phone (before hashing) |
+| Platform | Web pixel phone (raw, network hashes it) | CAPI phone (server hashes before sending) |
 |---|---|---|
-| **Meta** | not sent (auto from form is optional) | `9665XXXXXXXX` (digits only, **no +**) then SHA-256 |
-| **TikTok** | raw as typed (optional) | **E.164 with `+`** → `+9665XXXXXXXX` then SHA-256 |
-| **Snapchat** | not required | `9665XXXXXXXX` (no +) then SHA-256 |
+| **Meta** | `fbq('init', ID, {ph: '9665XXXXXXXX'})` — no `+` | `9665XXXXXXXX` (digits only, **no +**) then SHA-256 |
+| **TikTok** | `ttq.identify({phone_number: '+9665XXXXXXXX'})` — **E.164 with `+`** | **E.164 with `+`** → `+9665XXXXXXXX` then SHA-256 |
+| **Snapchat** | `snaptr('init', ID, {user_phone_number: '9665XXXXXXXX'})` — no `+` | `9665XXXXXXXX` (no +) then SHA-256 |
+> Sent as soon as the checkout form has a valid phone (InitiateCheckout + Purchase). Implemented in `frontend/src/lib/tracking.ts#identify()`, called from `CheckoutModal.tsx`.
 > Confirmed: **TikTok wants the leading `+` (E.164) before hashing**; Meta & Snap want **no `+`**. Email (if ever collected): lowercase+trim then SHA-256 for all. `external_id` = a stable per-user id (e.g. a random UUID stored in localStorage) hashed for CAPI, raw for web.
 
 ## Event map (funnel → event names)
@@ -32,7 +33,7 @@ KSA mobile canonical = `9665XXXXXXXX` (12 digits, country code 966, no `+`, no l
 > TikTok alt: some COD advertisers optimize for `PlaceAnOrder` instead of `CompletePayment`. Keep the event name in one config constant so it's swappable.
 
 ## Shared `event_id` strategy
-- Upper-funnel (ViewContent/AddToCart/InitiateCheckout): generate a UUID per fire; if you also relay via `/api/events`, pass that UUID so web+server dedup.
+- Upper-funnel (ViewContent/AddToCart/InitiateCheckout): `track()` generates the event_id, fires the pixel, and auto-relays to `POST /api/events` (Next.js proxy → backend `/api/events`, dispatched via `BackgroundTasks` so the fetch returns instantly) with the **same** event_id — 2-way dedup, no extra call sites needed.
 - **Purchase:** `event_id = "purchase_" + order_number` (or the order UUID). Frontend uses it for the web Purchase; frontend sends it to `/api/orders`; backend uses the **same** id for all CAPI Purchase calls. → perfect 3-way dedup.
 
 ## Value / contents payload (shared shape)

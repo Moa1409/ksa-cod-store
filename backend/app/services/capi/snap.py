@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 from app.core.config import settings
-from app.services.capi.common import SNAP_EVENTS, ConversionEvent, post_json
+from app.services.capi.common import SNAP_EVENTS, ConversionEvent, log_result, post_json
 from app.services.hashing import hash_phone_meta_snap
 
 log = logging.getLogger(__name__)
@@ -28,7 +28,12 @@ def send(ev: ConversionEvent) -> dict:
     if ev.value is not None:
         custom_data["value"] = ev.value
     if ev.contents:
+        custom_data["content_type"] = "product"
         custom_data["content_ids"] = [c["id"] for c in ev.contents]
+        custom_data["contents"] = [
+            {"id": c["id"], "quantity": c.get("quantity", 1), "item_price": c.get("price")}
+            for c in ev.contents
+        ]
         custom_data["num_items"] = ev.num_items
     if ev.order_id:
         custom_data["order_id"] = ev.order_id
@@ -49,6 +54,5 @@ def send(ev: ConversionEvent) -> dict:
         f"/events?access_token={settings.SNAP_CAPI_TOKEN}"
     )
     result = post_json(url, {"data": [data]})
-    if not result.get("ok"):
-        log.error("snap capi failed: %s", result)
+    log_result("snap", ev, result)
     return result
