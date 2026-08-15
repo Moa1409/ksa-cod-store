@@ -92,7 +92,7 @@ ENABLE_CAPI=true
 CACHEBUST=tiktok-capi-2026-08-06
 
 # TikTok Events API
-TIKTOK_PIXEL_ID=D9QCPGRC77U97D5QCMK0
+TIKTOK_PIXEL_ID=D9UUFD3C77UAAA42S38G
 TIKTOK_CAPI_TOKEN=paste-access-token-from-TikTok-Events-Manager
 
 # Snapchat Conversions API
