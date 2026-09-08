@@ -42,10 +42,12 @@ def _sheet_line_groups(items: list[dict]) -> tuple[str, str, str]:
 def build_sheet_payload(order: Order) -> dict:
     """Payload for Google Apps Script — matches Orders Lamsa Store columns.
 
-    Columns: date, order, country, name, phone, product, sku, quantity,
+    Columns: date, order, country, name, phone, product, URL, sku, quantity,
     totalprice, currency, status (status left empty for the confirmation team).
     Multi-item fields use slash separators: product1/product2, sku1/sku2, qty1/qty2.
     Phone is canonical 9665XXXXXXXX (no +).
+    URL is the first page (with UTM/ad-click params) the customer landed on —
+    used to identify which ad platform/campaign the order came from.
     """
     line_items = order.items_as_dicts()
     product, sku, quantity = _sheet_line_groups(line_items)
@@ -59,6 +61,7 @@ def build_sheet_payload(order: Order) -> dict:
             "name": order.customer_name.strip(),
             "phone": phone,
             "product": product,
+            "url": order.first_landing_url or order.landing_url or "",
             "sku": sku,
             "quantity": quantity,
             "totalprice": float(order.total),

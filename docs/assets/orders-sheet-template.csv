@@ -1,1 +1,1 @@
-date,order,country,name,phone,product,sku,quantity,totalprice,currency,status
+date,order,country,name,phone,product,URL,sku,quantity,totalprice,currency,status

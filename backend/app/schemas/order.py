@@ -19,6 +19,10 @@ class AttributionIn(BaseModel):
     ttp: str | None = None
     sc_click_id: str | None = None
     landing_url: str | None = None
+    # First page (with full query params — utm_*, fbclid, ttclid, gclid…) the
+    # visitor landed on, captured client-side on first page load and kept
+    # through the session. Used to identify the ad platform / campaign.
+    first_landing_url: str | None = None
     user_agent: str | None = None
     utm: dict | None = None
 

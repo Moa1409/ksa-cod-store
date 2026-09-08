@@ -45,6 +45,7 @@ def test_build_sheet_payload_multi_product():
         total=329.0,
         currency="SAR",
         created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
+        first_landing_url="https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123",
     )
     payload = build_sheet_payload(order)
     row = payload["order"]
@@ -69,6 +70,35 @@ def test_build_sheet_payload_multi_product():
     assert row["totalprice"] == 329.0
     assert row["currency"] == "SAR"
     assert row["status"] == ""
+    assert row["url"] == (
+        "https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123"
+    )
+
+
+def test_build_sheet_payload_url_falls_back_to_landing_url():
+    order = Order(
+        order_number="lam-KCM7429-20260501-c3d4",
+        customer_name="Nour",
+        phone="966504752333",
+        phone_e164="+966504752333",
+        city="جدة",
+        items=[
+            {
+                "slug": "keratin-collagen-mask",
+                "name": product_name("keratin-collagen-mask"),
+                "qty": 1,
+                "unit_price": 219.0,
+            },
+        ],
+        num_items=1,
+        total=219.0,
+        currency="SAR",
+        created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
+        landing_url="https://lamsaglow.shop/checkout",
+        first_landing_url=None,
+    )
+    payload = build_sheet_payload(order)
+    assert payload["order"]["url"] == "https://lamsaglow.shop/checkout"
 
 
 def test_catalog_skus_are_set():

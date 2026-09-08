@@ -269,6 +269,7 @@ def _create_order(
             client_ip=ip,
             user_agent=(attr.user_agent if attr else None) or user_agent(request),
             landing_url=attr.landing_url if attr else None,
+            first_landing_url=attr.first_landing_url if attr else None,
             utm=attr.utm if attr else None,
             geo_country=geo_country,
             geo_allowed=geo_allowed,

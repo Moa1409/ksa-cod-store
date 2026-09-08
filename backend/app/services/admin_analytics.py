@@ -315,6 +315,7 @@ def serialize_order(order: Order, *, detail: bool = True) -> dict[str, Any]:
             {
                 "notes": order.notes,
                 "landing_url": order.landing_url,
+                "first_landing_url": order.first_landing_url,
                 "utm": order.utm,
                 "client_ip": order.client_ip,
                 "capi_result": order.capi_result,

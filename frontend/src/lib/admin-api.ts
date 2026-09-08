@@ -92,6 +92,7 @@ export type AdminOrder = {
   sheet_synced: boolean;
   notes?: string | null;
   landing_url?: string | null;
+  first_landing_url?: string | null;
   utm?: Record<string, string> | null;
   client_ip?: string | null;
   geo: {

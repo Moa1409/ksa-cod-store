@@ -13,6 +13,12 @@
  * 6) After ANY script edit: Manage deployments → Edit → New version → Deploy.
  *
  * Test: open the /exec URL in a browser — you should see {"ok":true,"service":"lamsa-glow-orders",...}
+ *
+ * CHANGE LOG
+ * - Added a "URL" column (between product and sku): the first page the
+ *   customer landed on, including its query string (utm_source, utm_medium,
+ *   utm_campaign, fbclid, ttclid, sc_click_id, gclid, etc). Use it to see
+ *   which ad / platform / campaign each order came from.
  */
 
 // REQUIRED — from your sheet URL between /d/ and /edit
@@ -31,6 +37,7 @@ var HEADERS = [
   'name',
   'phone',
   'product',
+  'URL',
   'sku',
   'quantity',
   'totalprice',
@@ -76,6 +83,7 @@ function testAppendRow() {
     'Apps Script Test',
     '966550000000',
     'TEST PRODUCT',
+    'https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=TEST',
     'TEST-SKU',
     '1',
     1,
@@ -119,6 +127,7 @@ function doPost(e) {
       o.name || '',
       o.phone || '',
       o.product || '',
+      o.url || '',
       o.sku || '',
       o.quantity || '',
       o.totalprice != null ? o.totalprice : '',

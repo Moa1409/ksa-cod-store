@@ -1,5 +1,6 @@
 import { formatApiErrorDetail } from "@/lib/api-error";
 import { getMatchKeys } from "@/lib/tracking";
+import { getFirstLandingUrl } from "@/lib/attribution";
 
 export type OrderItemPayload = { slug: string; qty: number };
 export type UpsellPayload = { slug: string; price: number };
@@ -48,6 +49,10 @@ export async function submitOrder(input: {
     attribution: {
       ...keys,
       landing_url: typeof window !== "undefined" ? window.location.href : undefined,
+      // First page (with full query params) the visitor ever landed on —
+      // used to identify the ad platform / campaign an order came from.
+      first_landing_url:
+        getFirstLandingUrl() ?? (typeof window !== "undefined" ? window.location.href : undefined),
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
       utm: readUtm(),
     },

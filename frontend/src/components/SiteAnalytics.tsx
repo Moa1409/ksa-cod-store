@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { captureFirstLandingUrl } from "@/lib/attribution";
 
 const SESSION_KEY = "lg_sid";
 
@@ -57,6 +58,13 @@ export async function trackSiteEvent(payload: {
 /** Fire page_view on route change (storefront only). */
 export function SiteAnalytics() {
   const pathname = usePathname();
+
+  // Runs once on first mount (any page) — captures the very first URL the
+  // visitor landed on, with its full query string, before any client-side
+  // navigation happens. Never overwrites an existing (still valid) capture.
+  useEffect(() => {
+    captureFirstLandingUrl();
+  }, []);
 
   useEffect(() => {
     if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/cod")) return;

@@ -52,6 +52,9 @@ class Order(Base):
     client_ip: Mapped[str | None] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[str | None] = mapped_column(String(512), nullable=True)
     landing_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    # First page (with full query params) the visitor landed on — sent to the
+    # Google Sheet "URL" column to identify the ad platform / campaign.
+    first_landing_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     utm: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
     # MaxMind geo snapshot (at order time)

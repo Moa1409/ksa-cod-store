@@ -38,7 +38,9 @@ KSA mobile numbers start with **05** locally (`966 5` internationally), then **8
 - **Backend re-validates** — reject non-KSA numbers with 422 (never trust client).
 
 ## Order payload (frontend → backend)
-`POST {NEXT_PUBLIC_API_URL}/api/orders` (or via Next proxy `/api/order` → backend). Body per doc 09 `OrderIn`. Frontend also passes match keys (`fbp/fbc/ttp/sc_click_id`, `user_agent`, `landing_url`, `utm`) so the backend can send high-quality CAPI.
+`POST {NEXT_PUBLIC_API_URL}/api/orders` (or via Next proxy `/api/order` → backend). Body per doc 09 `OrderIn`. Frontend also passes match keys (`fbp/fbc/ttp/sc_click_id`, `user_agent`, `landing_url`, `first_landing_url`, `utm`) so the backend can send high-quality CAPI.
+
+- `first_landing_url` = the **first page the visitor ever landed on**, full URL incl. query string (`utm_source`, `utm_medium`, `utm_campaign`, `fbclid`, `ttclid`, `sc_click_id`, `gclid`, …). Captured client-side in `lib/attribution.ts` on first page load, stored in `localStorage` (90-day TTL) so it survives navigation across pages/sessions on the same device. This is what's sent to the Sheet's `URL` column, so ops can see which ad/platform/campaign an order came from.
 
 Backend responds `201 { order_number, total, currency }`. Frontend:
 1. Saves `lamsa_last_order` to `sessionStorage` (items, upsell, total, order_number, event_id).
@@ -56,13 +58,14 @@ Backend responds `201 { order_number, total, currency }`. Frontend:
 
 ### Sheet columns (order matters — must match the Apps Script header)
 ```
-date, order, country, name, phone, product, sku, quantity, totalprice, currency, status
+date, order, country, name, phone, product, URL, sku, quantity, totalprice, currency, status
 ```
 - `date` = `DD/MM/YYYY` (Asia/Riyadh), e.g. `01/05/2026`
 - `order` = `lam-{SKU}[_{SKU}...]-YYYYMMDD-xxxx` (SKU codes in the order reference)
 - `country` = always `KSA`
 - `phone` = `9665XXXXXXXX` (no `+`)
 - `product` / `sku` / `quantity` = slash-separated for multi-item carts (`product1/product2`, `sku1/sku2`, `2/2/2`)
+- `URL` = `order.first_landing_url` (falls back to `order.landing_url` if the first-touch wasn't captured) — the first page the customer landed on, with UTM/ad-click params
 - `status` = left **empty** for the confirmation team
 
 ### Webhook contract (backend → Apps Script)
@@ -78,6 +81,7 @@ Content-Type: application/json
     "name": "منيرة",
     "phone": "966504752333",
     "product": "لمسة كيراتين كولاجين/لمسة عطر الشعر",
+    "url": "https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123",
     "sku": "lam-KCM7429/lam-HMP3841",
     "quantity": "1/2",
     "totalprice": 329,
