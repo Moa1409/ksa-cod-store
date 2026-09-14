@@ -14,7 +14,14 @@ function FooterLinks({ children }: { children: React.ReactNode }) {
 
 export function SiteFooter() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/cod")) return null;
+  if (
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/cod") ||
+    pathname?.startsWith("/redirectlamsa") ||
+    pathname?.startsWith("/ads") ||
+    pathname?.startsWith("/lp")
+  )
+    return null;
 
   return (
     <footer className="mt-8 bg-brand-plum text-brand-cream">

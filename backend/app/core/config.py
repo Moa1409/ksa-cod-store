@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     ADMIN_PASSWORD: str = "change-me-admin-password"
     ADMIN_SESSION_SECRET: str = "change-me-session-secret-long-random"
 
+    # Redirect admin (/redirectlamsa) — fully separate from the admin dashboard
+    # above: its own password + signing secret, no username, no shared token.
+    REDIRECT_ADMIN_PASSWORD: str = "change-me-redirect-password"
+    REDIRECT_ADMIN_SESSION_SECRET: str = "change-me-redirect-session-secret-long-random"
+
     GOOGLE_SHEET_WEBHOOK_URL: str | None = None
     SHEET_SHARED_SECRET: str | None = None
 

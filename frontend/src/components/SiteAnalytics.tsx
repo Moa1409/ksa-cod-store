@@ -67,12 +67,12 @@ export function SiteAnalytics() {
   }, []);
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/cod")) return;
+    if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/cod") || pathname.startsWith("/redirectlamsa")) return;
     void trackSiteEvent({ event_type: "page_view", path: pathname });
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname?.startsWith("/admin") || pathname?.startsWith("/cod")) return;
+    if (pathname?.startsWith("/admin") || pathname?.startsWith("/cod") || pathname?.startsWith("/redirectlamsa")) return;
 
     function onClick(e: MouseEvent) {
       const el = (e.target as HTMLElement | null)?.closest?.(
