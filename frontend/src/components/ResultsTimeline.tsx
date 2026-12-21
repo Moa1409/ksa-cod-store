@@ -1,7 +1,11 @@
+"use client";
+
 import { Sparkles } from "lucide-react";
+import { useLocale } from "@/context/LocaleContext";
 import type { ResultStep } from "@/lib/products";
 
 export function ResultsTimeline({ results }: { results: ResultStep[] }) {
+  const { m } = useLocale();
   return (
     <div className="mx-auto max-w-3xl">
       <ol className="relative space-y-6 border-s-2 border-brand-rose/60 ps-6">
@@ -15,7 +19,7 @@ export function ResultsTimeline({ results }: { results: ResultStep[] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-center text-xs text-ui-muted">Les résultats varient d&apos;une personne à l&apos;autre.</p>
+      <p className="mt-4 text-center text-xs text-ui-muted">{m.product.resultsNote}</p>
     </div>
   );
 }

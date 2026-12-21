@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Banknote, Check, Package, ShieldCheck, ShoppingBag, TrendingUp, Truck } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
 import { useCart } from "@/context/CartContext";
+import { useLocale } from "@/context/LocaleContext";
 import type { Product } from "@/lib/products";
 import { offersForProduct, productPrice } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
@@ -11,8 +12,13 @@ import { cn, formatMad } from "@/lib/utils";
 
 export function ProductBuyBox({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const { locale, m } = useLocale();
   const [qty, setQty] = useState(2);
-  const offers = offersForProduct(product.slug);
+  const offers = offersForProduct(product.slug).map((offer, i) => ({
+    ...offer,
+    label: m.buy.offers[i].label,
+    badge: m.buy.offers[i].badge || undefined,
+  }));
   const unitPrice = productPrice(product.slug);
 
   useEffect(() => {
@@ -56,7 +62,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
         href="#howto"
         className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-primary underline-offset-4 hover:underline"
       >
-        Voir le mode d&apos;emploi, étape par étape →
+        {m.buy.howto} →
       </a>
 
       {/* Stock urgency */}
@@ -66,7 +72,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
             <TrendingUp className="h-4 w-4 text-brand-primary" /> {product.scarcity}
           </span>
           <span className="inline-flex items-center gap-1.5 text-brand-primary">
-            <Package className="h-4 w-4" /> Stock presque épuisé
+            <Package className="h-4 w-4" /> {m.buy.low}
           </span>
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white">
@@ -75,7 +81,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
       </div>
 
       {/* Offer selector */}
-      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Choisissez l'offre">
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label={m.buy.choose}>
         {offers.map((o) => {
           const active = o.qty === qty;
           return (
@@ -110,52 +116,64 @@ export function ProductBuyBox({ product }: { product: Product }) {
                   ) : null}
                   {o.savings ? (
                     <span className="mt-0.5 block text-xs font-semibold text-ui-success">
-                      Économisez {formatMad(o.savings)}
+                      {m.buy.save} {formatMad(o.savings, locale)}
                     </span>
                   ) : null}
                 </span>
               </span>
-              <span className="text-lg font-extrabold text-brand-plum">{formatMad(o.total)}</span>
+              <span className="text-lg font-extrabold text-brand-plum">{formatMad(o.total, locale)}</span>
             </button>
           );
         })}
       </div>
 
       <button type="button" onClick={add} className="btn-primary mt-4 w-full text-lg">
-        <ShoppingBag className="h-5 w-5" /> Ajouter au panier — paiement à la livraison
+        <ShoppingBag className="h-5 w-5" /> {m.buy.add}
       </button>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-brand-plum">
         <span className="inline-flex items-center gap-1">
-          <Banknote className="h-4 w-4 text-brand-gold" /> Vérifiez, puis payez à la livraison
+          <Banknote className="h-4 w-4 text-brand-gold" /> {m.buy.check}
         </span>
         <span className="inline-flex items-center gap-1">
-          <ShieldCheck className="h-4 w-4 text-brand-gold" /> Garantie 30 jours
+          <ShieldCheck className="h-4 w-4 text-brand-gold" /> {m.buy.guarantee}
         </span>
         <span className="inline-flex items-center gap-1">
-          <Truck className="h-4 w-4 text-brand-gold" /> Livraison 24–72 h
+          <Truck className="h-4 w-4 text-brand-gold" /> {m.buy.ship}
         </span>
       </div>
       <p className="mt-2 text-center text-xs text-ui-muted">
-        Confirmation avant expédition · ISO / MSDS / COA · aucun virement préalable · retour sous 30 jours si le produit ne vous convient pas
+        {m.buy.fine}
       </p>
 
       {/* Sticky mobile bar */}
-      <StickyBar price={offers.find((o) => o.qty === qty)?.total ?? unitPrice} onAdd={add} />
+      <StickyBar price={offers.find((o) => o.qty === qty)?.total ?? unitPrice} onAdd={add} locale={locale} label={m.buy.sticky} totalLabel={m.buy.total} />
     </div>
   );
 }
 
-function StickyBar({ price, onAdd }: { price: number; onAdd: () => void }) {
+function StickyBar({
+  price,
+  onAdd,
+  locale,
+  label,
+  totalLabel,
+}: {
+  price: number;
+  onAdd: () => void;
+  locale: "fr" | "en" | "ar";
+  label: string;
+  totalLabel: string;
+}) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-rose/50 bg-brand-cream p-3 md:hidden">
       <div className="container-lg flex items-center gap-3">
         <div className="shrink-0">
-          <div className="text-xs text-ui-muted">Total</div>
-          <div className="text-lg font-extrabold text-brand-plum">{formatMad(price)}</div>
+          <div className="text-xs text-ui-muted">{totalLabel}</div>
+          <div className="text-lg font-extrabold text-brand-plum">{formatMad(price, locale)}</div>
         </div>
         <button type="button" onClick={onAdd} className="btn-primary flex-1">
-          <ShoppingBag className="h-5 w-5" /> Ajouter — COD
+          <ShoppingBag className="h-5 w-5" /> {label}
         </button>
       </div>
     </div>

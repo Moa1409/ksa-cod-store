@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Noto_Sans_Arabic, Outfit } from "next/font/google";
 import "./globals.css";
 import { HeadPixels } from "@/components/HeadPixels";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { env } from "@/lib/env";
+import { messages } from "@/lib/i18n/messages";
+import { htmlDir, htmlLang } from "@/lib/i18n/locale";
+import { getLocale } from "@/lib/i18n/server";
 
 const outfit = Outfit({
   subsets: ["latin", "latin-ext"],
@@ -21,19 +24,25 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
   preload: false,
 });
+const arabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false,
+});
 
 const siteName = "Lamsa Glow";
-const defaultTitle = "Lamsa Glow | Maison de soin certifiée, livrée chez vous au Maroc";
-const defaultDescription =
-  "Lamsa Glow — maison de soin aux standards internationaux : masque kératine collagène, brume parfum cheveux et gummies beauté. ISO 22716 · GMP · MSDS · COA · Paiement à la livraison.";
 
-export const metadata: Metadata = {
+export function generateMetadata(): Metadata {
+  const copy = messages[getLocale()].meta;
+  return {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: defaultTitle,
+    default: copy.title,
     template: `%s | ${siteName}`,
   },
-  description: defaultDescription,
+  description: copy.description,
   applicationName: siteName,
   authors: [{ name: "Lamsa Glow" }],
   keywords: [
@@ -48,12 +57,11 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    locale: "fr_MA",
+    locale: getLocale() === "ar" ? "ar_MA" : getLocale() === "en" ? "en_US" : "fr_MA",
     url: env.siteUrl,
     siteName,
-    title: "Lamsa Glow | Maison de soin certifiée",
-    description:
-      "Actifs clairement nommés · certificats ISO et GMP · confiance à la livraison. Maison de soin pour le Maroc.",
+    title: copy.ogTitle,
+    description: copy.ogDescription,
     images: [
       {
         url: "/og-image.jpg",
@@ -73,8 +81,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lamsa Glow | Maison de soin certifiée",
-    description: defaultDescription,
+    title: copy.ogTitle,
+    description: copy.description,
     images: ["/og-image.jpg"],
   },
   robots: { index: true, follow: true },
@@ -94,6 +102,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   alternates: { canonical: "/" },
 };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -125,8 +134,19 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = getLocale();
+  const structured = {
+    ...jsonLd,
+    "@graph": [
+      jsonLd["@graph"][0],
+      {
+        ...jsonLd["@graph"][1],
+        inLanguage: locale === "ar" ? "ar-MA" : locale === "en" ? "en" : "fr-MA",
+      },
+    ],
+  };
   return (
-    <html lang="fr" dir="ltr" className={`${outfit.variable} ${cormorant.variable}`}>
+    <html lang={htmlLang(locale)} dir={htmlDir(locale)} className={`${outfit.variable} ${cormorant.variable} ${arabic.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -135,7 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#6B2D3C" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }}
         />
         {/* Raw head script so TikTok Pixel Helper detects ttq in initial HTML */}
         {env.enablePixels && env.tiktokPixelId ? (
@@ -149,7 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans">
         <HeadPixels />
-        <Providers>
+        <Providers locale={locale}>
           <SiteHeader />
           <main className="min-h-[60vh]">{children}</main>
           <SiteFooter />

@@ -1,4 +1,8 @@
+"use client";
+
 import { Star } from "lucide-react";
+import { useLocale } from "@/context/LocaleContext";
+import { numberLocale } from "@/lib/i18n/locale";
 import { cn } from "@/lib/utils";
 
 function formatRating(value: number): string {
@@ -16,6 +20,7 @@ export function StarRating({
   size?: number;
   className?: string;
 }) {
+  const { locale } = useLocale();
   const clamped = Math.min(5, Math.max(0, value));
 
   return (
@@ -49,7 +54,7 @@ export function StarRating({
       <span className="text-sm font-semibold text-brand-plum">{formatRating(clamped)}</span>
       {count != null ? (
         <span className="text-sm text-ui-muted">
-          ({count.toLocaleString("fr-FR")})
+          ({count.toLocaleString(numberLocale(locale))})
         </span>
       ) : null}
     </div>

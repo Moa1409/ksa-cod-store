@@ -8,8 +8,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useLocale } from "@/context/LocaleContext";
+import { getLocalizedProduct } from "@/lib/i18n/catalog";
+import type { Locale } from "@/lib/i18n/locale";
 import { cartSavings, cartSubtotal, type CartLine } from "@/lib/pricing";
-import { getProduct } from "@/lib/products";
 
 export type CartItem = {
   slug: string;
@@ -19,8 +21,8 @@ export type CartItem = {
   qty: number;
 };
 
-function enrichCartItem(item: CartItem): CartItem {
-  const product = getProduct(item.slug);
+function enrichCartItem(item: CartItem, locale: Locale = "fr"): CartItem {
+  const product = getLocalizedProduct(item.slug, locale);
   return {
     ...item,
     name: product?.name || item.name || item.slug,
@@ -55,13 +57,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const { locale } = useLocale();
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as CartItem[];
-        setItems(parsed.map(enrichCartItem));
+        setItems(parsed.map((item) => enrichCartItem(item, "fr")));
       }
     } catch {
       /* ignore */
@@ -79,13 +82,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, hydrated]);
 
   function addItem(item: Omit<CartItem, "qty">, qty = 1) {
-    const next = enrichCartItem({ ...item, qty: 0 });
+    const next = enrichCartItem({ ...item, qty: 0 }, locale);
     setItems((prev) => {
       const found = prev.find((p) => p.slug === next.slug);
       if (found) {
         return prev.map((p) =>
           p.slug === next.slug
-            ? { ...enrichCartItem(p), qty: p.qty + qty }
+            ? { ...enrichCartItem(p, locale), qty: p.qty + qty }
             : p,
         );
       }
@@ -118,8 +121,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const subtotal = useMemo(() => cartSubtotal(cartLines), [cartLines]);
   const savings = useMemo(() => cartSavings(cartLines), [cartLines]);
 
+  const localizedItems = useMemo(
+    () => items.map((item) => enrichCartItem(item, locale)),
+    [items, locale],
+  );
+
   const value: CartContextValue = {
-    items,
+    items: localizedItems,
     count,
     subtotal,
     savings,

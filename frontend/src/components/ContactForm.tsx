@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 
+import { useLocale } from "@/context/LocaleContext";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export function ContactForm() {
+  const { m } = useLocale();
+  const f = m.contactForm;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    "Demande de " + (name || "une cliente"),
-  )}&body=${encodeURIComponent(`${message}\n\nDe : ${name}\nE-mail : ${email}`)}`;
+    f.subject + " " + (name || f.customer),
+  )}&body=${encodeURIComponent(`${message}\n\n${f.from}: ${name}\n${f.email}: ${email}`)}`;
 
   return (
     <form
@@ -22,7 +25,7 @@ export function ContactForm() {
       }}
     >
       <div>
-        <label className="mb-1 block text-sm font-semibold text-brand-plum">Nom</label>
+        <label className="mb-1 block text-sm font-semibold text-brand-plum">{f.name}</label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -31,7 +34,7 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-semibold text-brand-plum">Adresse e-mail</label>
+        <label className="mb-1 block text-sm font-semibold text-brand-plum">{f.email}</label>
         <input
           type="email"
           value={email}
@@ -42,7 +45,7 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-semibold text-brand-plum">Votre message</label>
+        <label className="mb-1 block text-sm font-semibold text-brand-plum">{f.message}</label>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -51,7 +54,7 @@ export function ContactForm() {
           required
         />
       </div>
-      <button type="submit" className="btn-primary w-full">Envoyer</button>
+      <button type="submit" className="btn-primary w-full">{f.send}</button>
     </form>
   );
 }

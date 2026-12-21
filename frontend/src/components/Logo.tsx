@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 
 export function Logo({
@@ -9,6 +12,7 @@ export function Logo({
   className?: string;
   size?: "sm" | "md";
 }) {
+  const { m } = useLocale();
   const mark = size === "sm" ? 36 : 44;
   return (
     <Link href="/" className={cn("flex items-center gap-2.5", className)} aria-label="Lamsa Glow">
@@ -26,7 +30,7 @@ export function Logo({
           Lamsa Glow
         </span>
         <span className="mt-0.5 font-latin text-[10px] font-medium uppercase tracking-[0.25em] text-ui-muted">
-          Maison de soin
+          {m.brand.tagline}
         </span>
       </span>
     </Link>

@@ -5,13 +5,14 @@ import { Flame, ShoppingBag } from "lucide-react";
 import { Media } from "@/components/Media";
 import { StarRating } from "@/components/StarRating";
 import { useCart } from "@/context/CartContext";
+import { useLocale } from "@/context/LocaleContext";
 import type { Product } from "@/lib/products";
-import { BUNDLE_HINT } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
 import { formatMad } from "@/lib/utils";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const { locale, m } = useLocale();
 
   function add() {
     addItem(
@@ -52,13 +53,13 @@ export function ProductCard({ product }: { product: Product }) {
         <StarRating value={product.rating} count={product.reviewsCount} size={14} />
         <div className="mt-auto">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-extrabold text-brand-plum">{formatMad(product.price)}</span>
+            <span className="text-2xl font-extrabold text-brand-plum">{formatMad(product.price, locale)}</span>
           </div>
           <p className="text-xs font-semibold text-ui-success">
-            {BUNDLE_HINT}
+            {m.card.bundle}
           </p>
           <button type="button" onClick={add} className="btn-primary mt-3 w-full">
-            <ShoppingBag className="h-4 w-4" /> Ajouter — paiement à la livraison
+            <ShoppingBag className="h-4 w-4" /> {m.card.add}
           </button>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { Clock, Lightbulb, Sparkles } from "lucide-react";
 import { CrossSell } from "@/components/CrossSell";
 import { SectionHeading } from "@/components/SectionHeading";
+import { useLocale } from "@/context/LocaleContext";
 import type { HowTo, Product } from "@/lib/products";
 
 export function HowToUse({
@@ -12,10 +13,12 @@ export function HowToUse({
   product: Product;
   howto: HowTo;
 }) {
+  const { m } = useLocale();
+  const h = m.howto;
   return (
     <section className="section bg-mesh">
       <div className="container-lg">
-        <SectionHeading eyebrow="Mode d'emploi" title={howto.title} subtitle={howto.subtitle} />
+        <SectionHeading eyebrow={h.eyebrow} title={howto.title} subtitle={howto.subtitle} />
 
         <div className="mb-8 flex flex-wrap items-center justify-center gap-3 text-sm font-bold text-brand-plum">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 ring-1 ring-brand-primary/15">
@@ -25,7 +28,7 @@ export function HowToUse({
             <Sparkles className="h-4 w-4 text-brand-gold" /> {howto.frequency}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-4 py-2 text-brand-gold">
-            Simple dès la réception — sans hésitation
+            {h.ready}
           </span>
         </div>
 
@@ -52,24 +55,24 @@ export function HowToUse({
               <Lightbulb className="h-5 w-5 text-brand-gold" />
             </span>
             <div>
-              <div className="font-bold text-brand-plum">Un conseil pour confirmer en toute sérénité</div>
+              <div className="font-bold text-brand-plum">{h.tipTitle}</div>
               <p className="mt-1 text-sm text-brand-ink/80">{howto.tip}</p>
             </div>
           </div>
         </div>
 
         <div className="mx-auto mt-8 max-w-3xl rounded-3xl bg-brand-plum p-5 text-brand-cream sm:p-6">
-          <div className="text-sm font-bold text-brand-gold">Complétez la routine et économisez davantage</div>
+          <div className="text-sm font-bold text-brand-gold">{h.bundleTitle}</div>
           <p className="mt-2 text-sm text-brand-cream/90">{howto.ritualLine}</p>
           <div className="mt-4 rounded-2xl bg-brand-cream/95 p-3 text-brand-plum">
             <CrossSell
               slugs={product.crossSell}
               variant="compact"
-              title={`Ajoutez avec ${product.name} — offre multi-articles`}
+              title={`${h.addWith} ${product.name} — ${h.offer}`}
             />
           </div>
           <p className="mt-3 text-center text-xs text-brand-cream/65">
-            2 articles 329 DH · 3 articles 499 DH · paiement à la livraison
+            {h.priceLine}
           </p>
         </div>
       </div>
@@ -79,13 +82,14 @@ export function HowToUse({
 
 /** Compact ritual strip for home/shop — raises AOV awareness without leaving the page. */
 export function HowToRitualStrip({ products }: { products: Product[] }) {
+  const { m } = useLocale();
   return (
     <section className="section bg-white/50">
       <div className="container-lg">
         <SectionHeading
-          eyebrow="Comment utiliser la routine ?"
-          title="Trois étapes claires… sans improvisation"
-          subtitle="Chaque produit a un mode d'emploi simple — pour confirmer en sachant ce qui arrivera et comment l'utiliser."
+          eyebrow={m.howto.ritualEyebrow}
+          title={m.howto.ritualTitle}
+          subtitle={m.howto.ritualSubtitle}
         />
         <div className="grid gap-4 lg:grid-cols-3">
           {products.map((p, idx) => (
@@ -116,7 +120,7 @@ export function HowToRitualStrip({ products }: { products: Product[] }) {
                 href={`/product/${p.slug}#howto`}
                 className="btn-secondary mt-4 w-full text-sm"
               >
-                Mode d&apos;emploi complet
+                {m.howto.full}
               </a>
             </div>
           ))}

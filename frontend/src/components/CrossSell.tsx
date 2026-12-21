@@ -5,21 +5,25 @@ import { Plus } from "lucide-react";
 import { Media } from "@/components/Media";
 import { StarRating } from "@/components/StarRating";
 import { useCart } from "@/context/CartContext";
-import { getProduct, type Product } from "@/lib/products";
+import { useLocale } from "@/context/LocaleContext";
+import { getLocalizedProduct } from "@/lib/i18n/catalog";
+import type { Product } from "@/lib/products";
 import { track } from "@/lib/tracking";
 import { formatMad } from "@/lib/utils";
 
 export function CrossSell({
   slugs,
   variant = "grid",
-  title = "Vous aimerez aussi",
+  title,
 }: {
   slugs: string[];
   variant?: "grid" | "compact";
   title?: string;
 }) {
   const { addItem } = useCart();
-  const items = slugs.map((s) => getProduct(s)).filter(Boolean) as Product[];
+  const { locale, m } = useLocale();
+  const heading = title ?? m.cross.title;
+  const items = slugs.map((s) => getLocalizedProduct(s, locale)).filter(Boolean) as Product[];
   if (!items.length) return null;
 
   function add(p: Product) {
@@ -34,20 +38,20 @@ export function CrossSell({
   if (variant === "compact") {
     return (
       <div>
-        <div className="mb-2 text-sm font-bold text-brand-plum">{title}</div>
+        <div className="mb-2 text-sm font-bold text-brand-plum">{heading}</div>
         <div className="space-y-2">
           {items.map((p) => (
             <div key={p.slug} className="flex items-center gap-3 rounded-2xl border border-brand-rose/50 bg-white p-2">
               <Media label={p.gallery[0]} emoji={p.emoji} src={p.image} aspect="square" fit="cover" className="h-14 w-14 shrink-0 rounded-xl" sizes="56px" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-bold text-brand-plum">{p.name}</div>
-                <div className="text-xs text-ui-muted">{formatMad(p.price)}</div>
+                <div className="text-xs text-ui-muted">{formatMad(p.price, locale)}</div>
               </div>
               <button
                 type="button"
                 onClick={() => add(p)}
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-primary text-white hover:bg-brand-primaryDark"
-                aria-label={`Ajouter ${p.name}`}
+                aria-label={`${m.product.add} ${p.name}`}
               >
                 <Plus className="h-5 w-5" />
               </button>
@@ -70,10 +74,10 @@ export function CrossSell({
               {p.name}
             </Link>
             <StarRating value={p.rating} size={12} />
-            <div className="mt-1 font-extrabold text-brand-plum">{formatMad(p.price)}</div>
+            <div className="mt-1 font-extrabold text-brand-plum">{formatMad(p.price, locale)}</div>
           </div>
           <button type="button" onClick={() => add(p)} className="btn-secondary shrink-0 px-4 py-2 text-sm">
-            <Plus className="h-4 w-4" /> Ajouter
+            <Plus className="h-4 w-4" /> {m.product.add}
           </button>
         </div>
       ))}

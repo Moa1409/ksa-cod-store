@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPolicy, policies } from "@/lib/policies";
+import { messages } from "@/lib/i18n/messages";
+import { getLocale } from "@/lib/i18n/server";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export function generateStaticParams() {
-  return policies.map((p) => ({ slug: p.slug }));
+  return messages.fr.policies.items.map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getPolicy(params.slug);
-  return p ? { title: p.title, description: p.title } : {};
+  const policy = messages[getLocale()].policies.items.find((p) => p.slug === params.slug);
+  return policy ? { title: policy.title, description: policy.title } : {};
 }
 
 export default function PolicyPage({ params }: { params: { slug: string } }) {
-  const policy = getPolicy(params.slug);
+  const copy = messages[getLocale()].policies;
+  const policy = copy.items.find((p) => p.slug === params.slug);
   if (!policy) notFound();
 
   return (
@@ -29,7 +31,8 @@ export default function PolicyPage({ params }: { params: { slug: string } }) {
           ))}
         </div>
         <p className="mt-8 text-sm text-ui-muted">
-          Pour toute question : <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary" dir="ltr">{CONTACT_EMAIL}</a>
+          {copy.ask}{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary" dir="ltr">{CONTACT_EMAIL}</a>
         </p>
       </div>
     </section>

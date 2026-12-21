@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { BadgeCheck, Banknote, Mail, ShieldCheck } from "lucide-react";
 import { CollapsibleMenu } from "@/components/CollapsibleMenu";
 import { Logo } from "@/components/Logo";
-import { products } from "@/lib/products";
+import { useLocale } from "@/context/LocaleContext";
+import { getCatalog } from "@/lib/i18n/catalog";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 function FooterLinks({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,9 @@ function FooterLinks({ children }: { children: React.ReactNode }) {
 
 export function SiteFooter() {
   const pathname = usePathname();
+  const { locale, m } = useLocale();
+  const products = getCatalog(locale);
+  const f = m.footer;
   if (
     pathname?.startsWith("/admin") ||
     pathname?.startsWith("/cod") ||
@@ -31,17 +35,17 @@ export function SiteFooter() {
             <Logo />
           </div>
           <p className="mt-4 text-sm text-brand-cream/80">
-            La maison de soin certifiée, livrée chez vous — un rituel de l&apos;extérieur et de l&apos;intérieur. Actifs clairement nommés, certificats ISO · GMP, et une identité dont vous pouvez être fière à la livraison.
+            {f.blurb}
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-xs text-brand-cream/80">
             <span className="inline-flex items-center gap-1">
-              <BadgeCheck className="h-4 w-4 text-brand-gold" /> ISO 22716 · GMP · MSDS
+              <BadgeCheck className="h-4 w-4 text-brand-gold" /> {f.certs}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Banknote className="h-4 w-4 text-brand-gold" /> Paiement à la livraison
+              <Banknote className="h-4 w-4 text-brand-gold" /> {f.cod}
             </span>
             <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-4 w-4 text-brand-gold" /> Garantie 30 jours
+              <ShieldCheck className="h-4 w-4 text-brand-gold" /> {f.guarantee}
             </span>
           </div>
           <div className="mt-4 flex gap-3 text-sm">
@@ -53,10 +57,10 @@ export function SiteFooter() {
 
         {/* Desktop columns */}
         <div className="hidden sm:block">
-          <h3 className="mb-3 font-bold text-brand-cream">Boutique</h3>
+          <h3 className="mb-3 font-bold text-brand-cream">{f.shop}</h3>
           <FooterLinks>
             <li>
-              <Link href="/shop" className="hover:text-brand-gold">Tous les produits</Link>
+              <Link href="/shop" className="hover:text-brand-gold">{f.all}</Link>
             </li>
             {products.map((p) => (
               <li key={p.slug}>
@@ -69,13 +73,13 @@ export function SiteFooter() {
         </div>
 
         <div className="hidden sm:block">
-          <h3 className="mb-3 font-bold text-brand-cream">La maison</h3>
+          <h3 className="mb-3 font-bold text-brand-cream">{f.house}</h3>
           <FooterLinks>
             <li>
-              <Link href="/about" className="hover:text-brand-gold">À propos</Link>
+              <Link href="/about" className="hover:text-brand-gold">{f.about}</Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-brand-gold">Contactez-nous</Link>
+              <Link href="/contact" className="hover:text-brand-gold">{f.contact}</Link>
             </li>
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-brand-gold" dir="ltr">
@@ -87,29 +91,29 @@ export function SiteFooter() {
         </div>
 
         <div className="hidden sm:block">
-          <h3 className="mb-3 font-bold text-brand-cream">Politiques</h3>
+          <h3 className="mb-3 font-bold text-brand-cream">{f.policies}</h3>
           <FooterLinks>
             <li>
-              <Link href="/policies/shipping" className="hover:text-brand-gold">Livraison</Link>
+              <Link href="/policies/shipping" className="hover:text-brand-gold">{f.shipping}</Link>
             </li>
             <li>
-              <Link href="/policies/returns" className="hover:text-brand-gold">Retours et échanges</Link>
+              <Link href="/policies/returns" className="hover:text-brand-gold">{f.returns}</Link>
             </li>
             <li>
-              <Link href="/policies/privacy" className="hover:text-brand-gold">Confidentialité</Link>
+              <Link href="/policies/privacy" className="hover:text-brand-gold">{f.privacy}</Link>
             </li>
             <li>
-              <Link href="/policies/terms" className="hover:text-brand-gold">Conditions générales</Link>
+              <Link href="/policies/terms" className="hover:text-brand-gold">{f.terms}</Link>
             </li>
           </FooterLinks>
         </div>
 
         {/* Mobile collapsible menus */}
         <div className="sm:hidden">
-          <CollapsibleMenu title="Boutique" variant="dark" className="!border-brand-cream/20">
+          <CollapsibleMenu title={f.shop} variant="dark" className="!border-brand-cream/20">
             <FooterLinks>
               <li>
-                <Link href="/shop" className="hover:text-brand-gold">Tous les produits</Link>
+                <Link href="/shop" className="hover:text-brand-gold">{f.all}</Link>
               </li>
               {products.map((p) => (
                 <li key={p.slug}>
@@ -121,13 +125,13 @@ export function SiteFooter() {
             </FooterLinks>
           </CollapsibleMenu>
 
-          <CollapsibleMenu title="La maison" variant="dark" className="!border-brand-cream/20">
+          <CollapsibleMenu title={f.house} variant="dark" className="!border-brand-cream/20">
             <FooterLinks>
               <li>
-                <Link href="/about" className="hover:text-brand-gold">À propos</Link>
+                <Link href="/about" className="hover:text-brand-gold">{f.about}</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-brand-gold">Contactez-nous</Link>
+                <Link href="/contact" className="hover:text-brand-gold">{f.contact}</Link>
               </li>
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-brand-gold" dir="ltr">
@@ -138,19 +142,19 @@ export function SiteFooter() {
             </FooterLinks>
           </CollapsibleMenu>
 
-          <CollapsibleMenu title="Politiques" variant="dark" className="!border-brand-cream/20">
+          <CollapsibleMenu title={f.policies} variant="dark" className="!border-brand-cream/20">
             <FooterLinks>
               <li>
-                <Link href="/policies/shipping" className="hover:text-brand-gold">Livraison</Link>
+                <Link href="/policies/shipping" className="hover:text-brand-gold">{f.shipping}</Link>
               </li>
               <li>
-                <Link href="/policies/returns" className="hover:text-brand-gold">Retours et échanges</Link>
+                <Link href="/policies/returns" className="hover:text-brand-gold">{f.returns}</Link>
               </li>
               <li>
-                <Link href="/policies/privacy" className="hover:text-brand-gold">Confidentialité</Link>
+                <Link href="/policies/privacy" className="hover:text-brand-gold">{f.privacy}</Link>
               </li>
               <li>
-                <Link href="/policies/terms" className="hover:text-brand-gold">Conditions générales</Link>
+                <Link href="/policies/terms" className="hover:text-brand-gold">{f.terms}</Link>
               </li>
             </FooterLinks>
           </CollapsibleMenu>
@@ -159,7 +163,7 @@ export function SiteFooter() {
 
       <div className="border-t border-brand-cream/15">
         <div className="container-lg flex flex-col items-center justify-between gap-2 py-4 text-xs text-brand-cream/70 sm:flex-row">
-          <span>© 2026 Lamsa Glow — Tous droits réservés</span>
+          <span>{f.rights}</span>
           <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1 hover:text-brand-gold" dir="ltr">
             <Mail className="h-3.5 w-3.5" />
             {CONTACT_EMAIL}

@@ -1,8 +1,12 @@
+"use client";
+
 import { BadgeCheck } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
+import { useLocale } from "@/context/LocaleContext";
 import type { Review } from "@/lib/products";
 
 export function ReviewCard({ review }: { review: Review }) {
+  const { m } = useLocale();
   return (
     <figure className="card flex h-full flex-col gap-3 p-5">
       <StarRating value={review.stars} size={15} />
@@ -15,7 +19,7 @@ export function ReviewCard({ review }: { review: Review }) {
         <span className="text-ui-muted">· {review.city}</span>
         {review.verified ? (
           <span className="ms-auto inline-flex items-center gap-1 text-xs font-semibold text-ui-success">
-            <BadgeCheck className="h-4 w-4" /> Vérifié
+            <BadgeCheck className="h-4 w-4" /> {m.review.verified}
           </span>
         ) : null}
       </figcaption>

@@ -18,14 +18,18 @@ import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StatBar } from "@/components/StatBar";
 import { env } from "@/lib/env";
-import { allSlugs, getProduct } from "@/lib/products";
+import { getLocalizedProduct } from "@/lib/i18n/catalog";
+import { numberLocale } from "@/lib/i18n/locale";
+import { messages } from "@/lib/i18n/messages";
+import { getLocale } from "@/lib/i18n/server";
+import { allSlugs } from "@/lib/products";
 
 export function generateStaticParams() {
   return allSlugs().map((slug) => ({ slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = getProduct(params.slug);
+  const p = getLocalizedProduct(params.slug, getLocale());
   if (!p) return {};
   return {
     title: p.metaTitle,
@@ -45,7 +49,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 export default function ProductPage({ params }: { params: { slug: string } }) {
-  const product = getProduct(params.slug);
+  const locale = getLocale();
+  const copy = messages[locale].product;
+  const product = getLocalizedProduct(params.slug, locale);
   if (!product) notFound();
 
   const jsonLd = {
@@ -112,7 +118,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Alternating benefits (image/text flips each row) */}
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="Pourquoi vous l'aimerez" title={`Les atouts de ${product.name}`} subtitle={product.sub} />
+          <SectionHeading eyebrow={copy.why} title={`${copy.benefits} ${product.name}`} subtitle={product.sub} />
           <div className="space-y-14">
             {product.benefits.map((b, i) => (
               <Section
@@ -147,7 +153,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Science */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="La science derrière les résultats" title="Pas seulement des mots… une technique étudiée" />
+          <SectionHeading eyebrow={copy.scienceEyebrow} title={copy.scienceTitle} />
           <div className="grid gap-4 sm:grid-cols-3">
             {product.science.map((s) => (
               <div key={s.title} className="card p-6 lift">
@@ -159,12 +165,12 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
 
           <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-brand-rose/50 bg-white p-6 shadow-card">
-            <div className="mb-3 font-bold text-brand-plum">Ingrédients et matières</div>
+            <div className="mb-3 font-bold text-brand-plum">{copy.ingredients}</div>
             <ul className="space-y-2">
-              {product.materials.map((m) => (
-                <li key={m.label} className="flex justify-between border-b border-brand-rose/30 pb-2 text-sm last:border-0">
-                  <span className="font-semibold text-brand-plum">{m.label}</span>
-                  <span className="text-brand-ink/80">{m.value}</span>
+              {product.materials.map((mat) => (
+                <li key={mat.label} className="flex justify-between border-b border-brand-rose/30 pb-2 text-sm last:border-0">
+                  <span className="font-semibold text-brand-plum">{mat.label}</span>
+                  <span className="text-brand-ink/80">{mat.value}</span>
                 </li>
               ))}
             </ul>
@@ -175,7 +181,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Results timeline */}
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="À quoi vous attendre ?" title="Des résultats que vous ressentez, étape par étape" />
+          <SectionHeading eyebrow={copy.expectEyebrow} title={copy.expectTitle} />
           <ResultsTimeline results={product.results} />
         </div>
       </section>
@@ -183,7 +189,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Expert authority */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="L'avis des expertes" title="Recommandé par des professionnelles" />
+          <SectionHeading eyebrow={copy.expertEyebrow} title={copy.expertTitle} />
           <ExpertQuote expert={product.expert} />
         </div>
       </section>
@@ -194,7 +200,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Certificates strip */}
       <section className="section">
         <div className="container-lg text-center">
-          <SectionHeading eyebrow="Sûr et certifié" title="Conforme aux normes reconnues" center />
+          <SectionHeading eyebrow={copy.certEyebrow} title={copy.certTitle} center />
           <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             {product.certificates.map((c) => (
               <span key={c} className="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-white px-5 py-3 font-bold text-brand-plum lift">
@@ -202,7 +208,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </span>
             ))}
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-white px-5 py-3 font-bold text-brand-plum lift">
-              <Award className="h-5 w-5 text-brand-gold" /> Garantie 30 jours
+              <Award className="h-5 w-5 text-brand-gold" /> {copy.guarantee}
             </span>
           </div>
         </div>
@@ -211,7 +217,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Comparison */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="Comparaison" title="Pourquoi choisir Lamsa Glow ?" />
+          <SectionHeading eyebrow={copy.compareEyebrow} title={copy.compareTitle} />
           <ComparisonTable />
         </div>
       </section>
@@ -219,7 +225,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Specs */}
       <section className="section">
         <div className="container-lg mx-auto max-w-2xl">
-          <SectionHeading title="Caractéristiques" />
+          <SectionHeading title={copy.specs} />
           <div className="overflow-hidden rounded-3xl border border-brand-rose/50 bg-white shadow-card">
             {product.specs.map((s) => (
               <div key={s.label} className="flex justify-between border-b border-brand-rose/30 p-4 text-sm last:border-0">
@@ -234,7 +240,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Reviews */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="Avis vérifiés" title="Ce que disent nos clientes" subtitle={`${product.reviewsCount.toLocaleString("fr-FR")} avis, note moyenne ${product.rating.toFixed(1).replace(".", ",")} sur 5`} />
+          <SectionHeading
+            eyebrow={copy.reviewsEyebrow}
+            title={copy.reviewsTitle}
+            subtitle={`${product.reviewsCount.toLocaleString(numberLocale(locale))} ${copy.reviewsMid} ${product.rating.toLocaleString(numberLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${copy.reviewsEnd}`}
+          />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {product.reviews.map((r, i) => (
               <ReviewCard key={i} review={r} />
@@ -252,7 +262,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* FAQ */}
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="Nous vous répondons" title="Questions fréquentes" />
+          <SectionHeading eyebrow={copy.faqEyebrow} title={copy.faqTitle} />
           <FAQ items={product.faq} />
         </div>
       </section>
@@ -260,7 +270,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Cross-sell */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading title="Vous aimerez aussi" subtitle="Complétez votre routine beauté et économisez davantage avec plusieurs articles." />
+          <SectionHeading title={copy.alsoTitle} subtitle={copy.alsoSubtitle} />
           <CrossSell slugs={product.crossSell} />
         </div>
       </section>

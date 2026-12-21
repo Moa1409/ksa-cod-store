@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const recent = [
-  "Salma de Casablanca a confirmé le masque il y a 3 minutes",
-  "Imane de Rabat a commandé la routine complète il y a 7 minutes",
-  "Kenza de Marrakech a ajouté le parfum cheveux il y a 11 minutes",
-  "Yasmine de Fès a commandé les gummies il y a 16 minutes",
-  "Nadia de Tanger a choisi 2 articles (329) il y a 20 minutes",
-  "Amal d'Agadir a renouvelé sa commande il y a 25 minutes",
-];
+import { useLocale } from "@/context/LocaleContext";
 
 export function Marquee() {
+  const { m } = useLocale();
+  const recent = m.marquee;
   const rootRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
   const items = [...recent, ...recent];

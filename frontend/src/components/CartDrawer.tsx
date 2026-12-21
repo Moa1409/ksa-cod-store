@@ -5,7 +5,8 @@ import Image from "next/image";
 import { BadgePercent, Banknote, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, X } from "lucide-react";
 import { CrossSell } from "@/components/CrossSell";
 import { useCart } from "@/context/CartContext";
-import { products } from "@/lib/products";
+import { useLocale } from "@/context/LocaleContext";
+import { getCatalog } from "@/lib/i18n/catalog";
 import { allocatedLineTotals, BASE_PRICE, marginalPriceForNextUnit, productPrice } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
 import { formatMad } from "@/lib/utils";
@@ -22,6 +23,9 @@ export function CartDrawer() {
     setQty,
     removeItem,
   } = useCart();
+  const { locale, m } = useLocale();
+  const products = getCatalog(locale);
+  const c = m.cart;
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -64,13 +68,13 @@ export function CartDrawer() {
         className="fixed inset-y-0 end-0 z-50 flex w-full max-w-md flex-col bg-brand-cream shadow-soft"
         role="dialog"
         aria-modal="true"
-        aria-label="Panier"
+        aria-label={c.title}
       >
         <div className="flex items-center justify-between border-b border-brand-rose/50 p-4">
           <h2 className="flex items-center gap-2 text-lg font-bold text-brand-plum">
-            <ShoppingBag className="h-5 w-5" /> Panier
+            <ShoppingBag className="h-5 w-5" /> {c.title}
           </h2>
-          <button onClick={closeCart} className="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-rose/30" aria-label="Fermer">
+          <button onClick={closeCart} className="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-rose/30" aria-label={c.close}>
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -79,7 +83,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="grid place-items-center py-16 text-center text-ui-muted">
               <ShoppingBag className="mb-3 h-10 w-10 text-brand-rose" />
-              Votre panier est vide
+              {c.empty}
             </div>
           ) : (
             <>
@@ -95,18 +99,18 @@ export function CartDrawer() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-bold text-brand-plum">{it.name}</div>
-                      <div className="text-xs font-semibold text-brand-plum">{formatMad(lineTotals[idx] ?? 0)}</div>
+                      <div className="text-xs font-semibold text-brand-plum">{formatMad(lineTotals[idx] ?? 0, locale)}</div>
                       <div className="mt-1 flex items-center gap-2">
-                        <button onClick={() => setQty(it.slug, it.qty - 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label="Diminuer">
+                        <button onClick={() => setQty(it.slug, it.qty - 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label={c.less}>
                           <Minus className="h-3.5 w-3.5" />
                         </button>
                         <span className="w-6 text-center font-bold">{it.qty}</span>
-                        <button onClick={() => setQty(it.slug, it.qty + 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label="Augmenter">
+                        <button onClick={() => setQty(it.slug, it.qty + 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label={c.more}>
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
-                    <button onClick={() => removeItem(it.slug)} className="grid h-8 w-8 place-items-center rounded-full text-ui-error/70 hover:bg-ui-error/10" aria-label="Supprimer">
+                    <button onClick={() => removeItem(it.slug)} className="grid h-8 w-8 place-items-center rounded-full text-ui-error/70 hover:bg-ui-error/10" aria-label={c.remove}>
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -117,14 +121,14 @@ export function CartDrawer() {
               {count < 3 ? (
                 <div className="mt-3 flex items-center justify-center gap-1.5 rounded-2xl bg-brand-gold/15 p-3 text-center text-sm font-semibold text-brand-plum">
                   <BadgePercent className="h-4 w-4 shrink-0 text-brand-gold" />
-                  Ajoutez un article maintenant pour {formatMad(nextUnitPrice)} seulement et économisez davantage !
+                  {c.nudge} {formatMad(nextUnitPrice, locale)} {c.nudgeEnd}
                 </div>
               ) : null}
 
               {/* Cross-sell */}
               {crossSlugs.length ? (
                 <div className="mt-5">
-                  <CrossSell slugs={crossSlugs} variant="compact" title="Ajoutez à votre commande et économisez" />
+                  <CrossSell slugs={crossSlugs} variant="compact" title={c.cross} />
                 </div>
               ) : null}
             </>
@@ -135,23 +139,23 @@ export function CartDrawer() {
           <div className="border-t border-brand-rose/50 p-4">
             {savings > 0 ? (
               <div className="mb-1 flex justify-between text-sm font-semibold text-ui-success">
-                <span>Vous économisez</span>
-                <span>{formatMad(savings)}</span>
+                <span>{c.save}</span>
+                <span>{formatMad(savings, locale)}</span>
               </div>
             ) : null}
             <div className="mb-3 flex justify-between text-lg font-extrabold text-brand-plum">
-              <span>Total</span>
-              <span>{formatMad(subtotal)}</span>
+              <span>{c.total}</span>
+              <span>{formatMad(subtotal, locale)}</span>
             </div>
             <button onClick={goCheckout} className="btn-primary w-full text-lg">
-              Finaliser la commande
+              {c.checkout}
             </button>
             <div className="mt-3 flex items-center justify-center gap-4 text-xs font-semibold text-brand-plum">
               <span className="inline-flex items-center gap-1">
-                <Banknote className="h-4 w-4 text-brand-gold" /> Paiement à la livraison
+                <Banknote className="h-4 w-4 text-brand-gold" /> {c.cod}
               </span>
               <span className="inline-flex items-center gap-1">
-                <ShieldCheck className="h-4 w-4 text-brand-gold" /> Garantie 30 jours
+                <ShieldCheck className="h-4 w-4 text-brand-gold" /> {c.guarantee}
               </span>
             </div>
           </div>

@@ -6,7 +6,10 @@ import { useRouter } from "next/navigation";
 import { BadgeCheck, BadgePercent, Banknote, Clock, Loader2, Lock, ShieldCheck, Star, TrendingUp, X } from "lucide-react";
 import { Media } from "@/components/Media";
 import { useCart } from "@/context/CartContext";
-import { getProduct, products, type Product } from "@/lib/products";
+import { useLocale } from "@/context/LocaleContext";
+import { getCatalog, getLocalizedProduct } from "@/lib/i18n/catalog";
+import { cityLabel } from "@/lib/i18n/cities";
+import { getProduct, type Product } from "@/lib/products";
 import { allocatedLineTotals, productPrice, UPSELL_PRICE, UPSELL_SECONDS } from "@/lib/pricing";
 import { MA_CITIES } from "@/lib/cities";
 import { isLegitimateOrderPhone, isValidMaPhone } from "@/lib/phone";
@@ -19,6 +22,8 @@ type Stage = "form" | "upsell" | "submitting";
 export function CheckoutModal() {
   const router = useRouter();
   const { items, count, subtotal, savings, isCheckoutOpen, closeCheckout, clear } = useCart();
+  const { locale, m } = useLocale();
+  const products = getCatalog(locale);
 
   const [stage, setStage] = useState<Stage>("form");
   const [name, setName] = useState("");
@@ -42,7 +47,7 @@ export function CheckoutModal() {
     const candidates = products.filter((p) => !inCart.has(p.slug));
     if (!candidates.length) return null;
     return [...candidates].sort((a, b) => b.rating - a.rating)[0];
-  }, [items, count]);
+  }, [items, count, products]);
 
   useEffect(() => {
     if (!isCheckoutOpen) {
@@ -159,7 +164,7 @@ export function CheckoutModal() {
       const msg =
         err instanceof Error && err.message && err.message !== "order failed"
           ? err.message
-          : "Une petite erreur s'est produite. Merci de réessayer. Votre commande n'est pas perdue.";
+          : m.checkout.error;
       setError(msg);
       setStage("form");
     }
@@ -231,6 +236,8 @@ function FormView(props: {
     name, phone, city, touched, nameValid, cityValid, phoneValid, phoneLegit, canSubmit, submitting, error,
     subtotal, savings, items, onName, onPhone, onCity, onBlur, onClose, onSubmit,
   } = props;
+  const { locale, m } = useLocale();
+  const c = m.checkout;
 
   const lineTotals = useMemo(
     () => allocatedLineTotals(items.map((i) => ({ slug: i.slug, qty: i.qty })), subtotal),
@@ -241,12 +248,12 @@ function FormView(props: {
     <div>
       <div className="flex items-center justify-between border-b border-brand-rose/50 p-4">
         <div>
-          <h2 className="text-lg font-extrabold text-brand-plum">Finaliser la commande</h2>
+          <h2 className="text-lg font-extrabold text-brand-plum">{c.title}</h2>
           <p className="inline-flex items-center gap-1 text-xs text-ui-muted">
-            <Lock className="h-3 w-3" /> Dernière étape · vos données sont protégées
+            <Lock className="h-3 w-3" /> {c.secure}
           </p>
         </div>
-        <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-rose/30" aria-label="Fermer">
+        <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-rose/30" aria-label={c.close}>
           <X className="h-5 w-5" />
         </button>
       </div>
@@ -255,16 +262,16 @@ function FormView(props: {
         {/* Social proof + scarcity */}
         <div className="mb-3 flex items-center justify-between rounded-2xl border border-brand-gold/20 bg-brand-rose/20 p-3 text-sm">
           <span className="inline-flex items-center gap-1 font-semibold text-brand-plum">
-            <Star className="h-4 w-4 fill-brand-gold text-brand-gold" /> 4,8/5 · +25 000 clientes
+            <Star className="h-4 w-4 fill-brand-gold text-brand-gold" /> {c.social}
           </span>
           <span className="inline-flex items-center gap-1 font-semibold text-brand-primary">
-            <TrendingUp className="h-4 w-4" /> Quantité limitée
+            <TrendingUp className="h-4 w-4" /> {c.limited}
           </span>
         </div>
 
         {/* Order summary */}
         <div className="mb-4 rounded-2xl border border-brand-rose/50 bg-white p-3">
-          <div className="mb-2 text-sm font-bold text-brand-plum">Récapitulatif</div>
+          <div className="mb-2 text-sm font-bold text-brand-plum">{c.summary}</div>
           <ul className="space-y-2 text-sm">
             {items.map((it, idx) => (
               <li key={it.slug} className="flex items-center justify-between gap-3 text-brand-ink/90">
@@ -278,42 +285,42 @@ function FormView(props: {
                   </span>
                   <span className="truncate">{it.name} ×{it.qty}</span>
                 </span>
-                <span className="shrink-0">{formatMad(lineTotals[idx] ?? 0)}</span>
+                <span className="shrink-0">{formatMad(lineTotals[idx] ?? 0, locale)}</span>
               </li>
             ))}
           </ul>
           {savings > 0 ? (
             <div className="mt-2 flex justify-between text-sm font-semibold text-ui-success">
-              <span>Vous économisez</span>
-              <span>{formatMad(savings)}</span>
+              <span>{c.save}</span>
+              <span>{formatMad(savings, locale)}</span>
             </div>
           ) : null}
           <div className="mt-1 flex justify-between text-base font-extrabold text-brand-plum">
-            <span>Total</span>
-            <span>{formatMad(subtotal)}</span>
+            <span>{c.total}</span>
+            <span>{formatMad(subtotal, locale)}</span>
           </div>
         </div>
 
         <form onSubmit={onSubmit} noValidate>
-          <label className="mb-1 block text-sm font-semibold text-brand-plum">Nom</label>
+          <label className="mb-1 block text-sm font-semibold text-brand-plum">{c.name}</label>
           <input
             value={name}
             onChange={(e) => onName(e.target.value)}
             onBlur={onBlur}
-            placeholder="Votre nom"
+            placeholder={c.namePh}
             className="mb-1 w-full rounded-2xl border border-brand-rose bg-white px-4 py-3 outline-none focus:border-brand-primary"
             autoComplete="name"
           />
           {touched && !nameValid ? (
-            <p className="mb-2 text-sm text-ui-error">Merci d&apos;indiquer votre nom</p>
+            <p className="mb-2 text-sm text-ui-error">{c.nameErr}</p>
           ) : <div className="mb-2" />}
 
-          <label className="mb-1 block text-sm font-semibold text-brand-plum">Téléphone</label>
+          <label className="mb-1 block text-sm font-semibold text-brand-plum">{c.phone}</label>
           <input
             value={phone}
             onChange={(e) => onPhone(e.target.value)}
             onBlur={onBlur}
-            placeholder="06XXXXXXXX"
+            placeholder={c.phonePh}
             inputMode="numeric"
             dir="ltr"
             className={`w-full rounded-2xl border bg-white px-4 py-3 text-left outline-none focus:border-brand-primary ${
@@ -322,16 +329,16 @@ function FormView(props: {
             autoComplete="tel"
           />
           {touched && !phoneValid ? (
-            <p className="mt-1 text-sm text-ui-error">Saisissez un numéro marocain valide commençant par 06 ou 07</p>
+            <p className="mt-1 text-sm text-ui-error">{c.phoneErr}</p>
           ) : touched && phoneValid && !phoneLegit ? (
-            <p className="mt-1 text-sm text-ui-error">Ce numéro n&apos;est pas accepté. Merci de saisir votre vrai numéro.</p>
+            <p className="mt-1 text-sm text-ui-error">{c.phoneFake}</p>
           ) : phoneLegit ? (
             <p className="mt-1 inline-flex items-center gap-1 text-sm text-ui-success">
-              <BadgeCheck className="h-4 w-4" /> Numéro valide
+              <BadgeCheck className="h-4 w-4" /> {c.phoneOk}
             </p>
           ) : null}
 
-          <label className="mb-1 mt-3 block text-sm font-semibold text-brand-plum">Ville</label>
+          <label className="mb-1 mt-3 block text-sm font-semibold text-brand-plum">{c.city}</label>
           <select
             value={city}
             onChange={(e) => onCity(e.target.value)}
@@ -340,13 +347,13 @@ function FormView(props: {
               touched && !cityValid ? "border-ui-error" : "border-brand-rose"
             }`}
           >
-            <option value="">Choisissez votre ville</option>
-            {MA_CITIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
+            <option value="">{c.cityPh}</option>
+            {MA_CITIES.map((cityName) => (
+              <option key={cityName} value={cityName}>{cityLabel(locale, cityName)}</option>
             ))}
           </select>
           {touched && !cityValid ? (
-            <p className="mt-1 text-sm text-ui-error">Choisissez la ville de livraison</p>
+            <p className="mt-1 text-sm text-ui-error">{c.cityErr}</p>
           ) : null}
 
           {error ? <p className="mt-3 rounded-xl bg-ui-error/10 p-2 text-sm text-ui-error">{error}</p> : null}
@@ -354,21 +361,21 @@ function FormView(props: {
           <button type="submit" disabled={!canSubmit} className="btn-primary mt-4 flex w-full items-center justify-center gap-2 text-lg">
             {submitting ? (
               <>
-                <Loader2 className="h-5 w-5 animate-spin" /> Confirmation de votre commande...
+                <Loader2 className="h-5 w-5 animate-spin" /> {c.sending}
               </>
             ) : (
-              "Confirmer la commande — paiement à la livraison"
+              c.submit
             )}
           </button>
         </form>
 
         <p className="mt-3 text-center text-xs text-brand-ink/70">
-          En confirmant, nous vous appelons pour valider l&apos;adresse avant l&apos;expédition. Vous ne payez qu&apos;à la réception.
+          {c.note}
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-brand-plum">
-          <span className="inline-flex items-center gap-1"><Banknote className="h-4 w-4 text-brand-gold" /> Paiement à la livraison</span>
-          <span className="inline-flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-brand-gold" /> Retour sous 30 jours</span>
-          <span className="inline-flex items-center gap-1"><Lock className="h-4 w-4 text-brand-gold" /> Données protégées</span>
+          <span className="inline-flex items-center gap-1"><Banknote className="h-4 w-4 text-brand-gold" /> {c.cod}</span>
+          <span className="inline-flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-brand-gold" /> {c.returns}</span>
+          <span className="inline-flex items-center gap-1"><Lock className="h-4 w-4 text-brand-gold" /> {c.data}</span>
         </div>
       </div>
     </div>
@@ -386,6 +393,8 @@ function UpsellView({
   onAccept: () => void;
   onDecline: () => void;
 }) {
+  const { locale, m } = useLocale();
+  const c = m.checkout;
   const pct = Math.max(0, Math.min(100, (seconds / UPSELL_SECONDS) * 100));
   const discount = Math.round(((product.price - UPSELL_PRICE) / product.price) * 100);
   return (
@@ -393,16 +402,16 @@ function UpsellView({
       <span className="blob end-0 top-0 h-40 w-40 bg-brand-gold/30" />
       <div className="relative">
         <div className="mx-auto mb-2 inline-flex items-center gap-2 rounded-full bg-ui-error/10 px-3 py-1 text-sm font-bold text-ui-error">
-          <Clock className="h-4 w-4" /> L&apos;offre expire dans {seconds} seconde{seconds > 1 ? "s" : ""}
+          <Clock className="h-4 w-4" /> {c.expires} {seconds} {seconds > 1 ? c.seconds : c.second}
         </div>
         <div className="mx-auto mb-3 h-1.5 w-40 overflow-hidden rounded-full bg-brand-rose/40">
           <div className="h-full rounded-full bg-gradient-to-r from-ui-error to-brand-gold transition-all duration-1000 ease-linear" style={{ width: `${pct}%` }} />
         </div>
 
-        <div className="pill-gold mx-auto"><BadgePercent className="h-4 w-4" /> Remise de {discount} % — valable avec cette commande</div>
-        <h2 className="mt-2 text-xl font-extrabold text-brand-plum">Complétez votre routine avant que le prix ne change</h2>
+        <div className="pill-gold mx-auto"><BadgePercent className="h-4 w-4" /> {c.discount} {discount}{c.discountEnd}</div>
+        <h2 className="mt-2 text-xl font-extrabold text-brand-plum">{c.upsellTitle}</h2>
         <p className="mt-1 text-sm text-brand-ink/80">
-          {product.name} à {formatMad(UPSELL_PRICE)} seulement avec votre commande actuelle — ensuite, le tarif habituel s&apos;applique.
+          {product.name} {c.at} {formatMad(UPSELL_PRICE, locale)} {c.upsellBody}
         </p>
 
         <div className="mx-auto my-4 max-w-[200px]">
@@ -412,21 +421,21 @@ function UpsellView({
         </div>
 
         <div className="mb-4 flex items-center justify-center gap-3">
-          <span className="text-ui-muted line-through">{formatMad(product.price)}</span>
-          <span className="text-3xl font-extrabold text-brand-primary">{formatMad(UPSELL_PRICE)}</span>
+          <span className="text-ui-muted line-through">{formatMad(product.price, locale)}</span>
+          <span className="text-3xl font-extrabold text-brand-primary">{formatMad(UPSELL_PRICE, locale)}</span>
           <span className="rounded-full bg-ui-success/15 px-2 py-0.5 text-xs font-bold text-ui-success">
-            Économisez {formatMad(product.price - UPSELL_PRICE)}
+            {c.upsellSave} {formatMad(product.price - UPSELL_PRICE, locale)}
           </span>
         </div>
 
         <button onClick={onAccept} className="btn-primary w-full text-lg">
-          Oui, je l&apos;ajoute à {formatMad(UPSELL_PRICE)} — je paie à la livraison
+          {c.upsellYes} {formatMad(UPSELL_PRICE, locale)} {c.upsellYesEnd}
         </button>
         <button onClick={onDecline} className="btn-ghost mt-2 w-full text-ui-muted">
-          Non, finaliser sans cet ajout
+          {c.upsellNo}
         </button>
         <p className="mt-3 inline-flex items-center gap-1 text-xs text-ui-muted">
-          <Banknote className="h-3.5 w-3.5 text-brand-gold" /> Ajouté au paiement à la livraison — aucun paiement maintenant
+          <Banknote className="h-3.5 w-3.5 text-brand-gold" /> {c.upsellNote}
         </p>
       </div>
     </div>

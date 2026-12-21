@@ -6,21 +6,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, Menu, ShoppingBag, X } from "lucide-react";
 import { CollapsibleMenu } from "@/components/CollapsibleMenu";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Logo } from "@/components/Logo";
 import { useCart } from "@/context/CartContext";
-import { products } from "@/lib/products";
+import { useLocale } from "@/context/LocaleContext";
+import { getCatalog } from "@/lib/i18n/catalog";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-const nav = [
-  { href: "/", label: "Accueil" },
-  { href: "/shop", label: "Boutique" },
-  { href: "/about", label: "À propos" },
-];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { count, openCart, hydrated } = useCart();
+  const { locale, m } = useLocale();
+  const products = getCatalog(locale);
+  const nav = [
+    { href: "/", label: m.nav.home },
+    { href: "/shop", label: m.nav.shop },
+    { href: "/about", label: m.nav.about },
+  ];
   const [menuOpen, setMenuOpen] = useState(false);
 
   if (
@@ -48,7 +51,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="group relative">
-            <button className="btn-ghost text-sm">Nos produits</button>
+            <button className="btn-ghost text-sm">{m.nav.products}</button>
             <div className="invisible absolute end-0 top-full z-50 w-64 rounded-2xl border border-brand-rose/50 bg-white p-2 opacity-0 shadow-soft transition group-hover:visible group-hover:opacity-100">
               {products.map((p) => (
                 <Link
@@ -65,16 +68,17 @@ export function SiteHeader() {
             </div>
           </div>
           <Link href="/contact" className="btn-ghost text-sm">
-            Contactez-nous
+            {m.nav.contact}
           </Link>
         </nav>
 
         <div className="flex items-center gap-1">
+          <LanguageSwitch />
           <button
             type="button"
             onClick={openCart}
             className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-brand-rose/30"
-            aria-label="Panier"
+            aria-label={m.nav.cart}
           >
             <ShoppingBag className="h-5 w-5 text-brand-plum" />
             {hydrated && count > 0 ? (
@@ -87,7 +91,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-rose/30 md:hidden"
-            aria-label="Menu"
+            aria-label={m.nav.menu}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -115,7 +119,7 @@ export function SiteHeader() {
             </Link>
           ))}
 
-          <CollapsibleMenu title="Nos produits">
+          <CollapsibleMenu title={m.nav.products}>
             <div className="px-1">
               {products.map((p) => (
                 <Link
@@ -138,7 +142,7 @@ export function SiteHeader() {
             onClick={closeMenu}
             className="block rounded-xl px-3 py-3 font-semibold text-brand-plum hover:bg-brand-rose/30"
           >
-            Contactez-nous
+            {m.nav.contact}
           </Link>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
