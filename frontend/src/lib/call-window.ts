@@ -1,12 +1,12 @@
-/** Confirmation call window in Asia/Riyadh: 09:00–21:00 */
+/** Confirmation call window in Africa/Casablanca: 09:00–21:00 */
 
-const RIYADH_TZ = "Asia/Riyadh";
+const CASA_TZ = "Africa/Casablanca";
 const WINDOW_START = 9;
 const WINDOW_END = 21;
 
-function riyadhHour(now = new Date()): number {
+function casaHour(now = new Date()): number {
   const hourStr = new Intl.DateTimeFormat("en-GB", {
-    timeZone: RIYADH_TZ,
+    timeZone: CASA_TZ,
     hour: "numeric",
     hour12: false,
   }).format(now);
@@ -14,15 +14,13 @@ function riyadhHour(now = new Date()): number {
 }
 
 export function isWithinCallWindow(now = new Date()): boolean {
-  const hour = riyadhHour(now);
+  const hour = casaHour(now);
   return hour >= WINDOW_START && hour < WINDOW_END;
 }
 
 export type CallTiming = {
   inWindow: boolean;
-  /** Short line for banners / step 1 */
   headline: string;
-  /** Supporting line */
   detail: string;
 };
 
@@ -30,13 +28,13 @@ export function getCallTiming(now = new Date()): CallTiming {
   if (isWithinCallWindow(now)) {
     return {
       inWindow: true,
-      headline: "بنكلمكِ خلال أقل من ١٠ دقائق",
-      detail: "فريق التأكيد يتواصل الآن لتثبيت عنوانكِ قبل الشحن.",
+      headline: "Nous vous appelons dans moins de 10 minutes",
+      detail: "L'équipe de confirmation vous contacte maintenant pour valider l'adresse avant l'expédition.",
     };
   }
   return {
     inWindow: false,
-    headline: "طلبكِ محفوظ — بنكلمكِ بكرا الصباح بدري",
-    detail: "نافذة الاتصال من ٩ صباحًا إلى ٩ مساءً (توقيت الرياض).",
+    headline: "Votre commande est enregistrée — nous vous appelons demain matin",
+    detail: "Les appels ont lieu de 9h à 21h (heure du Maroc).",
   };
 }

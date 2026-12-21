@@ -21,11 +21,11 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { TrustBar } from "@/components/TrustBar";
 import { getCallTiming } from "@/lib/call-window";
 import { readLastOrder, type LastOrder } from "@/lib/order";
-import { formatKsaDisplay } from "@/lib/phone";
+import { formatMaDisplay } from "@/lib/phone";
 import { allocatedLineTotals, orderTotal } from "@/lib/pricing";
 import { getProduct, products, type Review } from "@/lib/products";
 import { CALLER_DISPLAY_PHONE } from "@/lib/site";
-import { cn, formatSar } from "@/lib/utils";
+import { cn, formatMad } from "@/lib/utils";
 
 function ProductThumb({
   src,
@@ -49,7 +49,7 @@ function ProductThumb({
         <Image src={src} alt={alt} fill className="object-cover object-center" sizes="160px" priority={priority} />
       ) : (
         <span className="absolute inset-0 grid place-items-center text-xs font-bold text-brand-plum/50">
-          لمسة
+          Lamsa
         </span>
       )}
     </span>
@@ -57,9 +57,9 @@ function ProductThumb({
 }
 
 const RESULT_LINES: Record<string, string> = {
-  "keratin-collagen-mask": "شعر أنعم وأقوى بعد أول جلسات الماسك — ترميم تحسّينه تحت الحجاب.",
-  "hair-perfume-mist": "انتعاش ثابت تحت الحجاب بدون تثقيل — لمسة ثقة كل ما طلعِتِ.",
-  "hair-skin-nails-gummies": "روتين يومي بسيط لشعر وبشرة وأظافر… عادة تلتزمين فيها.",
+  "keratin-collagen-mask": "Des cheveux plus doux et plus forts dès les premières séances de masque — une réparation que vous ressentez, y compris sous le voile.",
+  "hair-perfume-mist": "Une fraîcheur durable sous le voile, sans alourdir — une touche de confiance à chaque sortie.",
+  "hair-skin-nails-gummies": "Une routine quotidienne simple pour cheveux, peau et ongles… une habitude facile à tenir.",
 };
 
 function firstName(full: string): string {
@@ -72,10 +72,10 @@ function resultLineForOrder(order: LastOrder): string {
     .map((i) => RESULT_LINES[i.slug])
     .filter(Boolean);
   if (!lines.length) {
-    return "روتين معتمد يوصل لبابكِ — وتدفعين بعد ما تشوفين المنتج.";
+    return "Une routine certifiée arrive chez vous — et vous payez après avoir vu le produit.";
   }
   if (lines.length === 1) return lines[0];
-  return "روتين دار متكامل يوصل لبابكِ: ترميم، انتعاش تحت الحجاب، ودعم من الداخل.";
+  return "Une routine complète de la maison arrive chez vous : réparation, fraîcheur sous le voile, et soutien de l'intérieur.";
 }
 
 function reviewsForOrder(order: LastOrder | null): Review[] {
@@ -117,7 +117,7 @@ export default function ThankYouPage() {
     ? orderTotal(orderLines, order.upsell?.price ?? 0)
     : 0;
   const name = order?.customer_name ? firstName(order.customer_name) : "";
-  const phoneDisplay = order?.phone ? formatKsaDisplay(order.phone) : "";
+  const phoneDisplay = order?.phone ? formatMaDisplay(order.phone) : "";
   const reviews = reviewsForOrder(order);
 
   return (
@@ -134,7 +134,7 @@ export default function ThankYouPage() {
               <p className="mt-0.5 text-xs text-white/85 sm:text-sm">{callTiming.detail}</p>
               {phoneDisplay ? (
                 <p className="mt-1 text-sm font-bold">
-                  بنتصل على:{" "}
+                  Nous vous appelons au :{" "}
                   <span className="font-latin tracking-wide" dir="ltr">
                     {phoneDisplay}
                   </span>
@@ -143,13 +143,13 @@ export default function ThankYouPage() {
             </div>
           </div>
           <div className="rounded-xl bg-white/10 px-3 py-2 text-xs leading-relaxed sm:max-w-sm sm:text-sm">
-            <p className="font-bold">المكالمة قد تظهر برقم جديد / غير محفوظ</p>
+            <p className="font-bold">L&apos;appel peut apparaître avec un numéro nouveau / non enregistré</p>
             <p className="mt-0.5 text-white/90">
-              اردّي عشان نثبّت العنوان قبل الشحن — التأكيد مو دفع، الدفع عند الباب.
+              Répondez pour que nous validions l&apos;adresse avant l&apos;expédition — la confirmation n&apos;est pas un paiement, le paiement se fait à la livraison.
             </p>
             {CALLER_DISPLAY_PHONE ? (
               <p className="mt-1 font-semibold" dir="ltr">
-                ابحثي عن: {CALLER_DISPLAY_PHONE}
+                Recherchez : {CALLER_DISPLAY_PHONE}
               </p>
             ) : null}
           </div>
@@ -165,21 +165,21 @@ export default function ThankYouPage() {
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-ui-success/10 sm:h-20 sm:w-20">
               <CheckCircle2 className="h-10 w-10 text-ui-success sm:h-12 sm:w-12" />
             </div>
-            <div className="eyebrow mx-auto mt-4">تم بنجاح</div>
+            <div className="eyebrow mx-auto mt-4">Commande confirmée</div>
             <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">
               {name ? (
                 <>
-                  تم استلام طلبكِ يا <span className="gradient-text">{name}</span>
+                  Votre commande a bien été reçue, <span className="gradient-text">{name}</span>
                 </>
               ) : (
                 <>
-                  تم استلام <span className="gradient-text">طلبكِ</span> بنجاح
+                  Votre <span className="gradient-text">commande</span> a bien été reçue
                 </>
               )}
             </h1>
             {order ? (
               <p className="mt-2 text-sm text-brand-ink/80 sm:text-base">
-                رقم الطلب:{" "}
+                Numéro de commande :{" "}
                 <span className="font-latin font-bold tracking-wide text-brand-plum" dir="ltr">
                   {order.order_number}
                 </span>
@@ -187,7 +187,7 @@ export default function ThankYouPage() {
             ) : null}
             <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-brand-rose/20 px-3 py-1 text-sm font-semibold text-brand-plum">
               <Star className="h-4 w-4 fill-brand-gold text-brand-gold" />
-              انضممتِ لأكثر من ٢٥٬٠٠٠ عميلة سعيدة
+              Vous rejoignez plus de 25 000 clientes satisfaites
             </div>
 
             {/* Ordered product images */}
@@ -220,11 +220,11 @@ export default function ThankYouPage() {
           <div className="mt-6 grid gap-2 rounded-2xl border border-brand-rose/50 bg-white/80 p-4 text-start sm:grid-cols-2">
             <div className="flex items-start gap-2 text-sm text-brand-plum">
               <Volume2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
-              <span>خلّي جوالكِ مفتوح والصوت واضح — بنكلمكِ قريب.</span>
+              <span>Gardez votre téléphone allumé, sonnerie audible — nous vous appelons bientôt.</span>
             </div>
             <div className="flex items-start gap-2 text-sm text-brand-plum">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
-              <span>التأكيد لتثبيت العنوان فقط — ما فيه تحويل ولا دفع الآن.</span>
+              <span>La confirmation sert uniquement à valider l&apos;adresse — aucun virement ni paiement maintenant.</span>
             </div>
           </div>
 
@@ -232,11 +232,11 @@ export default function ThankYouPage() {
           {order ? (
             <div className="mt-6 rounded-3xl border border-brand-rose/50 bg-white p-4 shadow-card sm:p-6">
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-                <h2 className="text-lg font-extrabold text-brand-plum">ملخّص طلبكِ</h2>
+                <h2 className="text-lg font-extrabold text-brand-plum">Récapitulatif de votre commande</h2>
                 {order.city ? (
                   <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink/80">
                     <MapPin className="h-4 w-4 text-brand-primary" />
-                    التوصيل إلى: {order.city}
+                    Livraison à : {order.city}
                   </p>
                 ) : null}
               </div>
@@ -256,9 +256,9 @@ export default function ThankYouPage() {
                       />
                       <div className="min-w-0 flex-1">
                         <p className="font-bold leading-snug text-brand-plum">{it.name}</p>
-                        <p className="mt-0.5 text-sm text-ui-muted">الكمية: {it.qty}</p>
+                        <p className="mt-0.5 text-sm text-ui-muted">Quantité : {it.qty}</p>
                         <p className="mt-1 text-base font-extrabold text-brand-plum">
-                          {formatSar(lineTotals[idx] ?? 0)}
+                          {formatMad(lineTotals[idx] ?? 0)}
                         </p>
                       </div>
                     </li>
@@ -273,9 +273,9 @@ export default function ThankYouPage() {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="font-bold leading-snug text-brand-plum">{order.upsell.name}</p>
-                      <p className="mt-0.5 text-sm font-semibold text-brand-gold">عرض خاص</p>
+                      <p className="mt-0.5 text-sm font-semibold text-brand-gold">Offre spéciale</p>
                       <p className="mt-1 text-base font-extrabold text-brand-plum">
-                        {formatSar(order.upsell.price)}
+                        {formatMad(order.upsell.price)}
                       </p>
                     </div>
                   </li>
@@ -284,44 +284,44 @@ export default function ThankYouPage() {
 
               <div className="mt-4 flex items-end justify-between border-t border-brand-rose/40 pt-4">
                 <div>
-                  <p className="text-sm font-semibold text-ui-muted">الإجمالي</p>
-                  <p className="text-xs font-semibold text-ui-success">الدفع عند الاستلام</p>
+                  <p className="text-sm font-semibold text-ui-muted">Total</p>
+                  <p className="text-xs font-semibold text-ui-success">Paiement à la livraison</p>
                 </div>
-                <p className="text-2xl font-extrabold text-brand-plum">{formatSar(displayTotal)}</p>
+                <p className="text-2xl font-extrabold text-brand-plum">{formatMad(displayTotal)}</p>
               </div>
             </div>
           ) : loaded ? (
             <p className="mt-6 rounded-2xl border border-brand-rose/40 bg-white/70 p-4 text-center text-sm text-ui-muted">
-              لم نجد تفاصيل الطلب في هذه الجلسة. إذا أكملتِ الطلب فبنتواصل معكِ قريبًا لتأكيد العنوان.
+              Nous n&apos;avons pas trouvé les détails de la commande dans cette session. Si vous avez finalisé la commande, nous vous contactons bientôt pour confirmer l&apos;adresse.
             </p>
           ) : null}
 
           {/* Journey */}
           <div className="mt-8 rounded-3xl border border-brand-rose/50 bg-white/80 p-5 sm:p-6">
             <h2 className="mb-4 text-center text-lg font-extrabold text-brand-plum">
-              من الاتصال… لعند بابكِ
+              De l&apos;appel… jusqu&apos;à votre porte
             </h2>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 {
                   icon: PhoneCall,
-                  n: "١",
-                  t: "نثبّت العنوان",
+                  n: "1",
+                  t: "Nous validons l'adresse",
                   d: callTiming.inWindow
-                    ? "اتصال خلال أقل من ١٠ دقائق"
-                    : "اتصال بكرا الصباح بدري من ٩ ص",
+                    ? "Appel dans moins de 10 minutes"
+                    : "Appel demain matin dès 9 h",
                 },
                 {
                   icon: Truck,
-                  n: "٢",
-                  t: "نجهّز ونشحن",
-                  d: "توصيل ٢–٤ أيام لكل المملكة",
+                  n: "2",
+                  t: "Nous préparons et expédions",
+                  d: "24–72 h dans les grandes villes, 3–5 jours ailleurs",
                 },
                 {
                   icon: DoorOpen,
-                  n: "٣",
-                  t: "تستلمين وتدفعين",
-                  d: "عند الباب + ضمان ٣٠ يوم",
+                  n: "3",
+                  t: "Vous recevez et vous payez",
+                  d: "À la porte + garantie 30 jours",
                 },
               ].map(({ icon: Icon, n, t, d }) => (
                 <div key={t} className="rounded-2xl bg-brand-rose/15 p-4 text-center">
@@ -340,27 +340,27 @@ export default function ThankYouPage() {
           {/* Excitement */}
           <div className="mt-8 space-y-5">
             <SectionHeading
-              eyebrow="استعدّي للتجربة"
-              title="الدقيقة الجاية… تغيّر روتينكِ"
-              subtitle="تأكيد سريع، توصيل لبابكِ، ونتيجة تحسّينها من أول استخدام."
+              eyebrow="Préparez-vous à l'expérience"
+              title="Le prochain instant… change votre routine"
+              subtitle="Une confirmation rapide, une livraison chez vous, et un résultat que vous ressentez dès la première utilisation."
             />
             <div className="space-y-4 text-start">
               <div>
-                <p className="text-sm font-bold text-brand-primary">الجلسة</p>
+                <p className="text-sm font-bold text-brand-primary">L&apos;appel</p>
                 <p className="mt-1 text-brand-ink/90">
-                  الدقيقة اللي بنكلمكِ فيها = نثبّت عنوانكِ ونجهّز طلبكِ للشحن.
+                  L&apos;instant où nous vous appelons = nous validons votre adresse et préparons votre commande pour l&apos;expédition.
                 </p>
               </div>
               <div>
-                <p className="text-sm font-bold text-brand-primary">عند الباب</p>
+                <p className="text-sm font-bold text-brand-primary">À la porte</p>
                 <p className="mt-1 text-brand-ink/90">
-                  تفتحين وتستلمين وتدفعين — بدون تحويل مسبق وبدون مفاجآت.
+                  Vous ouvrez, vous recevez et vous payez — sans virement préalable et sans surprise.
                 </p>
               </div>
               <div>
-                <p className="text-sm font-bold text-brand-primary">النتيجة</p>
+                <p className="text-sm font-bold text-brand-primary">Le résultat</p>
                 <p className="mt-1 text-brand-ink/90">
-                  {order ? resultLineForOrder(order) : "روتين معتمد يوصل لبابكِ — وتدفعين بعد ما تشوفين المنتج."}
+                  {order ? resultLineForOrder(order) : "Une routine certifiée arrive chez vous — et vous payez après avoir vu le produit."}
                 </p>
               </div>
             </div>
@@ -372,9 +372,9 @@ export default function ThankYouPage() {
       <section className="section bg-white/50">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="دليل اجتماعي"
-            title="عميلات أكّدن واستلمن"
-            subtitle="نفس منطق COD: تأكيد ثم شحن ثم دفع عند الباب."
+            eyebrow="Preuve sociale"
+            title="Des clientes ont confirmé et reçu"
+            subtitle="La même logique COD : confirmation, puis expédition, puis paiement à la porte."
           />
           <div className="grid gap-4 md:grid-cols-3">
             {reviews.map((r, i) => (
@@ -390,9 +390,9 @@ export default function ThankYouPage() {
           {suggestProducts.length ? (
             <>
               <SectionHeading
-                eyebrow="أكملي الروتين"
-                title="أكملي روتين الدار قبل ما نكلمكِ"
-                subtitle="الإضافة تروح لطلبكِ القادم — ووفّري أكثر مع القطع المتعددة."
+                eyebrow="Complétez la routine"
+                title="Complétez la routine de la maison avant notre appel"
+                subtitle="L'ajout rejoint votre prochaine commande — et vous économisez davantage avec plusieurs articles."
               />
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {suggestProducts.map((p) => (
@@ -403,12 +403,12 @@ export default function ThankYouPage() {
           ) : (
             <div className="mx-auto max-w-xl rounded-3xl border border-brand-rose/50 bg-white/80 p-6 text-center sm:p-8">
               <Sparkles className="mx-auto h-8 w-8 text-brand-gold" />
-              <h2 className="mt-3 text-xl font-extrabold text-brand-plum">روتينكِ مكتمل</h2>
+              <h2 className="mt-3 text-xl font-extrabold text-brand-plum">Votre routine est complète</h2>
               <p className="mt-2 text-brand-ink/85">
-                ماسك + عطر شعر + علكات — دار العناية كاملة في طريقها لبابكِ. ثبّتي الاتصال عشان يوصل أسرع.
+                Masque + parfum cheveux + gummies — la maison de soin complète est en route vers votre porte. Répondez à l&apos;appel pour qu&apos;elle arrive plus vite.
               </p>
               <Link href="/shop" className="btn-secondary mt-5 inline-flex">
-                زيارة المتجر
+                Visiter la boutique
               </Link>
             </div>
           )}
@@ -416,7 +416,7 @@ export default function ThankYouPage() {
           {suggestProducts.length ? (
             <div className="mt-8 text-center">
               <Link href="/shop" className="btn-secondary">
-                مواصلة التسوّق
+                Continuer vos achats
               </Link>
             </div>
           ) : null}

@@ -3,7 +3,7 @@ import { isBackendNetworkError, postBackendJson } from "@/lib/backend-fetch";
 import { cartSubtotal, CURRENCY, UPSELL_PRICE, type CartLine } from "@/lib/pricing";
 import { formatApiErrorDetail } from "@/lib/api-error";
 import { getServerApiUrl } from "@/lib/server-api";
-import { normalizeKsaPhone } from "@/lib/phone";
+import { normalizeMaPhone } from "@/lib/phone";
 import { getProduct } from "@/lib/products";
 
 const API_URL = getServerApiUrl();
@@ -62,7 +62,7 @@ async function forwardSheetEmergency(order: {
   const skus = order.items.map((i) => getProduct(i.slug)?.sku || i.slug);
   const qtys = order.items.map((i) => String(i.qty));
   const date = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Riyadh",
+    timeZone: "Africa/Casablanca",
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -75,14 +75,14 @@ async function forwardSheetEmergency(order: {
     order: {
       date,
       order: order.order_number,
-      country: "KSA",
+      country: "MA",
       name: order.customer_name,
       phone: order.phone,
       product: names.join("/"),
       sku: skus.join("/"),
       quantity: qtys.join("/"),
       totalprice: order.total,
-      currency: "SAR",
+      currency: "MAD",
       status: "emergency-frontend",
     },
   };
@@ -108,18 +108,18 @@ function emergencyOrder(body: Record<string, unknown>) {
     .filter((it) => it.slug && it.qty > 0 && getProduct(it.slug));
 
   if (!items.length) {
-    return { error: "السلة فارغة أو المنتجات غير معروفة." as const };
+    return { error: "Le panier est vide ou les produits sont inconnus." as const };
   }
 
-  const phone = normalizeKsaPhone(String(body.phone || ""));
+  const phone = normalizeMaPhone(String(body.phone || ""));
   if (!phone) {
-    return { error: "رقم جوال سعودي غير صحيح" as const };
+    return { error: "Numéro de téléphone marocain invalide" as const };
   }
 
   const customer_name = String(body.customer_name || "").trim();
   const city = String(body.city || "").trim();
   if (!customer_name || !city) {
-    return { error: "من فضلكِ أكملي الاسم والمدينة." as const };
+    return { error: "Merci de renseigner le nom et la ville." as const };
   }
 
   const lines: CartLine[] = items.map((it) => ({ slug: it.slug, qty: it.qty }));
@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ detail: "طلب غير صالح." }, { status: 400 });
+    return NextResponse.json({ detail: "Demande invalide." }, { status: 400 });
   }
 
   if (MOCK_ORDERS) {
@@ -230,7 +230,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { detail: "تعذّر إرسال الطلب، حاولي مرة أخرى." },
+      { detail: "Impossible d'envoyer la commande. Merci de réessayer." },
       { status: 502 },
     );
   }

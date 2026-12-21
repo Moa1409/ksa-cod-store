@@ -7,12 +7,12 @@ import { StarRating } from "@/components/StarRating";
 import { useCart } from "@/context/CartContext";
 import { getProduct, type Product } from "@/lib/products";
 import { track } from "@/lib/tracking";
-import { formatSar } from "@/lib/utils";
+import { formatMad } from "@/lib/utils";
 
 export function CrossSell({
   slugs,
   variant = "grid",
-  title = "قد يعجبكِ أيضًا",
+  title = "Vous aimerez aussi",
 }: {
   slugs: string[];
   variant?: "grid" | "compact";
@@ -41,13 +41,13 @@ export function CrossSell({
               <Media label={p.gallery[0]} emoji={p.emoji} src={p.image} aspect="square" fit="cover" className="h-14 w-14 shrink-0 rounded-xl" sizes="56px" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-bold text-brand-plum">{p.name}</div>
-                <div className="text-xs text-ui-muted">{formatSar(p.price)}</div>
+                <div className="text-xs text-ui-muted">{formatMad(p.price)}</div>
               </div>
               <button
                 type="button"
                 onClick={() => add(p)}
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-primary text-white hover:bg-brand-primaryDark"
-                aria-label={`أضيفي ${p.name}`}
+                aria-label={`Ajouter ${p.name}`}
               >
                 <Plus className="h-5 w-5" />
               </button>
@@ -70,10 +70,10 @@ export function CrossSell({
               {p.name}
             </Link>
             <StarRating value={p.rating} size={12} />
-            <div className="mt-1 font-extrabold text-brand-plum">{formatSar(p.price)}</div>
+            <div className="mt-1 font-extrabold text-brand-plum">{formatMad(p.price)}</div>
           </div>
           <button type="button" onClick={() => add(p)} className="btn-secondary shrink-0 px-4 py-2 text-sm">
-            <Plus className="h-4 w-4" /> أضيفي
+            <Plus className="h-4 w-4" /> Ajouter
           </button>
         </div>
       ))}

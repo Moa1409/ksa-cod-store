@@ -31,17 +31,17 @@ export function SiteFooter() {
             <Logo />
           </div>
           <p className="mt-4 text-sm text-brand-cream/80">
-            دار العناية التجميلية المعتمدة في بيتكِ — عناية من برا ومن جوّا. مكوّنات فعّالة مكتوبة بوضوح، شهادات ISO · GMP، وهوية تفتخرين فيها عند الباب.
+            La maison de soin certifiée, livrée chez vous — un rituel de l&apos;extérieur et de l&apos;intérieur. Actifs clairement nommés, certificats ISO · GMP, et une identité dont vous pouvez être fière à la livraison.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-xs text-brand-cream/80">
             <span className="inline-flex items-center gap-1">
               <BadgeCheck className="h-4 w-4 text-brand-gold" /> ISO 22716 · GMP · MSDS
             </span>
             <span className="inline-flex items-center gap-1">
-              <Banknote className="h-4 w-4 text-brand-gold" /> الدفع عند الاستلام
+              <Banknote className="h-4 w-4 text-brand-gold" /> Paiement à la livraison
             </span>
             <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-4 w-4 text-brand-gold" /> ضمان ٣٠ يوم
+              <ShieldCheck className="h-4 w-4 text-brand-gold" /> Garantie 30 jours
             </span>
           </div>
           <div className="mt-4 flex gap-3 text-sm">
@@ -53,10 +53,10 @@ export function SiteFooter() {
 
         {/* Desktop columns */}
         <div className="hidden sm:block">
-          <h3 className="mb-3 font-bold text-brand-cream">تسوّقي</h3>
+          <h3 className="mb-3 font-bold text-brand-cream">Boutique</h3>
           <FooterLinks>
             <li>
-              <Link href="/shop" className="hover:text-brand-gold">المتجر</Link>
+              <Link href="/shop" className="hover:text-brand-gold">Tous les produits</Link>
             </li>
             {products.map((p) => (
               <li key={p.slug}>
@@ -69,13 +69,13 @@ export function SiteFooter() {
         </div>
 
         <div className="hidden sm:block">
-          <h3 className="mb-3 font-bold text-brand-cream">المتجر</h3>
+          <h3 className="mb-3 font-bold text-brand-cream">La maison</h3>
           <FooterLinks>
             <li>
-              <Link href="/about" className="hover:text-brand-gold">من نحن</Link>
+              <Link href="/about" className="hover:text-brand-gold">À propos</Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-brand-gold">تواصلي معنا</Link>
+              <Link href="/contact" className="hover:text-brand-gold">Contactez-nous</Link>
             </li>
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-brand-gold" dir="ltr">
@@ -87,29 +87,29 @@ export function SiteFooter() {
         </div>
 
         <div className="hidden sm:block">
-          <h3 className="mb-3 font-bold text-brand-cream">السياسات</h3>
+          <h3 className="mb-3 font-bold text-brand-cream">Politiques</h3>
           <FooterLinks>
             <li>
-              <Link href="/policies/shipping" className="hover:text-brand-gold">الشحن والتوصيل</Link>
+              <Link href="/policies/shipping" className="hover:text-brand-gold">Livraison</Link>
             </li>
             <li>
-              <Link href="/policies/returns" className="hover:text-brand-gold">الاستبدال والاسترجاع</Link>
+              <Link href="/policies/returns" className="hover:text-brand-gold">Retours et échanges</Link>
             </li>
             <li>
-              <Link href="/policies/privacy" className="hover:text-brand-gold">الخصوصية</Link>
+              <Link href="/policies/privacy" className="hover:text-brand-gold">Confidentialité</Link>
             </li>
             <li>
-              <Link href="/policies/terms" className="hover:text-brand-gold">الشروط والأحكام</Link>
+              <Link href="/policies/terms" className="hover:text-brand-gold">Conditions générales</Link>
             </li>
           </FooterLinks>
         </div>
 
         {/* Mobile collapsible menus */}
         <div className="sm:hidden">
-          <CollapsibleMenu title="تسوّقي" variant="dark" className="!border-brand-cream/20">
+          <CollapsibleMenu title="Boutique" variant="dark" className="!border-brand-cream/20">
             <FooterLinks>
               <li>
-                <Link href="/shop" className="hover:text-brand-gold">المتجر</Link>
+                <Link href="/shop" className="hover:text-brand-gold">Tous les produits</Link>
               </li>
               {products.map((p) => (
                 <li key={p.slug}>
@@ -121,13 +121,13 @@ export function SiteFooter() {
             </FooterLinks>
           </CollapsibleMenu>
 
-          <CollapsibleMenu title="المتجر" variant="dark" className="!border-brand-cream/20">
+          <CollapsibleMenu title="La maison" variant="dark" className="!border-brand-cream/20">
             <FooterLinks>
               <li>
-                <Link href="/about" className="hover:text-brand-gold">من نحن</Link>
+                <Link href="/about" className="hover:text-brand-gold">À propos</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-brand-gold">تواصلي معنا</Link>
+                <Link href="/contact" className="hover:text-brand-gold">Contactez-nous</Link>
               </li>
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-brand-gold" dir="ltr">
@@ -138,19 +138,19 @@ export function SiteFooter() {
             </FooterLinks>
           </CollapsibleMenu>
 
-          <CollapsibleMenu title="السياسات" variant="dark" className="!border-brand-cream/20">
+          <CollapsibleMenu title="Politiques" variant="dark" className="!border-brand-cream/20">
             <FooterLinks>
               <li>
-                <Link href="/policies/shipping" className="hover:text-brand-gold">الشحن والتوصيل</Link>
+                <Link href="/policies/shipping" className="hover:text-brand-gold">Livraison</Link>
               </li>
               <li>
-                <Link href="/policies/returns" className="hover:text-brand-gold">الاستبدال والاسترجاع</Link>
+                <Link href="/policies/returns" className="hover:text-brand-gold">Retours et échanges</Link>
               </li>
               <li>
-                <Link href="/policies/privacy" className="hover:text-brand-gold">الخصوصية</Link>
+                <Link href="/policies/privacy" className="hover:text-brand-gold">Confidentialité</Link>
               </li>
               <li>
-                <Link href="/policies/terms" className="hover:text-brand-gold">الشروط والأحكام</Link>
+                <Link href="/policies/terms" className="hover:text-brand-gold">Conditions générales</Link>
               </li>
             </FooterLinks>
           </CollapsibleMenu>
@@ -159,7 +159,7 @@ export function SiteFooter() {
 
       <div className="border-t border-brand-cream/15">
         <div className="container-lg flex flex-col items-center justify-between gap-2 py-4 text-xs text-brand-cream/70 sm:flex-row">
-          <span>© 2026 لمسة توهج — جميع الحقوق محفوظة</span>
+          <span>© 2026 Lamsa Glow — Tous droits réservés</span>
           <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1 hover:text-brand-gold" dir="ltr">
             <Mail className="h-3.5 w-3.5" />
             {CONTACT_EMAIL}

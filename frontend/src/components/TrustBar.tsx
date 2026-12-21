@@ -2,10 +2,10 @@ import { Award, BadgeCheck, Banknote, ShieldCheck, Truck } from "lucide-react";
 
 const items = [
   { icon: BadgeCheck, label: "ISO 22716 · GMPC · GMP · MSDS · COA" },
-  { icon: Banknote, label: "ادفعي بعد الاستلام والفحص" },
-  { icon: ShieldCheck, label: "ضمان ٣٠ يوم — المخاطرة علينا" },
-  { icon: Truck, label: "توصيل ٢–٤ أيام لكل المملكة" },
-  { icon: Award, label: "+٢٥٬٠٠٠ سعودية · ⭐ ٤٫٩" },
+  { icon: Banknote, label: "Payez après réception et vérification" },
+  { icon: ShieldCheck, label: "Garantie 30 jours — le risque est pour nous" },
+  { icon: Truck, label: "Livraison 24–72 h dans les grandes villes" },
+  { icon: Award, label: "+25 000 clientes au Maroc · ⭐ 4,9" },
 ];
 
 export function TrustBar() {

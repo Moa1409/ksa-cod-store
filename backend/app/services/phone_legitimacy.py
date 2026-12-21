@@ -4,7 +4,7 @@ from app.core.config import settings
 
 
 def is_test_order_phone(phone_normalized: str) -> bool:
-    """Whitelisted test numbers (e.g. 0550000000) — always allowed."""
+    """Whitelisted test numbers (e.g. 0600000000) — always allowed."""
     return phone_normalized in settings.test_order_phones_normalized
 
 
@@ -17,7 +17,7 @@ def _is_sequential(digits: str) -> bool:
 
 
 def phone_rejection_message() -> str:
-    return "رقم الجوال غير مقبول للطلب. تأكّدي من إدخال رقمكِ الحقيقي."
+    return "Ce numéro n'est pas accepté. Merci d'indiquer votre vrai numéro de téléphone."
 
 
 def is_legitimate_order_phone(phone_normalized: str) -> bool:
@@ -25,26 +25,26 @@ def is_legitimate_order_phone(phone_normalized: str) -> bool:
     if is_test_order_phone(phone_normalized):
         return True
 
-    # Canonical form: 9665XXXXXXXX (12 digits)
-    if not phone_normalized.startswith("9665") or len(phone_normalized) != 12:
+    # Canonical form: 2126XXXXXXXX or 2127XXXXXXXX (12 digits)
+    if len(phone_normalized) != 12 or not (
+        phone_normalized.startswith("2126") or phone_normalized.startswith("2127")
+    ):
         return False
 
-    local = phone_normalized[3:]  # 5XXXXXXXX (9 digits)
-    suffix = local[1:]  # 8 digits after leading 5
+    local = phone_normalized[3:]  # 6XXXXXXXX / 7XXXXXXXX
+    suffix = local[1:]  # 8 digits after leading 6/7
 
-    # Block fake test range 0550000001–0550000009
-    if local.startswith("55000000") and local != "550000000":
-        return False
+    # Block fake test range 0600000001–0600000009 / 0700000001–0700000009
+    if local[1:] == "0000000" + local[-1] and local[-1] != "0":
+        if local.startswith("60000000") or local.startswith("70000000"):
+            return False
 
-    # All identical digits (e.g. 0555555555)
     if len(set(suffix)) == 1:
         return False
 
-    # Obvious sequences (e.g. 0512345678)
     if _is_sequential(suffix):
         return False
 
-    # Too many zeros — placeholder numbers (e.g. 0500000001)
     if suffix.count("0") >= 5:
         return False
 

@@ -206,7 +206,7 @@ export function StatusDonut({
               {formatNumber(total)}
             </text>
             <text x="60" y="72" textAnchor="middle" fontSize="8" fill={COLORS.muted}>
-              orders
+              commandes
             </text>
           </svg>
           <ul className="w-full space-y-2 text-sm">
@@ -238,13 +238,13 @@ export function FunnelCard({
   orders: number;
 }) {
   const steps = [
-    { label: "Page views", value: views, color: COLORS.gold },
-    { label: "Clicks", value: clicks, color: COLORS.primary },
-    { label: "Orders", value: orders, color: COLORS.ink },
+    { label: "Pages vues", value: views, color: COLORS.gold },
+    { label: "Clics", value: clicks, color: COLORS.primary },
+    { label: "Commandes", value: orders, color: COLORS.ink },
   ];
   const max = Math.max(...steps.map((s) => s.value), 1);
   return (
-    <ChartCard title="Conversion funnel" subtitle="KSA traffic only">
+    <ChartCard title="Entonnoir de conversion" subtitle="Trafic Maroc uniquement">
       <div className="space-y-3">
         {steps.map((s, i) => (
           <div key={s.label}>
@@ -255,8 +255,8 @@ export function FunnelCard({
             <div className="mx-auto h-9 overflow-hidden rounded-xl bg-brand-rose/40" style={{ width: `${40 + (s.value / max) * 60}%` }}>
               <div className="grid h-full place-items-center text-xs font-bold text-white" style={{ background: s.color }}>
                 {i > 0 && steps[i - 1].value
-                  ? `${((s.value / steps[i - 1].value) * 100).toFixed(1)}% of previous`
-                  : "Top of funnel"}
+                  ? `${((s.value / steps[i - 1].value) * 100).toFixed(1)} % de l'étape précédente`
+                  : "Haut de l'entonnoir"}
               </div>
             </div>
           </div>
@@ -296,7 +296,7 @@ function Legend({ color, label }: { color: string; label: string }) {
 }
 
 function Empty() {
-  return <p className="py-10 text-center text-sm text-ui-muted">No data in this range</p>;
+  return <p className="py-10 text-center text-sm text-ui-muted">Aucune donnée sur cette période</p>;
 }
 
 function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {

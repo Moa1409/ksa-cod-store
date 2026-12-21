@@ -12,32 +12,32 @@ import { TrustBar } from "@/components/TrustBar";
 import { products } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "المتجر — روتين دار العناية",
+  title: "Boutique — routine de la maison de soin",
   description:
-    "ماسك كيراتين كولاجين · عطر شعر للحجاب · علكات الجمال. دار عناية تجميلية معتمدة: ISO 22716 · GMP · MSDS · COA · الدفع عند الاستلام.",
+    "Masque kératine collagène · parfum cheveux pour le voile · gummies beauté. Maison de soin cosmétique certifiée : ISO 22716 · GMP · MSDS · COA · paiement à la livraison.",
 };
 
 const brandStats = [
-  { value: "+٢٥٬٠٠٠", label: "امرأة سعودية وثقت فينا" },
-  { value: "٤.٩/٥", label: "تقييمات حقيقية" },
-  { value: "٣٠ يوم", label: "ضمان… المخاطرة علينا" },
-  { value: "٢–٤ أيام", label: "لباب بيتكِ" },
+  { value: "+25 000", label: "femmes au Maroc nous ont fait confiance" },
+  { value: "4,9/5", label: "avis authentiques" },
+  { value: "30 jours", label: "de garantie… le risque est pour nous" },
+  { value: "24–72 h", label: "dans les grandes villes" },
 ];
 
 const reviews = [products[0].reviews[0], products[1].reviews[0], products[2].reviews[0]];
 
 const faq = [
   {
-    q: "كيف أوفّر أكثر؟",
-    a: "كل ما زادت القطع زاد التوفير: قطعة بسعرها · قطعتان ٣٢٩ · ٣ قطع ٤٩٩ ر.س. اخلطي الماسك والمِست والعلكات براحتكِ.",
+    q: "Comment économiser davantage ?",
+    a: "Plus il y a d'articles, plus l'économie augmente : 1 article à son prix · 2 articles 329 DH · 3 articles 499 DH. Combinez le masque, la brume et les gummies comme vous le souhaitez.",
   },
   {
-    q: "أقدر أدمج منتجات مختلفة؟",
-    a: "نعم — العرض على عدد القطع في السلة، مو على نوع واحد. كثير ياخذون الماسك + العطر أولًا.",
+    q: "Puis-je mélanger des produits différents ?",
+    a: "Oui — l'offre porte sur le nombre d'articles dans le panier, pas sur un seul type. Beaucoup de clientes prennent d'abord le masque + le parfum.",
   },
   {
-    q: "أدفع متى؟",
-    a: "عند الاستلام فقط. تفحصين الطلب عند المندوب وبعدين تدفعين — بدون تحويل مسبق.",
+    q: "Quand dois-je payer ?",
+    a: "À la livraison uniquement. Vous vérifiez la commande auprès du livreur, puis vous payez — sans virement préalable.",
   },
 ];
 
@@ -47,13 +47,13 @@ export default function ShopPage() {
       <section className="relative overflow-hidden bg-mesh">
         <span className="blob end-0 top-0 h-64 w-64 bg-brand-rose/50" />
         <div className="container-lg relative py-14 text-center sm:py-20">
-          <p className="font-display text-2xl font-bold text-brand-plum sm:text-3xl">لمسة توهج</p>
-          <p className="mt-1 text-sm font-bold text-brand-primary">روتين دار العناية التجميلية</p>
+          <p className="font-display text-2xl font-bold text-brand-plum sm:text-3xl">Lamsa Glow</p>
+          <p className="mt-1 text-sm font-bold text-brand-primary">La routine de la maison de soin</p>
           <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">
-            اختاري عنايتكِ… <span className="gradient-text">وادفعي لمّا تستلمين</span>
+            Choisissez votre soin… <span className="gradient-text">et payez à la réception</span>
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-lg text-brand-ink/85">
-            ترميم موضعي · انتعاش تحت الحجاب · دعم من الداخل — بمعايير العلامات اللي تثقين فيها، مو منتجات عشوائية.
+            Réparation topique · fraîcheur sous le voile · soutien de l&apos;intérieur — aux standards des marques auxquelles vous faites confiance, pas des produits au hasard.
           </p>
         </div>
       </section>
@@ -79,21 +79,21 @@ export default function ShopPage() {
       <section className="section bg-white/50">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="عرض يخلي التأكيد أسهل"
-            title="كل ما كملتِ روتينكِ… وفّرتِ أكثر"
-            subtitle="الأذكى عند معظم عميلاتنا: ماسك + عطر (٣٢٩) أو الروتين الكامل (٤٩٩)."
+            eyebrow="Une offre qui facilite la confirmation"
+            title="Plus votre routine est complète… plus vous économisez"
+            subtitle="Le choix le plus fréquent chez nos clientes : masque + parfum (329 DH) ou la routine complète (499 DH)."
           />
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { t: "قطعة واحدة", p: "من ١٤٩ ر.س", note: "جرّبي بطلتكِ الأولى", hot: false },
-              { t: "قطعتان", p: "٣٢٩ ر.س", note: "الأكثر تأكيدًا · ماسك + عطر", hot: true },
-              { t: "٣ قطع", p: "٤٩٩ ر.س", note: "الروتين الكامل · أقصى توفير", hot: false },
+              { t: "1 article", p: "dès 149 DH", note: "Essayez votre premier geste", hot: false },
+              { t: "2 articles", p: "329 DH", note: "Le plus confirmé · masque + parfum", hot: true },
+              { t: "3 articles", p: "499 DH", note: "La routine complète · économie maximale", hot: false },
             ].map((b) => (
               <div
                 key={b.t}
                 className={`card p-6 text-center lift ${b.hot ? "border-brand-primary ring-2 ring-brand-primary/30" : ""}`}
               >
-                {b.hot ? <div className="pill-gold mx-auto mb-2">اختيار العميلات</div> : null}
+                {b.hot ? <div className="pill-gold mx-auto mb-2">Choix des clientes</div> : null}
                 <div className="text-lg font-bold text-brand-plum">{b.t}</div>
                 <div className="my-2 text-3xl font-extrabold text-brand-primary">{b.p}</div>
                 <div className="text-sm font-semibold text-ui-success">{b.note}</div>
@@ -107,7 +107,7 @@ export default function ShopPage() {
 
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="من استلمن قبلكِ" title="تقييمات تخلي التردد يروح" />
+          <SectionHeading eyebrow="Celles qui ont reçu avant vous" title="Des avis qui dissipent l'hésitation" />
           <div className="grid gap-4 sm:grid-cols-3">
             {reviews.map((r, i) => (
               <ReviewCard key={i} review={r} />
@@ -121,7 +121,7 @@ export default function ShopPage() {
 
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="قبل ما تضغطين تأكيد" title="أسئلة سريعة" />
+          <SectionHeading eyebrow="Avant de confirmer" title="Questions rapides" />
           <FAQ items={faq} />
         </div>
       </section>

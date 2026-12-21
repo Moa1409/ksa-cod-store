@@ -37,12 +37,12 @@ def parse_range(date_from: str | None, date_to: str | None) -> tuple[datetime, d
 
 
 def _valid_order_filter():
-    """Orders from valid KSA non-VPN traffic (or legacy rows without geo)."""
+    """Orders from valid Morocco non-VPN traffic (or legacy rows without geo)."""
     return (Order.geo_allowed.is_(True)) | (Order.geo_allowed.is_(None) & Order.geo_vpn.is_not(True))
 
 
 def dashboard_metrics(db: Session, start: datetime, end: datetime) -> dict[str, Any]:
-    # --- Site events (only counted = valid KSA) ---
+    # --- Site events (only counted = valid Morocco) ---
     page_views = db.scalar(
         select(func.count())
         .select_from(SiteEvent)
@@ -78,7 +78,7 @@ def dashboard_metrics(db: Session, start: datetime, end: datetime) -> dict[str, 
         .where(SiteEvent.created_at <= end)
     ) or 0
 
-    # --- Orders (valid KSA) ---
+    # --- Orders (valid Morocco) ---
     orders_count = db.scalar(
         select(func.count())
         .select_from(Order)
@@ -187,8 +187,9 @@ def dashboard_metrics(db: Session, start: datetime, end: datetime) -> dict[str, 
             "page_views": int(page_views),
             "clicks": int(clicks),
             "unique_sessions": int(unique_sessions),
+            "blocked_or_non_ma_events": int(blocked_events),
             "blocked_or_non_ksa_events": int(blocked_events),
-            "note": "Only KSA non-VPN traffic is counted (MaxMind).",
+            "note": "Seuls le trafic Maroc hors VPN est compté (MaxMind).",
         },
         "orders": {
             "count": int(orders_count),

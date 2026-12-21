@@ -49,7 +49,7 @@ export function StarRating({
       <span className="text-sm font-semibold text-brand-plum">{formatRating(clamped)}</span>
       {count != null ? (
         <span className="text-sm text-ui-muted">
-          ({count.toLocaleString("ar-SA")})
+          ({count.toLocaleString("fr-FR")})
         </span>
       ) : null}
     </div>

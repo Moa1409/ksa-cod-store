@@ -47,4 +47,4 @@ class OrderIn(BaseModel):
 class OrderOut(BaseModel):
     order_number: str
     total: float
-    currency: str = "SAR"
+    currency: str = "MAD"

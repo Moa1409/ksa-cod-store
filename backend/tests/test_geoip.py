@@ -18,36 +18,36 @@ def _geo_settings(monkeypatch):
     monkeypatch.setattr(settings, "MAXMIND_ACCOUNT_ID", "123456")
     monkeypatch.setattr(settings, "MAXMIND_LICENSE_KEY", "test_license")
     monkeypatch.setattr(settings, "ENV", "production")
-    monkeypatch.setattr(settings, "ORDER_WHITELIST_PHONES", "0550000000")
+    monkeypatch.setattr(settings, "ORDER_WHITELIST_PHONES", "0600000000")
 
 
 def test_whitelist_phone():
-    assert is_whitelisted_phone("966550000000") is True
-    assert is_whitelisted_phone("966501234567") is False
+    assert is_whitelisted_phone("212600000000") is True
+    assert is_whitelisted_phone("212612345678") is False
 
 
 def test_allows_ksa_clean_ip():
     payload = {
-        "country": {"iso_code": "SA"},
+        "country": {"iso_code": "MA"},
         "traits": {"is_anonymous_vpn": False, "is_hosting_provider": False},
     }
     with patch("app.services.geoip._fetch_insights", return_value=payload):
         result = check_order_ip("1.2.3.4")
     assert result.allowed is True
-    assert result.country == "SA"
+    assert result.country == "MA"
 
 
-def test_blocks_non_ksa():
-    payload = {"country": {"iso_code": "AE"}, "traits": {}}
+def test_blocks_non_ma():
+    payload = {"country": {"iso_code": "SA"}, "traits": {}}
     with patch("app.services.geoip._fetch_insights", return_value=payload):
         result = check_order_ip("1.2.3.4")
     assert result.allowed is False
-    assert result.reason == "not_ksa"
+    assert result.reason == "not_ma"
 
 
 def test_blocks_vpn():
     payload = {
-        "country": {"iso_code": "SA"},
+        "country": {"iso_code": "MA"},
         "traits": {"is_anonymous_vpn": True},
     }
     with patch("app.services.geoip._fetch_insights", return_value=payload):
@@ -59,7 +59,7 @@ def test_blocks_vpn():
 
 def test_blocks_hosting_provider():
     payload = {
-        "country": {"iso_code": "SA"},
+        "country": {"iso_code": "MA"},
         "traits": {"is_hosting_provider": True},
     }
     with patch("app.services.geoip._fetch_insights", return_value=payload):
@@ -95,7 +95,7 @@ def test_private_ip_fail_open_in_prod():
 
 def test_blocks_public_proxy():
     payload = {
-        "country": {"iso_code": "SA"},
+        "country": {"iso_code": "MA"},
         "traits": {"is_public_proxy": True},
     }
     with patch("app.services.geoip._fetch_insights", return_value=payload):
@@ -106,7 +106,7 @@ def test_blocks_public_proxy():
 
 
 def test_geo_block_messages():
-    assert "السعودية" in geo_block_message(GeoCheckResult(False, "not_ksa"))
+    assert "Maroc" in geo_block_message(GeoCheckResult(False, "not_ma"))
     assert "VPN" in geo_block_message(GeoCheckResult(False, "vpn_or_proxy"))
 
 

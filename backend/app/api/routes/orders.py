@@ -22,7 +22,7 @@ from app.services import catalog
 from app.services.capi.common import ConversionEvent
 from app.services.capi.dispatch import dispatch
 from app.services.order_number import generate_order_number
-from app.services.phone import normalize_ksa, to_e164
+from app.services.phone import normalize_ma, to_e164
 from app.services.geoip import check_order_ip, geo_block_message, is_whitelisted_phone
 from app.services.phone_legitimacy import (
     is_legitimate_order_phone,
@@ -136,7 +136,7 @@ def create_order(
         log.exception("create_order crashed: %s", exc)
         raise HTTPException(
             status_code=500,
-            detail="تعذّر إرسال الطلب حاليًا. حاولي مرة أخرى.",
+            detail="Impossible d'envoyer la commande pour le moment. Merci de réessayer.",
         ) from exc
 
 
@@ -147,9 +147,12 @@ def _create_order(
     db: Session,
 ) -> OrderOut:
     # 1) validate + normalize phone (never trust client)
-    phone = normalize_ksa(payload.phone)
+    phone = normalize_ma(payload.phone)
     if not phone:
-        raise HTTPException(status_code=422, detail="\u0631\u0642\u0645 \u062c\u0648\u0627\u0644 \u0633\u0639\u0648\u062f\u064a \u063a\u064a\u0631 \u0635\u062d\u064a\u062d")
+        raise HTTPException(
+            status_code=422,
+            detail="Numéro marocain invalide. Utilisez un mobile commençant par 06 ou 07.",
+        )
     phone_e164 = to_e164(payload.phone) or ("+" + phone)
 
     # 1b) geo / VPN gate — whitelist skips MaxMind entirely (no 500 on lookup failure)
@@ -185,7 +188,7 @@ def _create_order(
 
     city = (payload.city or "").strip() or None
     if not city:
-        raise HTTPException(status_code=422, detail="من فضلكِ اختاري المدينة")
+        raise HTTPException(status_code=422, detail="Merci de choisir votre ville.")
 
     # 2) validate slugs
     for it in payload.items:
@@ -301,11 +304,14 @@ def _create_order(
             log.exception("order persist failed: %s", exc)
             raise HTTPException(
                 status_code=500,
-                detail="تعذّر حفظ الطلب حاليًا. حاولي مرة أخرى.",
+                detail="Impossible d'enregistrer la commande pour le moment. Merci de réessayer.",
             ) from exc
 
     if order is None:
-        raise HTTPException(status_code=500, detail="تعذّر إنشاء الطلب. حاولي مرة أخرى.")
+        raise HTTPException(
+            status_code=500,
+            detail="Impossible de créer la commande. Merci de réessayer.",
+        )
 
     log.info(
         "order %s created (%s items, total %s, phone %s)",

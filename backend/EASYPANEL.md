@@ -76,16 +76,16 @@ ADMIN_SESSION_SECRET=another-long-random-secret
 
 WEB_CONCURRENCY=1
 
-# MaxMind — block VPN/proxy and non-Saudi orders (GeoIP2 Insights required)
+# MaxMind — block VPN/proxy and non-Morocco orders (GeoIP2 Insights required)
 MAXMIND_ORDER_CHECK_ENABLED=true
 MAXMIND_ACCOUNT_ID=your_account_id
 MAXMIND_LICENSE_KEY=your_license_key
-MAXMIND_REQUIRE_KSA=true
+MAXMIND_REQUIRE_MA=true
 MAXMIND_BLOCK_VPN_PROXY=true
 
-# Test phone bypasses geo/VPN check (0550000000 only)
-ORDER_WHITELIST_PHONES=0550000000
-TEST_ORDER_PHONES=0550000000
+# Test phone bypasses geo/VPN check (0600000000 only)
+ORDER_WHITELIST_PHONES=0600000000
+TEST_ORDER_PHONES=0600000000
 
 # CAPI (server) — runtime env. Tokens never go in GitHub.
 ENABLE_CAPI=true
@@ -159,7 +159,7 @@ Copy `DATABASE_URL` from EasyPanel → your Postgres service → **Connection st
 ## Health check
 `GET https://api.lamsaglow.shop/health` should return:
 ```json
-{"status":"ok","db":"ok","tables":4,"migrations_ok":true,"geo_check":true,"maxmind":"configured","block_vpn_proxy":true,"require_ksa":true}
+{"status":"ok","db":"ok","tables":4,"migrations_ok":true,"geo_check":true,"maxmind":"configured","block_vpn_proxy":true,"require_ksa":true,"require_ma":true,"allowed_country":"MA"}
 ```
 
 ## Google Sheet orders webhook
@@ -181,7 +181,7 @@ Copy `DATABASE_URL` from EasyPanel → your Postgres service → **Connection st
 `date, order, country, name, phone, product, sku, quantity, totalprice, currency, status`
 
 Example row:
-`01/05/2026, lam-KCM7429_HMP3841-20260501-a1b2, KSA, Sara, 966504752333, لمسة كيراتين كولاجين/لمسة عطر الشعر, lam-KCM7429/lam-HMP3841, 1/2, 329, SAR, (empty)`
+`01/05/2026, lam-KCM7429_HMP3841-20260501-a1b2, MA, Sara, 212661875698, Masque Kératine Collagène/Brume Parfum Cheveux, lam-KCM7429/lam-HMP3841, 1/2, 329, MAD, (empty)`
 
 Paste `docs/assets/google-apps-script.gs` into Apps Script. Set `SHEET_NAME` to your tab (`Feuille 1`) and `SHARED_SECRET` to match backend.
 

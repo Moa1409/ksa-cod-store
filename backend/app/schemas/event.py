@@ -25,7 +25,7 @@ class TrackEventIn(BaseModel):
     event_name: str  # PageView | ViewContent | AddToCart | InitiateCheckout | Purchase
     event_id: str
     value: float | None = None
-    currency: str = "SAR"
+    currency: str = "MAD"
     contents: list[EventContent] = []
     num_items: int = 0
     event_source_url: str | None = None

@@ -22,9 +22,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-tajawal)", "system-ui", "sans-serif"],
-        display: ["var(--font-reem)", "var(--font-tajawal)", "serif"],
-        latin: ["var(--font-tajawal)", "system-ui", "sans-serif"],
+        sans: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        display: ["var(--font-cormorant)", "var(--font-outfit)", "serif"],
+        latin: ["var(--font-outfit)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "2xl": "1rem",

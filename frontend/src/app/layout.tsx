@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Reem_Kufi, Tajawal } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 import { HeadPixels } from "@/components/HeadPixels";
 import { Providers } from "@/components/Providers";
@@ -7,25 +7,25 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { env } from "@/lib/env";
 
-const tajawal = Tajawal({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
-  variable: "--font-tajawal",
+const outfit = Outfit({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-outfit",
   display: "swap",
   preload: true,
 });
-const reem = Reem_Kufi({
-  subsets: ["arabic"],
-  weight: ["700"],
-  variable: "--font-reem",
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700"],
+  variable: "--font-cormorant",
   display: "swap",
   preload: false,
 });
 
-const siteName = "لمسة توهج";
-const defaultTitle = "لمسة توهج | Lamsa Glow — دار العناية التجميلية المعتمدة في بيتكِ";
+const siteName = "Lamsa Glow";
+const defaultTitle = "Lamsa Glow | Maison de soin certifiée, livrée chez vous au Maroc";
 const defaultDescription =
-  "لمسة توهج — دار عناية تجميلية بمعايير عالمية: ماسك كيراتين كولاجين، عطر شعر للحجاب، وعلكات الجمال. ISO 22716 · GMP · MSDS · COA · الدفع عند الاستلام.";
+  "Lamsa Glow — maison de soin aux standards internationaux : masque kératine collagène, brume parfum cheveux et gummies beauté. ISO 22716 · GMP · MSDS · COA · Paiement à la livraison.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -37,44 +37,43 @@ export const metadata: Metadata = {
   applicationName: siteName,
   authors: [{ name: "Lamsa Glow" }],
   keywords: [
-    "لمسة توهج",
     "Lamsa Glow",
-    "ماسك شعر",
-    "عطر شعر",
-    "علكات جمال",
-    "كيراتين",
-    "كولاجين",
-    "الدفع عند الاستلام",
-    "السعودية",
+    "masque cheveux",
+    "parfum cheveux",
+    "gummies beauté",
+    "kératine",
+    "collagène",
+    "paiement à la livraison",
+    "Maroc",
   ],
   openGraph: {
     type: "website",
-    locale: "ar_SA",
+    locale: "fr_MA",
     url: env.siteUrl,
     siteName,
-    title: "لمسة توهج | دار العناية التجميلية المعتمدة",
+    title: "Lamsa Glow | Maison de soin certifiée",
     description:
-      "مكوّنات فعّالة مكتوبة بوضوح · شهادات ISO وGMP · ثقة عند الباب. Certified beauty care house for the Saudi woman.",
+      "Actifs clairement nommés · certificats ISO et GMP · confiance à la livraison. Maison de soin pour le Maroc.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "لمسة توهج — روتين دار العناية التجميلية",
+        alt: "Lamsa Glow — routine de la maison de soin",
         type: "image/jpeg",
       },
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "لمسة توهج — روتين دار العناية التجميلية",
+        alt: "Lamsa Glow — routine de la maison de soin",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "لمسة توهج | دار العناية التجميلية المعتمدة",
+    title: "Lamsa Glow | Maison de soin certifiée",
     description: defaultDescription,
     images: ["/og-image.jpg"],
   },
@@ -102,7 +101,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${env.siteUrl}/#organization`,
-      name: "لمسة توهج",
+      name: "Lamsa Glow",
       alternateName: "Lamsa Glow",
       url: env.siteUrl,
       logo: {
@@ -118,16 +117,16 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${env.siteUrl}/#website`,
       url: env.siteUrl,
-      name: "لمسة توهج | Lamsa Glow",
+      name: "Lamsa Glow",
       publisher: { "@id": `${env.siteUrl}/#organization` },
-      inLanguage: "ar-SA",
+      inLanguage: "fr-MA",
     },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${tajawal.variable} ${reem.variable}`}>
+    <html lang="fr" dir="ltr" className={`${outfit.variable} ${cormorant.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

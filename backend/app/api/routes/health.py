@@ -11,7 +11,7 @@ from app.services.sheets import ping_sheet_webhook
 
 router = APIRouter()
 
-BUILD_ID = "capi-payloads-2026-08-12"
+BUILD_ID = "morocco-ma-2026-12-21"
 
 
 @router.get("/")
@@ -46,7 +46,9 @@ def health(db: Session = Depends(get_db)) -> dict:
         "geo_check": settings.MAXMIND_ORDER_CHECK_ENABLED,
         "maxmind": "configured" if maxmind_configured() else "missing",
         "block_vpn_proxy": settings.MAXMIND_BLOCK_VPN_PROXY,
-        "require_ksa": settings.MAXMIND_REQUIRE_KSA,
+        "require_ksa": settings.MAXMIND_REQUIRE_MA,
+        "require_ma": settings.MAXMIND_REQUIRE_MA,
+        "allowed_country": "MA",
         "sheet_webhook": "configured" if settings.GOOGLE_SHEET_WEBHOOK_URL else "missing",
         "sheet_secret": "configured" if settings.SHEET_SHARED_SECRET else "missing",
     }

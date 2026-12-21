@@ -5,22 +5,22 @@ const badges = [
   {
     icon: ShieldCheck,
     title: "ISO 22716 / GMPC",
-    body: "معيار تصنيع التجميل العالمي — نفس منطق دور العناية الكبيرة لماسك الكيراتين وعطر الشعر.",
+    body: "La norme mondiale de fabrication cosmétique — la même exigence que les grandes maisons de soin pour le masque kératine et le parfum cheveux.",
   },
   {
     icon: BadgeCheck,
-    title: "MSDS لكل دفعة",
-    body: "ورقة سلامة المكوّنات من المصنع — شفافية صناعية قبل ما تأمنين المنتج على شعركِ.",
+    title: "MSDS pour chaque lot",
+    body: "La fiche de sécurité des ingrédients fournie par l'usine — une transparence industrielle avant de confier le produit à vos cheveux.",
   },
   {
     icon: FlaskConical,
-    title: "COA + مكوّنات فعّالة بالاسم",
-    body: "شهادة تحليل الدفعة + كيراتين · كولاجين · بيوتين · أرغان · جوجوبا — مكتوبة بوضوح، مو شعارات.",
+    title: "COA + actifs nommés",
+    body: "Certificat d'analyse du lot + kératine · collagène · biotine · argan · jojoba — écrits clairement, sans slogans vides.",
   },
   {
     icon: FileCheck2,
-    title: "GMP للعلكات",
-    body: "علكات الجمال بشهادات GMP / ISO 22000 / HACCP — دعم داخلي بشفافية غذائية، مو علاج طبي.",
+    title: "GMP pour les gummies",
+    body: "Gummies beauté avec certificats GMP / ISO 22000 / HACCP — un soutien interne avec transparence alimentaire, sans prétention médicale.",
   },
 ];
 
@@ -29,9 +29,9 @@ export function Authority() {
     <section className="section bg-mesh">
       <div className="container-lg">
         <SectionHeading
-          eyebrow="سلطة ومعايير"
-          title="ليش تبدو لمسة توهج مثل دار عناية عالمية؟"
-          subtitle="لأن الثقة تُبنى على الشهادة والمكوّن والمعيار — مو على ضغط الإعلان. هذي هويتنا."
+          eyebrow="Autorité et normes"
+          title="Pourquoi Lamsa Glow se présente comme une maison de soin internationale ?"
+          subtitle="Parce que la confiance se construit sur le certificat, l'actif et la norme — pas sur la pression publicitaire. C'est notre identité."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {badges.map(({ icon: Icon, title, body }) => (
@@ -45,8 +45,8 @@ export function Authority() {
           ))}
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-ui-muted">
-          نعرض الشهادات التي نملك نسخها من المصنع فقط. النتائج التجميلية قد تختلف. المكملات الغذائية ليست علاجًا طبيًا —
-          ولسنا صيدلية طبية مرخّصة لصرف الدواء — إحنا دار عناية تجميلية معتمدة.
+          Nous n&apos;affichons que les certificats dont nous détenons une copie de l&apos;usine. Les résultats cosmétiques peuvent varier. Les compléments alimentaires ne sont pas un traitement médical —
+          et nous ne sommes pas une pharmacie habilitée à délivrer des médicaments — nous sommes une maison de soin cosmétique certifiée.
         </p>
       </div>
     </section>

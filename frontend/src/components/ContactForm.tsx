@@ -10,8 +10,8 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
 
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    "استفسار من " + (name || "عميلة"),
-  )}&body=${encodeURIComponent(`${message}\n\nمن: ${name}\nالبريد: ${email}`)}`;
+    "Demande de " + (name || "une cliente"),
+  )}&body=${encodeURIComponent(`${message}\n\nDe : ${name}\nE-mail : ${email}`)}`;
 
   return (
     <form
@@ -22,7 +22,7 @@ export function ContactForm() {
       }}
     >
       <div>
-        <label className="mb-1 block text-sm font-semibold text-brand-plum">الاسم</label>
+        <label className="mb-1 block text-sm font-semibold text-brand-plum">Nom</label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -31,18 +31,18 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-semibold text-brand-plum">البريد الإلكتروني</label>
+        <label className="mb-1 block text-sm font-semibold text-brand-plum">Adresse e-mail</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           dir="ltr"
-          className="w-full rounded-2xl border border-brand-rose bg-white px-4 py-3 text-right outline-none focus:border-brand-primary"
+          className="w-full rounded-2xl border border-brand-rose bg-white px-4 py-3 text-left outline-none focus:border-brand-primary"
           required
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-semibold text-brand-plum">رسالتكِ</label>
+        <label className="mb-1 block text-sm font-semibold text-brand-plum">Votre message</label>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -51,7 +51,7 @@ export function ContactForm() {
           required
         />
       </div>
-      <button type="submit" className="btn-primary w-full">إرسال</button>
+      <button type="submit" className="btn-primary w-full">Envoyer</button>
     </form>
   );
 }

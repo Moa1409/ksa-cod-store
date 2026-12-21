@@ -49,6 +49,7 @@ export type Metrics = {
     page_views: number;
     clicks: number;
     unique_sessions: number;
+    blocked_or_non_ma_events?: number;
     blocked_or_non_ksa_events: number;
     note: string;
   };

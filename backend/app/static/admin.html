@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,16 +129,16 @@
     <form class="card" id="login-form">
       <img class="logo" src="/logo.png" alt="Lamsa Glow" width="64" height="64" />
       <h1>Lamsa Glow</h1>
-      <div class="sub">COD Admin Dashboard</div>
-      <p class="muted">Metrics count Saudi Arabia traffic only (MaxMind · no VPN).</p>
-      <label>Username
+      <div class="sub">Tableau de bord COD</div>
+      <p class="muted">Les statistiques comptent uniquement le trafic Maroc (MaxMind · hors VPN).</p>
+      <label>Identifiant
         <input id="username" autocomplete="username" required />
       </label>
-      <label>Password
+      <label>Mot de passe
         <input id="password" type="password" autocomplete="current-password" required />
       </label>
       <div id="login-error" class="err hidden"></div>
-      <button class="btn" style="width:100%;margin-top:1.25rem" type="submit">Sign in</button>
+      <button class="btn" style="width:100%;margin-top:1.25rem" type="submit">Connexion</button>
     </form>
   </div>
 
@@ -150,28 +150,28 @@
             <img src="/logo.png" alt="Lamsa Glow" width="40" height="40" />
             <div>
               <strong>Lamsa Glow Admin</strong>
-              <div class="muted" style="color:#d8c7cb">COD dashboard · KSA traffic only</div>
+              <div class="muted" style="color:#d8c7cb">Tableau COD · trafic Maroc uniquement</div>
             </div>
           </div>
           <div class="row" style="gap:.5rem">
             <div class="presets">
-              <button type="button" data-days="7">7D</button>
-              <button type="button" data-days="30">30D</button>
-              <button type="button" data-days="90">90D</button>
+              <button type="button" data-days="7">7 j</button>
+              <button type="button" data-days="30">30 j</button>
+              <button type="button" data-days="90">90 j</button>
             </div>
-            <label class="muted" style="color:#fff;margin:0">From
+            <label class="muted" style="color:#fff;margin:0">Du
               <input type="date" id="from" style="width:auto;margin:0 .25rem" />
             </label>
-            <label class="muted" style="color:#fff;margin:0">To
+            <label class="muted" style="color:#fff;margin:0">Au
               <input type="date" id="to" style="width:auto;margin:0 .25rem" />
             </label>
-            <button type="button" class="btn btn-ghost" id="btn-refresh">Refresh</button>
-            <button type="button" class="btn btn-ghost" id="btn-logout">Sign out</button>
+            <button type="button" class="btn btn-ghost" id="btn-refresh">Actualiser</button>
+            <button type="button" class="btn btn-ghost" id="btn-logout">Déconnexion</button>
           </div>
         </div>
         <div class="tabs">
-          <button type="button" class="tab active" data-tab="overview">Overview</button>
-          <button type="button" class="tab" data-tab="orders">Orders</button>
+          <button type="button" class="tab active" data-tab="overview">Vue d'ensemble</button>
+          <button type="button" class="tab" data-tab="orders">Commandes</button>
         </div>
       </div>
     </header>
@@ -200,16 +200,16 @@
       : "https://api.lamsaglow.shop";
 
   const STATUS = {
-    new: "New", confirmed: "Confirmed", shipped: "Shipped",
-    delivered: "Delivered", cancelled: "Cancelled", returned: "Returned"
+    new: "Nouvelle", confirmed: "Confirmée", shipped: "Expédiée",
+    delivered: "Livrée", cancelled: "Annulée", returned: "Retournée"
   };
 
   function $(id) { return document.getElementById(id); }
   function show(el, on) { el.classList.toggle("hidden", !on); }
   function num(n, opts) {
-    return Number(n || 0).toLocaleString("en-US", Object.assign({ maximumFractionDigits: 0 }, opts || {}));
+    return Number(n || 0).toLocaleString("fr-MA", Object.assign({ maximumFractionDigits: 0 }, opts || {}));
   }
-  function money(n) { return "SAR " + num(n); }
+  function money(n) { return num(n) + " DH"; }
   function pct(n) { return num(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%"; }
   function iso(d) { return d.toISOString().slice(0, 10); }
   function defaultRange(days) {
@@ -304,38 +304,38 @@
     var el = $("tab-overview");
     el.innerHTML =
       '<div class="grid">' +
-        metric("Page views", num(m.traffic.page_views), "KSA · no VPN") +
-        metric("Clicks", num(m.traffic.clicks), "CTA clicks") +
-        metric("Unique sessions", num(m.traffic.unique_sessions), "") +
-        metric("Blocked / non-KSA", num(m.traffic.blocked_or_non_ksa_events), "Excluded") +
-        metric("Orders", num(m.orders.count), "") +
-        metric("Revenue", money(m.orders.revenue), "") +
-        metric("AOV", money(m.orders.aov), "") +
-        metric("Session → order", pct(m.conversion.session_to_order_pct),
-          "Click→order " + pct(m.conversion.click_to_order_pct)) +
+        metric("Pages vues", num(m.traffic.page_views), "Maroc · hors VPN") +
+        metric("Clics", num(m.traffic.clicks), "Clics CTA") +
+        metric("Sessions uniques", num(m.traffic.unique_sessions), "") +
+        metric("Bloqué / hors Maroc", num(m.traffic.blocked_or_non_ma_events || m.traffic.blocked_or_non_ksa_events), "Exclu") +
+        metric("Commandes", num(m.orders.count), "") +
+        metric("Chiffre d'affaires", money(m.orders.revenue), "") +
+        metric("Panier moyen", money(m.orders.aov), "") +
+        metric("Session → commande", pct(m.conversion.session_to_order_pct),
+          "Clic→commande " + pct(m.conversion.click_to_order_pct)) +
       '</div>' +
       '<div class="grid-2">' +
-        '<div class="panel"><h2>Store growth — orders & revenue</h2>' +
-          '<div class="legend"><span><span class="dot" style="background:#6B2D3C"></span>Orders</span>' +
-          '<span><span class="dot" style="background:#C4A35A"></span>Revenue</span></div>' +
+        '<div class="panel"><h2>Croissance — commandes et CA</h2>' +
+          '<div class="legend"><span><span class="dot" style="background:#6B2D3C"></span>Commandes</span>' +
+          '<span><span class="dot" style="background:#C4A35A"></span>CA</span></div>' +
           lineChart(daily, "orders", "revenue", "#6B2D3C", "#C4A35A") +
         '</div>' +
-        '<div class="panel"><h2>Traffic growth — views & clicks</h2>' +
-          '<div class="legend"><span><span class="dot" style="background:#6B2D3C"></span>Views</span>' +
-          '<span><span class="dot" style="background:#C4A35A"></span>Clicks</span></div>' +
+        '<div class="panel"><h2>Trafic — vues et clics</h2>' +
+          '<div class="legend"><span><span class="dot" style="background:#6B2D3C"></span>Vues</span>' +
+          '<span><span class="dot" style="background:#C4A35A"></span>Clics</span></div>' +
           lineChart(daily, "views", "clicks", "#6B2D3C", "#C4A35A") +
         '</div>' +
       '</div>' +
       '<div class="grid-2">' +
-        '<div class="panel"><h2>Orders by status</h2><ul>' +
+        '<div class="panel"><h2>Commandes par statut</h2><ul>' +
           (Object.keys(m.orders.by_status).length
             ? Object.entries(m.orders.by_status).map(function (pair) {
                 return '<li class="flex-between"><span>' + (STATUS[pair[0]] || pair[0]) + '</span><strong class="num">' + num(pair[1]) + '</strong></li>';
               }).join("")
-            : '<li class="muted">No orders</li>') +
-        '</ul><div class="muted" style="margin-top:.75rem">Upsell rate: <strong>' + pct(m.orders.upsell_rate) +
-        '</strong> (' + num(m.orders.upsells) + ' of ' + num(m.orders.count) + ')</div></div>' +
-        '<div class="panel"><h2>Top products</h2>' +
+            : '<li class="muted">Aucune commande</li>') +
+        '</ul><div class="muted" style="margin-top:.75rem">Taux d\'upsell : <strong>' + pct(m.orders.upsell_rate) +
+        '</strong> (' + num(m.orders.upsells) + ' sur ' + num(m.orders.count) + ')</div></div>' +
+        '<div class="panel"><h2>Meilleurs produits</h2>' +
           (m.top_products.length ? m.top_products.map(function (p) {
             var w = Math.max(4, (p.qty / topMax) * 100);
             return '<div style="margin:.65rem 0"><div class="flex-between"><strong>' + p.name +
@@ -344,13 +344,13 @@
           }).join("") : '<p class="muted">—</p>') +
         '</div>' +
       '</div>' +
-      '<div class="panel"><h2>Daily breakdown</h2><table><thead><tr>' +
-        '<th>Day</th><th>Orders</th><th>Revenue</th><th>Views</th><th>Clicks</th></tr></thead><tbody>' +
+      '<div class="panel"><h2>Détail quotidien</h2><table><thead><tr>' +
+        '<th>Jour</th><th>Commandes</th><th>CA</th><th>Vues</th><th>Clics</th></tr></thead><tbody>' +
         (daily.length ? daily.map(function (d) {
           return '<tr><td class="num">' + d.day + '</td><td class="num">' + num(d.orders) +
             '</td><td class="num">' + money(d.revenue) + '</td><td class="num">' + num(d.views) +
             '</td><td class="num">' + num(d.clicks) + '</td></tr>';
-        }).join("") : '<tr><td colspan="5" class="muted" style="text-align:center;padding:2rem">No daily rows</td></tr>') +
+        }).join("") : '<tr><td colspan="5" class="muted" style="text-align:center;padding:2rem">Aucune donnée quotidienne</td></tr>') +
       '</tbody></table><p class="muted">' + (m.traffic.note || "") + '</p></div>';
   }
 
@@ -372,14 +372,14 @@
     var el = $("tab-orders");
     el.innerHTML =
       '<div class="toolbar">' +
-        '<input id="order-q" placeholder="Search: order # / name / phone / city" value="' + q.replace(/"/g, "&quot;") + '" style="flex:1;min-width:180px" />' +
-        '<select id="order-status"><option value="">All statuses</option>' +
+        '<input id="order-q" placeholder="Recherche : n° / nom / téléphone / ville" value="' + q.replace(/"/g, "&quot;") + '" style="flex:1;min-width:180px" />' +
+        '<select id="order-status"><option value="">Tous les statuts</option>' +
           Object.keys(STATUS).map(function (s) {
             return '<option value="' + s + '"' + (s === status ? " selected" : "") + '>' + STATUS[s] + '</option>';
           }).join("") +
-        '</select><button type="button" class="btn" id="btn-search">Apply</button></div>' +
+        '</select><button type="button" class="btn" id="btn-search">Filtrer</button></div>' +
       '<div class="panel" style="padding:0;overflow:hidden"><table><thead><tr>' +
-        '<th>Order</th><th>Customer</th><th>City</th><th>Total</th><th>Status</th><th>Geo</th></tr></thead><tbody>' +
+        '<th>Commande</th><th>Cliente</th><th>Ville</th><th>Total</th><th>Statut</th><th>Géo</th></tr></thead><tbody>' +
         (data.orders.map(function (o) {
           return '<tr class="clickable" data-order="' + o.order_number + '">' +
             '<td><code>' + o.order_number + '</code></td>' +
@@ -388,12 +388,12 @@
             '<td><strong class="num">' + money(o.total) + '</strong></td>' +
             '<td>' + (STATUS[o.status] || o.status) + '</td>' +
             '<td class="muted">' + ((o.geo && o.geo.country) || "—") + ((o.geo && o.geo.vpn) ? " · VPN" : "") + '</td></tr>';
-        }).join("") || '<tr><td colspan="6" class="muted" style="text-align:center;padding:2rem">No orders</td></tr>') +
+        }).join("") || '<tr><td colspan="6" class="muted" style="text-align:center;padding:2rem">Aucune commande</td></tr>') +
       '</tbody></table>' +
       '<div class="flex-between" style="padding:.75rem">' +
-        '<span class="muted num">' + num(data.total) + ' orders · page ' + num(data.page) + '</span><div>' +
-        '<button type="button" class="btn" id="prev"' + (page <= 1 ? " disabled" : "") + '>Previous</button> ' +
-        '<button type="button" class="btn" id="next"' + (page * 25 >= data.total ? " disabled" : "") + '>Next</button>' +
+        '<span class="muted num">' + num(data.total) + ' commandes · page ' + num(data.page) + '</span><div>' +
+        '<button type="button" class="btn" id="prev"' + (page <= 1 ? " disabled" : "") + '>Précédent</button> ' +
+        '<button type="button" class="btn" id="next"' + (page * 25 >= data.total ? " disabled" : "") + '>Suivant</button>' +
       '</div></div></div>';
     $("btn-search").onclick = function () { page = 1; safe(loadOrders); };
     $("prev").onclick = function () { page = Math.max(1, page - 1); safe(loadOrders); };
@@ -408,23 +408,23 @@
     var modal = $("modal");
     var body = $("modal-body");
     body.innerHTML =
-      '<div class="flex-between"><div><div class="muted">Order detail</div><strong><code>' + o.order_number +
-      '</code></strong></div><button type="button" class="btn" id="close-modal">Close</button></div>' +
-      '<p><span class="muted">Name:</span> <strong>' + o.customer_name + '</strong></p>' +
-      '<p><span class="muted">Phone:</span> <code>' + o.phone + '</code></p>' +
-      '<p><span class="muted">City:</span> ' + (o.city || "—") + '</p>' +
-      '<p><span class="muted">Total:</span> <strong class="num">' + money(o.total) + '</strong></p>' +
-      '<p><span class="muted">Geo:</span> ' + ((o.geo && o.geo.country) || "—") +
-      ' · allowed=' + (o.geo && o.geo.allowed) + ' · vpn=' + (o.geo && o.geo.vpn) + '</p>' +
-      '<div><strong>Items</strong><ul>' + o.items.map(function (i) {
+      '<div class="flex-between"><div><div class="muted">Détail de la commande</div><strong><code>' + o.order_number +
+      '</code></strong></div><button type="button" class="btn" id="close-modal">Fermer</button></div>' +
+      '<p><span class="muted">Nom :</span> <strong>' + o.customer_name + '</strong></p>' +
+      '<p><span class="muted">Téléphone :</span> <code>' + o.phone + '</code></p>' +
+      '<p><span class="muted">Ville :</span> ' + (o.city || "—") + '</p>' +
+      '<p><span class="muted">Total :</span> <strong class="num">' + money(o.total) + '</strong></p>' +
+      '<p><span class="muted">Géo :</span> ' + ((o.geo && o.geo.country) || "—") +
+      ' · autorisé=' + (o.geo && o.geo.allowed) + ' · vpn=' + (o.geo && o.geo.vpn) + '</p>' +
+      '<div><strong>Articles</strong><ul>' + o.items.map(function (i) {
         return '<li class="flex-between"><span>' + i.name + ' ×' + num(i.qty) + (i.upsell ? " (upsell)" : "") +
           '</span><span class="num">' + money(i.unit_price * i.qty) + '</span></li>';
       }).join("") + '</ul></div>' +
-      '<label>Status<select id="edit-status">' + Object.keys(STATUS).map(function (s) {
+      '<label>Statut<select id="edit-status">' + Object.keys(STATUS).map(function (s) {
         return '<option value="' + s + '"' + (s === o.status ? " selected" : "") + '>' + STATUS[s] + '</option>';
       }).join("") + '</select></label>' +
       '<label>Notes<textarea id="edit-notes" rows="3">' + (o.notes || "").replace(/</g, "&lt;") + '</textarea></label>' +
-      '<button type="button" class="btn" style="width:100%;margin-top:1rem" id="save-order">Save changes</button>';
+      '<button type="button" class="btn" style="width:100%;margin-top:1rem" id="save-order">Enregistrer</button>';
     show(modal, true);
     $("close-modal").onclick = function () { show(modal, false); };
     $("save-order").onclick = async function () {

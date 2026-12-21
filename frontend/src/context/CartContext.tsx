@@ -23,7 +23,7 @@ function enrichCartItem(item: CartItem): CartItem {
   const product = getProduct(item.slug);
   return {
     ...item,
-    name: item.name || product?.name || item.slug,
+    name: product?.name || item.name || item.slug,
     emoji: item.emoji || product?.emoji || "✨",
     image: item.image || product?.image || "",
   };

@@ -11,13 +11,13 @@ export const PRODUCT_PRICES: Record<string, number> = {
 export const BUNDLE_2 = 329;
 export const BUNDLE_3 = 499;
 export const UPSELL_PRICE = 99;
-export const CURRENCY = "SAR";
+export const CURRENCY = "MAD";
 export const UPSELL_SECONDS = 12;
 
 /** Lowest unit price — useful for “from” copy on listing cards. */
 export const BASE_PRICE = Math.min(...Object.values(PRODUCT_PRICES));
 
-export const BUNDLE_HINT = `عرض: قطعتان بـ ${BUNDLE_2} · ٣ قطع بـ ${BUNDLE_3} ر.س`;
+export const BUNDLE_HINT = `Offre : 2 articles à ${BUNDLE_2} DH · 3 articles à ${BUNDLE_3} DH`;
 
 export type CartLine = { slug: string; qty: number };
 
@@ -104,19 +104,19 @@ export function unitPrice(count: number): number {
 export function offersForProduct(slug: string): Offer[] {
   const unit = productPrice(slug);
   return [
-    { qty: 1, total: unit, label: "قطعة واحدة — جرّبي بطلتكِ" },
+    { qty: 1, total: unit, label: "1 article — pour essayer" },
     {
       qty: 2,
       total: BUNDLE_2,
-      label: "قطعتان — الأكثر تأكيدًا",
-      badge: "اختيار العميلات",
+      label: "2 articles — le plus choisi",
+      badge: "Choix des clientes",
       savings: Math.max(0, unit * 2 - BUNDLE_2),
     },
     {
       qty: 3,
       total: BUNDLE_3,
-      label: "٣ قطع — الروتين الكامل",
-      badge: "وفّري أكثر",
+      label: "3 articles — la routine complète",
+      badge: "Économisez plus",
       savings: Math.max(0, unit * 3 - BUNDLE_3),
     },
   ];

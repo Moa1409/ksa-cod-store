@@ -3,23 +3,23 @@ import { Banknote, PackageCheck, RotateCcw, ShieldCheck } from "lucide-react";
 const items = [
   {
     icon: Banknote,
-    t: "الدفع عند الاستلام",
-    d: "ما نسحب ولا ريال قبل ما يوصلكِ الطلب لباب بيتكِ — افتحي، شوفي، وبعدين ادفعي.",
+    t: "Paiement à la livraison",
+    d: "Aucun prélèvement avant que la commande n'arrive chez vous — ouvrez, vérifiez, puis payez.",
   },
   {
     icon: PackageCheck,
-    t: "افحصيه قبل الدفع",
-    d: "حقّكِ تفحصين المنتج عند المندوب. إذا فيه شيء مو واضح، لا تدفعين.",
+    t: "Vérifiez avant de payer",
+    d: "Vous avez le droit d'inspecter le produit auprès du livreur. Si quelque chose n'est pas clair, ne payez pas.",
   },
   {
     icon: ShieldCheck,
-    t: "ضمان ٣٠ يوم",
-    d: "ما حسّيتي إنه يستاهل؟ رجّعي خلال ٣٠ يوم — المخاطرة علينا مو عليكِ.",
+    t: "Garantie 30 jours",
+    d: "Le produit ne vous convient pas ? Retournez-le sous 30 jours — le risque est pour nous, pas pour vous.",
   },
   {
     icon: RotateCcw,
-    t: "دعم بالعربي",
-    d: "فريق سعودي يفهم لهجتكِ ويتابع التأكيد والتوصيل خطوة بخطوة.",
+    t: "Support en français",
+    d: "Une équipe au Maroc suit la confirmation et la livraison, étape par étape.",
   },
 ];
 
@@ -29,12 +29,12 @@ export function GuaranteeBand() {
       <div className="container-lg">
         <div className="overflow-hidden rounded-3xl border border-brand-gold/30 bg-white p-6 shadow-card sm:p-10">
           <div className="mb-6 text-center">
-            <div className="eyebrow mx-auto">ثقة دار العناية</div>
+            <div className="eyebrow mx-auto">La confiance de la maison de soin</div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">
-              خايفة من المنتجات الأونلاين؟ هويتنا اتنبنت ضد هالإحساس
+              Vous hésitez face aux produits en ligne ? Notre identité a été construite pour rassurer
             </h2>
             <p className="mt-2 text-brand-ink/75">
-              شهادات اعتماد واضحة · مكوّنات فعّالة بالاسم · دفع بعد الاستلام · ضمان ٣٠ يوم.
+              Certificats clairs · actifs nommés · paiement après réception · garantie 30 jours.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

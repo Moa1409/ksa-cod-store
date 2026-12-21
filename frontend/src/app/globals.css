@@ -55,7 +55,7 @@ body {
     @apply transition duration-300 hover:-translate-y-1 hover:shadow-soft;
   }
   .gradient-text {
-    @apply bg-gradient-to-l from-brand-primary via-brand-primaryDark to-brand-gold bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand-primary via-brand-primaryDark to-brand-gold bg-clip-text text-transparent;
   }
   .eyebrow {
     @apply mb-3 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-white/70 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-gold;
@@ -64,7 +64,7 @@ body {
     @apply inline-flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-3 py-1 text-sm font-bold text-brand-gold;
   }
   .hairline {
-    @apply h-px w-full bg-gradient-to-l from-transparent via-brand-gold/40 to-transparent;
+    @apply h-px w-full bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent;
   }
 }
 

@@ -29,7 +29,7 @@ export default function PolicyPage({ params }: { params: { slug: string } }) {
           ))}
         </div>
         <p className="mt-8 text-sm text-ui-muted">
-          لأي استفسار: <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary" dir="ltr">{CONTACT_EMAIL}</a>
+          Pour toute question : <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary" dir="ltr">{CONTACT_EMAIL}</a>
         </p>
       </div>
     </section>

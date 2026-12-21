@@ -15,7 +15,7 @@ export function HowToUse({
   return (
     <section className="section bg-mesh">
       <div className="container-lg">
-        <SectionHeading eyebrow="طريقة الاستخدام" title={howto.title} subtitle={howto.subtitle} />
+        <SectionHeading eyebrow="Mode d'emploi" title={howto.title} subtitle={howto.subtitle} />
 
         <div className="mb-8 flex flex-wrap items-center justify-center gap-3 text-sm font-bold text-brand-plum">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 ring-1 ring-brand-primary/15">
@@ -25,7 +25,7 @@ export function HowToUse({
             <Sparkles className="h-4 w-4 text-brand-gold" /> {howto.frequency}
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-gold/15 px-4 py-2 text-brand-gold">
-            سهل بعد الاستلام — بدون حيرة
+            Simple dès la réception — sans hésitation
           </span>
         </div>
 
@@ -52,24 +52,24 @@ export function HowToUse({
               <Lightbulb className="h-5 w-5 text-brand-gold" />
             </span>
             <div>
-              <div className="font-bold text-brand-plum">نصيحة عشان تطمئنين قبل التأكيد</div>
+              <div className="font-bold text-brand-plum">Un conseil pour confirmer en toute sérénité</div>
               <p className="mt-1 text-sm text-brand-ink/80">{howto.tip}</p>
             </div>
           </div>
         </div>
 
         <div className="mx-auto mt-8 max-w-3xl rounded-3xl bg-brand-plum p-5 text-brand-cream sm:p-6">
-          <div className="text-sm font-bold text-brand-gold">كمّلي الروتين ووفّري أكثر</div>
+          <div className="text-sm font-bold text-brand-gold">Complétez la routine et économisez davantage</div>
           <p className="mt-2 text-sm text-brand-cream/90">{howto.ritualLine}</p>
           <div className="mt-4 rounded-2xl bg-brand-cream/95 p-3 text-brand-plum">
             <CrossSell
               slugs={product.crossSell}
               variant="compact"
-              title={`أضيفي مع ${product.name} — عرض القطع المتعددة`}
+              title={`Ajoutez avec ${product.name} — offre multi-articles`}
             />
           </div>
           <p className="mt-3 text-center text-xs text-brand-cream/65">
-            قطعتان ٣٢٩ · ٣ قطع ٤٩٩ · الدفع عند الاستلام
+            2 articles 329 DH · 3 articles 499 DH · paiement à la livraison
           </p>
         </div>
       </div>
@@ -83,9 +83,9 @@ export function HowToRitualStrip({ products }: { products: Product[] }) {
     <section className="section bg-white/50">
       <div className="container-lg">
         <SectionHeading
-          eyebrow="كيف تستخدمين الروتين؟"
-          title="ثلاث خطوات واضحة… بدون تخمين"
-          subtitle="كل منتج بطريقة استخدام بسيطة — عشان تؤكدين وأنتِ عارفة وش بيتوصلكِ وكيف تستخدمينه."
+          eyebrow="Comment utiliser la routine ?"
+          title="Trois étapes claires… sans improvisation"
+          subtitle="Chaque produit a un mode d'emploi simple — pour confirmer en sachant ce qui arrivera et comment l'utiliser."
         />
         <div className="grid gap-4 lg:grid-cols-3">
           {products.map((p, idx) => (
@@ -116,7 +116,7 @@ export function HowToRitualStrip({ products }: { products: Product[] }) {
                 href={`/product/${p.slug}#howto`}
                 className="btn-secondary mt-4 w-full text-sm"
               >
-                طريقة الاستخدام كاملة
+                Mode d&apos;emploi complet
               </a>
             </div>
           ))}

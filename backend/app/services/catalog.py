@@ -14,22 +14,22 @@ PRODUCT_PRICES: dict[str, float] = {
 BUNDLE_2 = 329.0
 BUNDLE_3 = 499.0
 UPSELL_PRICE = 99.0
-CURRENCY = "SAR"
+CURRENCY = "MAD"
 
 CATALOG: dict[str, dict] = {
     "keratin-collagen-mask": {
         "slug": "keratin-collagen-mask",
-        "name": "لمسة كيراتين كولاجين",
+        "name": "Masque Kératine Collagène",
         "sku": "lam-KCM7429",
     },
     "hair-perfume-mist": {
         "slug": "hair-perfume-mist",
-        "name": "لمسة عطر الشعر",
+        "name": "Brume Parfum Cheveux",
         "sku": "lam-HMP3841",
     },
     "hair-skin-nails-gummies": {
         "slug": "hair-skin-nails-gummies",
-        "name": "لمسة علكات الجمال",
+        "name": "Gummies Beauté Cheveux Peau Ongles",
         "sku": "lam-HSN9258",
     },
 }

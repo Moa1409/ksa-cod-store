@@ -13,17 +13,17 @@ from app.services.catalog import product_name, product_sku
 
 log = logging.getLogger(__name__)
 
-SHEET_COUNTRY = "KSA"
-RIYADH = ZoneInfo("Asia/Riyadh")
+SHEET_COUNTRY = "MA"
+CASABLANCA = ZoneInfo("Africa/Casablanca")
 
 
 def format_sheet_date(dt: datetime | None) -> str:
-    """DD/MM/YYYY in Saudi Arabia local time."""
+    """DD/MM/YYYY in Morocco local time."""
     if dt is None:
         dt = datetime.now(timezone.utc)
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(RIYADH).strftime("%d/%m/%Y")
+    return dt.astimezone(CASABLANCA).strftime("%d/%m/%Y")
 
 
 def _sheet_line_groups(items: list[dict]) -> tuple[str, str, str]:
@@ -45,7 +45,7 @@ def build_sheet_payload(order: Order) -> dict:
     Columns: date, order, country, name, phone, product, URL, sku, quantity,
     totalprice, currency, status (status left empty for the confirmation team).
     Multi-item fields use slash separators: product1/product2, sku1/sku2, qty1/qty2.
-    Phone is canonical 9665XXXXXXXX (no +).
+    Phone is canonical 2126XXXXXXXX / 2127XXXXXXXX (no +).
     URL is the first page (with UTM/ad-click params) the customer landed on —
     used to identify which ad platform/campaign the order came from.
     """
@@ -65,7 +65,7 @@ def build_sheet_payload(order: Order) -> dict:
             "sku": sku,
             "quantity": quantity,
             "totalprice": float(order.total),
-            "currency": "SAR",
+            "currency": order.currency or "MAD",
             "status": "",
         },
     }

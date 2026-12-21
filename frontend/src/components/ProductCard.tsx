@@ -8,7 +8,7 @@ import { useCart } from "@/context/CartContext";
 import type { Product } from "@/lib/products";
 import { BUNDLE_HINT } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
-import { formatSar } from "@/lib/utils";
+import { formatMad } from "@/lib/utils";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -52,13 +52,13 @@ export function ProductCard({ product }: { product: Product }) {
         <StarRating value={product.rating} count={product.reviewsCount} size={14} />
         <div className="mt-auto">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-extrabold text-brand-plum">{formatSar(product.price)}</span>
+            <span className="text-2xl font-extrabold text-brand-plum">{formatMad(product.price)}</span>
           </div>
           <p className="text-xs font-semibold text-ui-success">
             {BUNDLE_HINT}
           </p>
           <button type="button" onClick={add} className="btn-primary mt-3 w-full">
-            <ShoppingBag className="h-4 w-4" /> أضيفي — ادفعين عند الباب
+            <ShoppingBag className="h-4 w-4" /> Ajouter — paiement à la livraison
           </button>
         </div>
       </div>

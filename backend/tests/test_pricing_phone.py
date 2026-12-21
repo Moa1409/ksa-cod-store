@@ -9,7 +9,7 @@ from app.services.catalog import (
     unit_price_for,
 )
 from app.services.hashing import hash_phone_meta_snap, hash_phone_tiktok
-from app.services.phone import is_valid_ksa, normalize_ksa, to_e164
+from app.services.phone import is_valid_ma, normalize_ma, to_e164
 
 
 def test_bundle_tiers():
@@ -53,26 +53,27 @@ def test_product_prices():
 
 
 def test_phone_normalize_valid():
-    assert normalize_ksa("0501234567") == "966501234567"
-    assert normalize_ksa("501234567") == "966501234567"
-    assert normalize_ksa("+966501234567") == "966501234567"
-    assert normalize_ksa("00966501234567") == "966501234567"
-    assert normalize_ksa("966 50 123 4567") == "966501234567"
+    assert normalize_ma("0612345678") == "212612345678"
+    assert normalize_ma("0712345678") == "212712345678"
+    assert normalize_ma("612345678") == "212612345678"
+    assert normalize_ma("+212612345678") == "212612345678"
+    assert normalize_ma("00212612345678") == "212612345678"
+    assert normalize_ma("212 6 12 34 56 78") == "212612345678"
 
 
 def test_phone_invalid():
-    assert normalize_ksa("041234567") is None  # not a mobile (5x)
-    assert normalize_ksa("0512345") is None  # too short
-    assert normalize_ksa("+14155552671") is None  # not KSA
-    assert is_valid_ksa("0501234567") is True
+    assert normalize_ma("0512345678") is None  # not a mobile (6/7)
+    assert normalize_ma("0612345") is None  # too short
+    assert normalize_ma("+14155552671") is None  # not Morocco
+    assert is_valid_ma("0612345678") is True
 
 
 def test_e164():
-    assert to_e164("0501234567") == "+966501234567"
+    assert to_e164("0612345678") == "+212612345678"
 
 
 def test_hash_phone_formats_differ():
-    # Meta/Snap hash 9665...; TikTok hashes +9665... -> different digests
-    meta = hash_phone_meta_snap("0501234567")
-    tiktok = hash_phone_tiktok("0501234567")
+    # Meta/Snap hash 2126...; TikTok hashes +2126... -> different digests
+    meta = hash_phone_meta_snap("0612345678")
+    tiktok = hash_phone_tiktok("0612345678")
     assert meta and tiktok and meta != tiktok

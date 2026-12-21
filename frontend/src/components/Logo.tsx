@@ -11,10 +11,10 @@ export function Logo({
 }) {
   const mark = size === "sm" ? 36 : 44;
   return (
-    <Link href="/" className={cn("flex items-center gap-2.5", className)} aria-label="لمسة توهج">
+    <Link href="/" className={cn("flex items-center gap-2.5", className)} aria-label="Lamsa Glow">
       <Image
         src="/logo.png"
-        alt="لمسة توهج"
+        alt="Lamsa Glow"
         width={mark}
         height={mark}
         className="rounded-full shadow-soft"
@@ -23,10 +23,10 @@ export function Logo({
       />
       <span className="flex flex-col leading-none">
         <span className="font-display text-lg font-bold text-brand-plum sm:text-xl">
-          لمسة توهج
+          Lamsa Glow
         </span>
         <span className="mt-0.5 font-latin text-[10px] font-medium uppercase tracking-[0.25em] text-ui-muted">
-          Lamsa Glow
+          Maison de soin
         </span>
       </span>
     </Link>

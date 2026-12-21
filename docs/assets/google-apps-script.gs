@@ -77,17 +77,17 @@ function setupHeader() {
 function testAppendRow() {
   var sh = getSheet_();
   sh.appendRow([
-    Utilities.formatDate(new Date(), 'Asia/Riyadh', 'dd/MM/yyyy'),
+    Utilities.formatDate(new Date(), 'Africa/Casablanca', 'dd/MM/yyyy'),
     'lamsa-TEST-' + Date.now(),
-    'KSA',
+    'MA',
     'Apps Script Test',
-    '966550000000',
+    '212661875698',
     'TEST PRODUCT',
-    'https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=TEST',
+    'https://lamsaglow.shop/product/keratin-collagen-mask?utm_source=tiktok&utm_medium=paid&ttclid=TEST',
     'TEST-SKU',
     '1',
     1,
-    'SAR',
+    'MAD',
     ''
   ]);
 }
@@ -123,7 +123,7 @@ function doPost(e) {
     sh.appendRow([
       o.date || '',
       o.order || '',
-      o.country || 'KSA',
+      o.country || 'MA',
       o.name || '',
       o.phone || '',
       o.product || '',
@@ -131,7 +131,7 @@ function doPost(e) {
       o.sku || '',
       o.quantity || '',
       o.totalprice != null ? o.totalprice : '',
-      o.currency || 'SAR',
+      o.currency || 'MAD',
       o.status || ''
     ]);
 

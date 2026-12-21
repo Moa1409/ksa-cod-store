@@ -29,8 +29,8 @@ class Order(Base):
 
     # customer
     customer_name: Mapped[str] = mapped_column(String(120))
-    phone: Mapped[str] = mapped_column(String(20), index=True)  # 9665XXXXXXXX
-    phone_e164: Mapped[str] = mapped_column(String(20))  # +9665XXXXXXXX
+    phone: Mapped[str] = mapped_column(String(20), index=True)  # 2126XXXXXXXX
+    phone_e164: Mapped[str] = mapped_column(String(20))  # +2126XXXXXXXX
     city: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
     # contents
@@ -41,7 +41,7 @@ class Order(Base):
     upsell_slug: Mapped[str | None] = mapped_column(String(64), nullable=True)
     upsell_price: Mapped[float | None] = mapped_column(Numeric(10, 2), nullable=True)
     total: Mapped[float] = mapped_column(Numeric(10, 2), default=0)
-    currency: Mapped[str] = mapped_column(String(8), default="SAR")
+    currency: Mapped[str] = mapped_column(String(8), default="MAD")
 
     # attribution / CAPI matching
     event_id: Mapped[str | None] = mapped_column(String(120), index=True, nullable=True)

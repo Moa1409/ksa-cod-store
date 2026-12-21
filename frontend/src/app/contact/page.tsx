@@ -3,8 +3,8 @@ import { Clock, Mail, MessageCircle, Truck } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { CONTACT_EMAIL } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "تواصلي معنا",
-  description: "فريق لمسة توهج جاهز لمساعدتكِ — تواصلي معنا عبر البريد أو النموذج.",
+  title: "Contactez-nous",
+  description: "L'équipe Lamsa Glow est prête à vous aider — écrivez-nous par e-mail ou via le formulaire.",
 };
 
 export default function ContactPage() {
@@ -12,9 +12,9 @@ export default function ContactPage() {
     <section className="section">
       <div className="container-lg grid gap-8 md:grid-cols-2">
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">تواصلي معنا</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">Contactez-nous</h1>
           <p className="mt-3 text-brand-ink/85">
-            عندكِ سؤال عن منتج أو طلب؟ فريقنا سعيد يساعدكِ.
+            Une question sur un produit ou une commande ? Notre équipe sera heureuse de vous aider.
           </p>
           <div className="mt-6 space-y-4">
             <div className="flex items-center gap-3">
@@ -22,7 +22,7 @@ export default function ContactPage() {
                 <Mail className="h-5 w-5 text-brand-primary" />
               </span>
               <div>
-                <div className="font-bold text-brand-plum">البريد الإلكتروني</div>
+                <div className="font-bold text-brand-plum">Adresse e-mail</div>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-brand-primary" dir="ltr">{CONTACT_EMAIL}</a>
               </div>
             </div>
@@ -31,8 +31,8 @@ export default function ContactPage() {
                 <Clock className="h-5 w-5 text-brand-primary" />
               </span>
               <div>
-                <div className="font-bold text-brand-plum">أوقات العمل</div>
-                <div className="text-sm text-brand-ink/80">يوميًا ٩ صباحًا – ٩ مساءً</div>
+                <div className="font-bold text-brand-plum">Horaires</div>
+                <div className="text-sm text-brand-ink/80">Tous les jours, 9 h – 21 h (heure du Maroc)</div>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -40,8 +40,8 @@ export default function ContactPage() {
                 <Truck className="h-5 w-5 text-brand-primary" />
               </span>
               <div>
-                <div className="font-bold text-brand-plum">تتبّع الطلب</div>
-                <div className="text-sm text-brand-ink/80">راسلينا برقم جوالكِ ونطلعكِ على حالة طلبكِ.</div>
+                <div className="font-bold text-brand-plum">Suivi de commande</div>
+                <div className="text-sm text-brand-ink/80">Écrivez-nous avec votre numéro de téléphone et nous vous indiquerons l&apos;état de votre commande.</div>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -49,8 +49,8 @@ export default function ContactPage() {
                 <MessageCircle className="h-5 w-5 text-brand-primary" />
               </span>
               <div>
-                <div className="font-bold text-brand-plum">الرد المتوقّع</div>
-                <div className="text-sm text-brand-ink/80">عادةً خلال ساعات قليلة في أيام العمل.</div>
+                <div className="font-bold text-brand-plum">Délai de réponse</div>
+                <div className="text-sm text-brand-ink/80">En général dans les quelques heures, les jours ouvrés.</div>
               </div>
             </div>
           </div>

@@ -4,21 +4,21 @@ import { SectionHeading } from "@/components/SectionHeading";
 const steps = [
   {
     icon: PhoneCall,
-    n: "١",
-    t: "نأكّد طلبكِ بسرعة",
-    d: "رسالة أو اتصال لتأكيد العنوان والطلب — بدون أي دفع مسبق وبدون مفاجآت.",
+    n: "1",
+    t: "Nous confirmons votre commande rapidement",
+    d: "Un message ou un appel pour valider l'adresse et la commande — sans paiement préalable et sans surprise.",
   },
   {
     icon: Truck,
-    n: "٢",
-    t: "نجهّز ونشحن بعناية",
-    d: "تغليف يحافظ على المنتج · توصيل لكل مدن المملكة عادة خلال ٢–٤ أيام عمل.",
+    n: "2",
+    t: "Nous préparons et expédions avec soin",
+    d: "Un emballage qui protège le produit · livraison dans toutes les villes du Maroc : 24 à 72 heures dans les grandes villes, 3 à 5 jours ailleurs.",
   },
   {
     icon: PackageCheck,
-    n: "٣",
-    t: "تستلمين · تفحصين · تدفعين",
-    d: "افتحي عند الباب، تأكدي إن كل شيء تمام، وبعدها ادفعي كاش للمندوب.",
+    n: "3",
+    t: "Vous recevez · vous vérifiez · vous payez",
+    d: "Ouvrez à la porte, assurez-vous que tout est en ordre, puis payez le livreur en espèces.",
   },
 ];
 
@@ -27,9 +27,9 @@ export function DeliveryPromise() {
     <section className="section bg-mesh">
       <div className="container-lg">
         <SectionHeading
-          eyebrow="من الطلب للباب"
-          title="كيف يوصلكِ طلبكِ وأنتِ مرتاحة؟"
-          subtitle="صمّمنا الرحلة عشان الشك يقل عند كل خطوة — خصوصًا إذا أول مرة تطلبين أونلاين بالدفع عند الاستلام."
+          eyebrow="De la commande à votre porte"
+          title="Comment votre commande arrive, en toute sérénité"
+          subtitle="Nous avons conçu le parcours pour réduire le doute à chaque étape — surtout si c'est votre première commande en ligne avec paiement à la livraison."
         />
         <div className="grid gap-4 sm:grid-cols-3">
           {steps.map(({ icon: Icon, n, t, d }) => (

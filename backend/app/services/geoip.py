@@ -9,8 +9,6 @@ import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from app.core.config import settings
-from app.services.phone import normalize_ksa
-
 log = logging.getLogger(__name__)
 
 MAXMIND_INSIGHTS_URL = "https://geoip.maxmind.com/geoip/v2.1/insights/{ip}"
@@ -41,7 +39,7 @@ def maxmind_configured() -> bool:
 
 
 def is_whitelisted_phone(phone_normalized: str) -> bool:
-    """Test phones skip geo / VPN checks (e.g. 0550000000)."""
+    """Test phones skip geo / VPN checks (e.g. 0600000000)."""
     return phone_normalized in settings.whitelist_phones_normalized
 
 
@@ -87,10 +85,10 @@ def _fetch_insights(ip: str) -> dict:
 
 
 def check_order_ip(ip: str | None) -> GeoCheckResult:
-    """Validate order IP via MaxMind Insights: KSA only, block VPN/proxy/hosting.
+    """Validate order IP via MaxMind Insights: Morocco only, block VPN/proxy/hosting.
 
     Lookup failures fail OPEN (allow) so MaxMind outages never 500 checkout.
-    Confirmed VPN / non-KSA still block.
+    Confirmed VPN / non-Morocco still block.
     """
     if not settings.MAXMIND_ORDER_CHECK_ENABLED:
         return GeoCheckResult(allowed=True, reason="disabled")
@@ -126,8 +124,8 @@ def check_order_ip(ip: str | None) -> GeoCheckResult:
     traits = data.get("traits") or {}
     trait, vpn_like = _flagged_trait(traits)
 
-    if settings.MAXMIND_REQUIRE_KSA and country != "SA":
-        return GeoCheckResult(allowed=False, reason="not_ksa", country=country)
+    if settings.MAXMIND_REQUIRE_MA and country != "MA":
+        return GeoCheckResult(allowed=False, reason="not_ma", country=country)
 
     if settings.MAXMIND_BLOCK_VPN_PROXY and trait:
         log.warning(
@@ -149,8 +147,8 @@ def check_order_ip(ip: str | None) -> GeoCheckResult:
 
 
 def geo_block_message(result: GeoCheckResult) -> str:
-    if result.reason == "not_ksa":
-        return "الطلب متاح داخل السعودية فقط."
+    if result.reason in {"not_ma", "not_ksa"}:
+        return "Les commandes sont disponibles uniquement au Maroc."
     if result.reason in {"vpn_or_proxy", "suspicious_ip"}:
-        return "تعذّر إتمام الطلب من هذا الاتصال. أوقفي VPN أو البروكسي وحاولي مرة أخرى."
-    return "تعذّر إتمام الطلب. حاولي مرة أخرى."
+        return "Impossible de finaliser la commande depuis cette connexion. Désactivez le VPN ou le proxy, puis réessayez."
+    return "Impossible de finaliser la commande. Merci de réessayer."

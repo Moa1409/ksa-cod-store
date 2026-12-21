@@ -1,8 +1,8 @@
 # Lamsa Glow — Frontend (Next.js)
 
-Arabic-first (RTL), COD-only, high-AOV storefront for **لمسة توهج / Lamsa Glow**.
+French-first (LTR), COD-only storefront for **Lamsa Glow** on the Moroccan market.
 Next.js 14 App Router + TypeScript + Tailwind. Cart drawer, checkout popup with a timed
-99 SAR upsell, deferred web pixels (Meta/TikTok/Snap) deduped with server CAPI.
+99 DH upsell, deferred web pixels (Meta/TikTok/Snap) deduped with server CAPI.
 
 ## Local development
 ```bash

@@ -5,6 +5,6 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-export function formatSar(value: number): string {
-  return `${value.toLocaleString("ar-SA", { maximumFractionDigits: 0 })} ر.س`;
+export function formatMad(value: number): string {
+  return `${value.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} DH`;
 }

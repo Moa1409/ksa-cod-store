@@ -4,18 +4,18 @@ import type { Metadata } from "next";
 // This page is used to warm up ad accounts, so its content + metadata must
 // stay clean of anything that could trigger an ads-policy review.
 export const metadata: Metadata = {
-  title: "لمسة توهج | تسوّقي بثقة",
+  title: "Achetez en toute confiance",
   description:
-    "تجربة تسوّق سهلة وآمنة — الدفع عند الاستلام، توصيل سريع لجميع مدن المملكة، وخدمة عملاء تهتم بكِ.",
+    "Une expérience d'achat simple et sûre — paiement à la livraison, livraison rapide dans les villes du Maroc, et un service client attentif.",
   openGraph: {
-    title: "لمسة توهج | تسوّقي بثقة",
+    title: "Lamsa Glow | Achetez en toute confiance",
     description:
-      "تجربة تسوّق سهلة وآمنة — الدفع عند الاستلام، توصيل سريع لجميع مدن المملكة، وخدمة عملاء تهتم بكِ.",
+      "Une expérience d'achat simple et sûre — paiement à la livraison, livraison rapide dans les villes du Maroc, et un service client attentif.",
   },
   twitter: {
-    title: "لمسة توهج | تسوّقي بثقة",
+    title: "Lamsa Glow | Achetez en toute confiance",
     description:
-      "تجربة تسوّق سهلة وآمنة — الدفع عند الاستلام، توصيل سريع لجميع مدن المملكة، وخدمة عملاء تهتم بكِ.",
+      "Une expérience d'achat simple et sûre — paiement à la livraison, livraison rapide dans les villes du Maroc, et un service client attentif.",
   },
   alternates: { canonical: "/lp" },
 };

@@ -8,7 +8,7 @@ import { useCart } from "@/context/CartContext";
 import { products } from "@/lib/products";
 import { allocatedLineTotals, BASE_PRICE, marginalPriceForNextUnit, productPrice } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
-import { formatSar } from "@/lib/utils";
+import { formatMad } from "@/lib/utils";
 
 export function CartDrawer() {
   const {
@@ -61,16 +61,16 @@ export function CartDrawer() {
         aria-hidden
       />
       <aside
-        className="fixed inset-y-0 start-0 z-50 flex w-full max-w-md flex-col bg-brand-cream shadow-soft"
+        className="fixed inset-y-0 end-0 z-50 flex w-full max-w-md flex-col bg-brand-cream shadow-soft"
         role="dialog"
         aria-modal="true"
-        aria-label="سلة التسوق"
+        aria-label="Panier"
       >
         <div className="flex items-center justify-between border-b border-brand-rose/50 p-4">
           <h2 className="flex items-center gap-2 text-lg font-bold text-brand-plum">
-            <ShoppingBag className="h-5 w-5" /> سلة التسوق
+            <ShoppingBag className="h-5 w-5" /> Panier
           </h2>
-          <button onClick={closeCart} className="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-rose/30" aria-label="إغلاق">
+          <button onClick={closeCart} className="grid h-9 w-9 place-items-center rounded-full hover:bg-brand-rose/30" aria-label="Fermer">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -79,7 +79,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="grid place-items-center py-16 text-center text-ui-muted">
               <ShoppingBag className="mb-3 h-10 w-10 text-brand-rose" />
-              سلتكِ فارغة الآن
+              Votre panier est vide
             </div>
           ) : (
             <>
@@ -95,18 +95,18 @@ export function CartDrawer() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-bold text-brand-plum">{it.name}</div>
-                      <div className="text-xs font-semibold text-brand-plum">{formatSar(lineTotals[idx] ?? 0)}</div>
+                      <div className="text-xs font-semibold text-brand-plum">{formatMad(lineTotals[idx] ?? 0)}</div>
                       <div className="mt-1 flex items-center gap-2">
-                        <button onClick={() => setQty(it.slug, it.qty - 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label="إنقاص">
+                        <button onClick={() => setQty(it.slug, it.qty - 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label="Diminuer">
                           <Minus className="h-3.5 w-3.5" />
                         </button>
                         <span className="w-6 text-center font-bold">{it.qty}</span>
-                        <button onClick={() => setQty(it.slug, it.qty + 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label="زيادة">
+                        <button onClick={() => setQty(it.slug, it.qty + 1)} className="grid h-7 w-7 place-items-center rounded-full border border-brand-rose" aria-label="Augmenter">
                           <Plus className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
-                    <button onClick={() => removeItem(it.slug)} className="grid h-8 w-8 place-items-center rounded-full text-ui-error/70 hover:bg-ui-error/10" aria-label="حذف">
+                    <button onClick={() => removeItem(it.slug)} className="grid h-8 w-8 place-items-center rounded-full text-ui-error/70 hover:bg-ui-error/10" aria-label="Supprimer">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -117,14 +117,14 @@ export function CartDrawer() {
               {count < 3 ? (
                 <div className="mt-3 flex items-center justify-center gap-1.5 rounded-2xl bg-brand-gold/15 p-3 text-center text-sm font-semibold text-brand-plum">
                   <BadgePercent className="h-4 w-4 shrink-0 text-brand-gold" />
-                  أضيفي قطعة الآن بـ {formatSar(nextUnitPrice)} فقط ووفّري أكثر!
+                  Ajoutez un article maintenant pour {formatMad(nextUnitPrice)} seulement et économisez davantage !
                 </div>
               ) : null}
 
               {/* Cross-sell */}
               {crossSlugs.length ? (
                 <div className="mt-5">
-                  <CrossSell slugs={crossSlugs} variant="compact" title="أضيفي إلى طلبكِ ووفّري" />
+                  <CrossSell slugs={crossSlugs} variant="compact" title="Ajoutez à votre commande et économisez" />
                 </div>
               ) : null}
             </>
@@ -135,23 +135,23 @@ export function CartDrawer() {
           <div className="border-t border-brand-rose/50 p-4">
             {savings > 0 ? (
               <div className="mb-1 flex justify-between text-sm font-semibold text-ui-success">
-                <span>وفّرتِ</span>
-                <span>{formatSar(savings)}</span>
+                <span>Vous économisez</span>
+                <span>{formatMad(savings)}</span>
               </div>
             ) : null}
             <div className="mb-3 flex justify-between text-lg font-extrabold text-brand-plum">
-              <span>الإجمالي</span>
-              <span>{formatSar(subtotal)}</span>
+              <span>Total</span>
+              <span>{formatMad(subtotal)}</span>
             </div>
             <button onClick={goCheckout} className="btn-primary w-full text-lg">
-              إتمام الطلب
+              Finaliser la commande
             </button>
             <div className="mt-3 flex items-center justify-center gap-4 text-xs font-semibold text-brand-plum">
               <span className="inline-flex items-center gap-1">
-                <Banknote className="h-4 w-4 text-brand-gold" /> الدفع عند الاستلام
+                <Banknote className="h-4 w-4 text-brand-gold" /> Paiement à la livraison
               </span>
               <span className="inline-flex items-center gap-1">
-                <ShieldCheck className="h-4 w-4 text-brand-gold" /> ضمان ٣٠ يوم
+                <ShieldCheck className="h-4 w-4 text-brand-gold" /> Garantie 30 jours
               </span>
             </div>
           </div>

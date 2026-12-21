@@ -6,7 +6,7 @@ Meta / TikTok / Snapchat — hashed and deduped with the web pixels.
 
 ## Endpoints
 - `GET /health` — `{status, db}` (EasyPanel healthcheck)
-- `POST /api/orders` — create an order (server re-prices, validates KSA phone, idempotent on `event_id`, rate-limited). Background: Sheet sync + CAPI Purchase.
+- `POST /api/orders` — create an order (server re-prices, validates Moroccan mobile 06/07, idempotent on `event_id`, rate-limited). Background: Sheet sync + CAPI Purchase.
 - `POST /api/events` — generic CAPI relay for upper-funnel events.
 - `GET /api/orders/{order_number}` — admin only (`X-Admin-Token`).
 
@@ -34,7 +34,7 @@ See `.env.example`. Notes:
   URL and keep `?sslmode=disable` for the internal network.
 - CAPI tokens & Sheet secret live **only** here (never in the frontend).
 - If Sheet/CAPI env is unset, those integrations are skipped (the store still works).
-- **MaxMind GeoIP2 Insights** (`MAXMIND_ACCOUNT_ID` + `MAXMIND_LICENSE_KEY`): blocks orders from outside KSA and from VPN/proxy/hosting IPs. Set `ORDER_WHITELIST_PHONES=0550000000` to bypass geo checks for prod testing.
+- **MaxMind GeoIP2 Insights** (`MAXMIND_ACCOUNT_ID` + `MAXMIND_LICENSE_KEY`): blocks orders from outside Morocco and from VPN/proxy/hosting IPs. Set `ORDER_WHITELIST_PHONES=0600000000` to bypass geo checks for prod testing.
 
 ## Google Sheet
 Deploy `docs/assets/google-apps-script.gs` as a Web App, set `SHEET_SHARED_SECRET` to match,

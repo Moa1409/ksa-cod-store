@@ -2,7 +2,7 @@
 // Rules (see docs/10): NO hashing in the browser (each network hashes client-side);
 // defer heavy scripts (async, non-blocking); dedup via a shared event_id with CAPI.
 
-import { normalizeKsaPhone } from "@/lib/phone";
+import { normalizeMaPhone } from "@/lib/phone";
 import { env } from "@/lib/env";
 
 type Content = { id: string; quantity: number; price?: number; name?: string };
@@ -175,21 +175,21 @@ export function initPixels() {
  * Advanced matching — raw (unhashed) identifiers only. Meta/TikTok/Snap each
  * hash client-side with SHA-256 before the value ever leaves the browser.
  * Phone formatting differs per platform (see docs/10):
- *   Meta:  digits + country code, no "+"   -> 9665XXXXXXXX
- *   Snap:  same as Meta, no "+"            -> 9665XXXXXXXX
- *   TikTok: E.164 with "+"                 -> +9665XXXXXXXX
+ *   Meta:  digits + country code, no "+"   -> 2126XXXXXXXX
+ *   Snap:  same as Meta, no "+"            -> 2126XXXXXXXX
+ *   TikTok: E.164 with "+"                 -> +2126XXXXXXXX
  */
 export function identify(ud: MatchUserData) {
   if (typeof window === "undefined" || !ud.phone) return;
-  const ksaDigits = normalizeKsaPhone(ud.phone);
-  if (!ksaDigits) return;
-  const e164 = "+" + ksaDigits;
+  const maDigits = normalizeMaPhone(ud.phone);
+  if (!maDigits) return;
+  const e164 = "+" + maDigits;
   const fn = ud.firstName?.trim().toLowerCase() || undefined;
 
   try {
     if (env.metaPixelId && typeof window.fbq === "function") {
       // Re-calling init with traits updates advanced matching for subsequent track() calls.
-      window.fbq("init", env.metaPixelId, fn ? { ph: ksaDigits, fn } : { ph: ksaDigits });
+      window.fbq("init", env.metaPixelId, fn ? { ph: maDigits, fn } : { ph: maDigits });
     }
   } catch {
     /* ignore */
@@ -203,7 +203,7 @@ export function identify(ud: MatchUserData) {
   }
   try {
     if (env.snapPixelId && window.snaptr) {
-      window.snaptr("init", env.snapPixelId, { user_phone_number: ksaDigits });
+      window.snaptr("init", env.snapPixelId, { user_phone_number: maDigits });
     }
   } catch {
     /* ignore */
@@ -240,7 +240,7 @@ function relayToCapi(name: EventName, eventId: string, params: TrackParams, ud?:
       event_name: name,
       event_id: eventId,
       value: params.value,
-      currency: params.currency ?? "SAR",
+      currency: params.currency ?? "MAD",
       contents: contents.map((c) => ({ id: c.id, quantity: c.quantity, price: c.price, name: c.name })),
       num_items: params.num_items ?? contents.reduce((n, c) => n + c.quantity, 0),
       event_source_url: window.location.href,
@@ -271,7 +271,7 @@ export function track(
   if (typeof window === "undefined" || !env.enablePixels) return;
   initPixels();
   const eid = eventId || `${name.toLowerCase()}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-  const currency = params.currency ?? "SAR";
+  const currency = params.currency ?? "MAD";
   const contents = params.contents ?? [];
 
   if (userData?.phone) identify(userData);

@@ -22,7 +22,7 @@ class TrackingEvent(Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
     )
     value: Mapped[float | None] = mapped_column(Numeric(10, 2), nullable=True)
-    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="SAR")
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="MAD")
     contents: Mapped[list] = mapped_column(JSONB, nullable=False, server_default="[]")
     num_items: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     event_source_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)

@@ -48,8 +48,8 @@ def test_create_order_persists_order_items(client):
     test_client, session = client
     payload = {
         "customer_name": "Sara",
-        "phone": "0550000000",
-        "city": "الرياض",
+        "phone": "0600000000",
+        "city": "Casablanca",
         "items": [{"slug": "keratin-collagen-mask", "qty": 2}],
         "event_id": "pytest_order_1",
     }

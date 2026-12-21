@@ -33,12 +33,12 @@ import { formatMoney, formatNumber, formatPct } from "@/lib/admin-format";
 const STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled", "returned"] as const;
 
 const STATUS_LABEL: Record<string, string> = {
-  new: "New",
-  confirmed: "Confirmed",
-  shipped: "Shipped",
-  delivered: "Delivered",
-  cancelled: "Cancelled",
-  returned: "Returned",
+  new: "Nouvelle",
+  confirmed: "Confirmée",
+  shipped: "Expédiée",
+  delivered: "Livrée",
+  cancelled: "Annulée",
+  returned: "Retournée",
 };
 
 function isoDate(d: Date) {
@@ -183,7 +183,7 @@ export default function AdminPage() {
       await adminLogin(loginUser, loginPass);
       setAuthed(true);
     } catch (err) {
-      setLoginError(err instanceof Error ? err.message : "Login failed");
+      setLoginError(err instanceof Error ? err.message : "Connexion impossible");
     } finally {
       setLoggingIn(false);
     }
@@ -229,7 +229,7 @@ export default function AdminPage() {
 
   if (booting) {
     return (
-      <div className="grid min-h-screen place-items-center bg-brand-cream" dir="ltr" lang="en">
+      <div className="grid min-h-screen place-items-center bg-brand-cream" dir="ltr" lang="fr">
         <Loader2 className="h-8 w-8 animate-spin text-brand-primary" />
       </div>
     );
@@ -237,20 +237,20 @@ export default function AdminPage() {
 
   if (!authed) {
     return (
-      <div className="grid min-h-screen place-items-center bg-mesh px-4" dir="ltr" lang="en">
+      <div className="grid min-h-screen place-items-center bg-mesh px-4" dir="ltr" lang="fr">
         <form onSubmit={onLogin} className="w-full max-w-md rounded-3xl border border-brand-rose/40 bg-white p-8 shadow-card">
           <div className="text-center">
             {/* Native img: reliable on admin (Next/Image can break in standalone shells). */}
             <img src="/logo.png" alt="Lamsa Glow" width={64} height={64} className="mx-auto rounded-full shadow-soft" />
             <div className="mt-3 font-display text-2xl font-bold text-brand-plum">Lamsa Glow</div>
-            <div className="mt-1 text-sm font-bold text-brand-primary">COD Admin Dashboard</div>
+            <div className="mt-1 text-sm font-bold text-brand-primary">Tableau de bord COD</div>
             <p className="mt-2 text-sm text-ui-muted">
-              Metrics count Saudi Arabia traffic only (MaxMind · no VPN).
+              Les statistiques comptent uniquement le trafic Maroc (MaxMind · hors VPN).
             </p>
             <p className="mt-1 text-[10px] uppercase tracking-wider text-ui-muted/70">build admin-cod-v3</p>
           </div>
           <label className="mt-6 block text-sm font-bold text-brand-plum">
-            Username
+            Identifiant
             <input
               className="mt-1 w-full rounded-xl border border-brand-rose/50 px-3 py-2"
               value={loginUser}
@@ -260,7 +260,7 @@ export default function AdminPage() {
             />
           </label>
           <label className="mt-3 block text-sm font-bold text-brand-plum">
-            Password
+            Mot de passe
             <input
               type="password"
               className="mt-1 w-full rounded-xl border border-brand-rose/50 px-3 py-2"
@@ -273,7 +273,7 @@ export default function AdminPage() {
           {loginError ? <p className="mt-3 text-sm text-ui-error">{loginError}</p> : null}
           <button type="submit" className="btn-primary mt-5 w-full" disabled={loggingIn}>
             {loggingIn ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            Sign in
+            Connexion
           </button>
         </form>
       </div>
@@ -281,22 +281,22 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-cream text-brand-ink" dir="ltr" lang="en">
+    <div className="min-h-screen bg-brand-cream text-brand-ink" dir="ltr" lang="fr">
       <header className="border-b border-brand-rose/40 bg-brand-plum text-brand-cream">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div className="flex items-center gap-3">
             <img src="/logo.png" alt="Lamsa Glow" width={44} height={44} className="rounded-full ring-2 ring-brand-gold/50 object-cover" />
             <div>
               <div className="font-display text-xl font-bold">Lamsa Glow Admin</div>
-              <div className="text-xs text-brand-cream/70">COD dashboard · KSA traffic only</div>
+              <div className="text-xs text-brand-cream/70">Tableau COD · trafic Maroc uniquement</div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex gap-1 rounded-full bg-white/10 p-1 text-xs font-bold">
               {[
-                { d: 7, label: "7D" },
-                { d: 30, label: "30D" },
-                { d: 90, label: "90D" },
+                { d: 7, label: "7 j" },
+                { d: 30, label: "30 j" },
+                { d: 90, label: "90 j" },
               ].map((p) => (
                 <button
                   key={p.d}
@@ -309,7 +309,7 @@ export default function AdminPage() {
               ))}
             </div>
             <label className="text-xs">
-              From
+              Du
               <input
                 type="date"
                 value={from}
@@ -318,7 +318,7 @@ export default function AdminPage() {
               />
             </label>
             <label className="text-xs">
-              To
+              Au
               <input
                 type="date"
                 value={to}
@@ -326,11 +326,11 @@ export default function AdminPage() {
                 className="ms-1 rounded-lg border-0 bg-white/10 px-2 py-1 text-sm text-white"
               />
             </label>
-            <button type="button" onClick={() => void load()} className="rounded-full bg-white/10 px-3 py-2 text-sm hover:bg-white/20" aria-label="Refresh">
+            <button type="button" onClick={() => void load()} className="rounded-full bg-white/10 px-3 py-2 text-sm hover:bg-white/20" aria-label="Actualiser">
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
             <button type="button" onClick={logout} className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-2 text-sm hover:bg-white/20">
-              <LogOut className="h-4 w-4" /> Sign out
+              <LogOut className="h-4 w-4" /> Déconnexion
             </button>
           </div>
         </div>
@@ -340,7 +340,7 @@ export default function AdminPage() {
             onClick={() => setTab("overview")}
             className={`rounded-full px-4 py-1.5 text-sm font-bold ${tab === "overview" ? "bg-brand-primary text-white" : "bg-white/10"}`}
           >
-            Overview
+            Vue d'ensemble
           </button>
           <button
             type="button"
@@ -350,7 +350,7 @@ export default function AdminPage() {
             }}
             className={`rounded-full px-4 py-1.5 text-sm font-bold ${tab === "orders" ? "bg-brand-primary text-white" : "bg-white/10"}`}
           >
-            Orders
+            Commandes
           </button>
         </div>
       </header>
@@ -361,54 +361,54 @@ export default function AdminPage() {
         {tab === "overview" && metrics ? (
           <div className="space-y-6">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <MetricCard label="Page views" value={formatNumber(metrics.traffic.page_views)} hint="KSA · no VPN" icon={Eye} />
-              <MetricCard label="Clicks" value={formatNumber(metrics.traffic.clicks)} hint="CTA clicks" icon={MousePointerClick} />
-              <MetricCard label="Unique sessions" value={formatNumber(metrics.traffic.unique_sessions)} icon={Users} />
+              <MetricCard label="Pages vues" value={formatNumber(metrics.traffic.page_views)} hint="Maroc · hors VPN" icon={Eye} />
+              <MetricCard label="Clics" value={formatNumber(metrics.traffic.clicks)} hint="Clics CTA" icon={MousePointerClick} />
+              <MetricCard label="Sessions uniques" value={formatNumber(metrics.traffic.unique_sessions)} icon={Users} />
               <MetricCard
-                label="Blocked / non-KSA"
-                value={formatNumber(metrics.traffic.blocked_or_non_ksa_events)}
-                hint="Excluded from conversion"
+                label="Bloqué / hors Maroc"
+                value={formatNumber(metrics.traffic.blocked_or_non_ma_events ?? metrics.traffic.blocked_or_non_ksa_events)}
+                hint="Exclu de la conversion"
                 icon={Ban}
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <MetricCard
-                label="Orders"
+                label="Commandes"
                 value={formatNumber(metrics.orders.count)}
-                hint={`Growth vs first half: ${formatPct(growth.ordersPct)}`}
+                hint={`Évolution vs 1re moitié : ${formatPct(growth.ordersPct)}`}
                 icon={ShoppingBag}
               />
               <MetricCard
-                label="Revenue"
+                label="Chiffre d'affaires"
                 value={formatMoney(metrics.orders.revenue)}
-                hint={`Growth vs first half: ${formatPct(growth.revenuePct)}`}
+                hint={`Évolution vs 1re moitié : ${formatPct(growth.revenuePct)}`}
                 icon={TrendingUp}
               />
-              <MetricCard label="AOV" value={formatMoney(metrics.orders.aov)} icon={Package} />
+              <MetricCard label="Panier moyen" value={formatMoney(metrics.orders.aov)} icon={Package} />
               <MetricCard
-                label="Session → order"
+                label="Session → commande"
                 value={formatPct(metrics.conversion.session_to_order_pct)}
-                hint={`Click→order ${formatPct(metrics.conversion.click_to_order_pct)} · View→order ${formatPct(metrics.conversion.view_to_order_pct)}`}
+                hint={`Clic→commande ${formatPct(metrics.conversion.click_to_order_pct)} · Vue→commande ${formatPct(metrics.conversion.view_to_order_pct)}`}
                 icon={BarChart3}
               />
             </div>
 
             <div className="grid gap-4 lg:grid-cols-2">
               <DualLineChart
-                title="Store growth — orders & revenue"
-                subtitle="Daily trend in selected range"
+                title="Croissance — commandes et CA"
+                subtitle="Tendance quotidienne sur la période"
                 points={daily.map((d) => ({ day: d.day, a: d.orders, b: d.revenue }))}
-                aLabel="Orders"
-                bLabel="Revenue (SAR)"
+                aLabel="Commandes"
+                bLabel="CA (DH)"
                 formatA={formatNumber}
                 formatB={(n) => formatNumber(n)}
               />
               <DualLineChart
-                title="Traffic growth — views & clicks"
-                subtitle="Counted KSA sessions only"
+                title="Trafic — vues et clics"
+                subtitle="Sessions Maroc comptées uniquement"
                 points={daily.map((d) => ({ day: d.day, a: d.views, b: d.clicks }))}
-                aLabel="Page views"
-                bLabel="Clicks"
+                aLabel="Pages vues"
+                bLabel="Clics"
               />
             </div>
 
@@ -418,15 +418,15 @@ export default function AdminPage() {
                 clicks={metrics.traffic.clicks}
                 orders={metrics.orders.count}
               />
-              <StatusDonut title="Orders by status" data={metrics.orders.by_status} />
+              <StatusDonut title="Commandes par statut" data={metrics.orders.by_status} />
               <div className="rounded-2xl border border-brand-rose/40 bg-white p-5 shadow-card">
-                <h2 className="font-display text-lg font-bold text-brand-plum">Upsell health</h2>
-                <p className="mt-0.5 text-xs text-ui-muted">Checkout add-on take rate</p>
+                <h2 className="font-display text-lg font-bold text-brand-plum">Santé de l'upsell</h2>
+                <p className="mt-0.5 text-xs text-ui-muted">Taux d'ajout après le checkout</p>
                 <div className="mt-6 font-latin text-4xl font-extrabold tabular-nums text-brand-primary">
                   {formatPct(metrics.orders.upsell_rate)}
                 </div>
                 <p className="mt-2 text-sm text-ui-muted">
-                  {formatNumber(metrics.orders.upsells)} upsells of {formatNumber(metrics.orders.count)} orders
+                  {formatNumber(metrics.orders.upsells)} upsells sur {formatNumber(metrics.orders.count)} commandes
                 </p>
                 <div className="mt-4 h-3 overflow-hidden rounded-full bg-brand-rose/50">
                   <div
@@ -439,8 +439,8 @@ export default function AdminPage() {
 
             <div className="grid gap-4 lg:grid-cols-2">
               <BarList
-                title="Top products"
-                subtitle="Units sold · revenue"
+                title="Meilleurs produits"
+                subtitle="Unités vendues · CA"
                 items={metrics.top_products.map((p) => ({
                   label: p.name,
                   value: p.qty,
@@ -449,26 +449,26 @@ export default function AdminPage() {
                 formatValue={formatNumber}
               />
               <BarList
-                title="Top click labels"
-                subtitle="CTA / UI labels that get clicked"
+                title="Libellés les plus cliqués"
+                subtitle="CTA / éléments d'interface"
                 items={metrics.top_clicks.map((c) => ({
-                  label: c.label || "(untitled)",
+                  label: c.label || "(sans titre)",
                   value: c.count,
                 }))}
               />
             </div>
 
             <div className="rounded-2xl border border-brand-rose/40 bg-white p-5 shadow-card">
-              <h2 className="font-display text-lg font-bold text-brand-plum">Daily breakdown</h2>
+              <h2 className="font-display text-lg font-bold text-brand-plum">Détail quotidien</h2>
               <div className="mt-3 overflow-x-auto">
                 <table className="min-w-full text-sm">
                   <thead>
                     <tr className="border-b border-brand-rose/40 text-left text-ui-muted">
-                      <th className="py-2 pe-4">Day</th>
-                      <th className="py-2 pe-4">Orders</th>
-                      <th className="py-2 pe-4">Revenue</th>
-                      <th className="py-2 pe-4">Views</th>
-                      <th className="py-2">Clicks</th>
+                      <th className="py-2 pe-4">Jour</th>
+                      <th className="py-2 pe-4">Commandes</th>
+                      <th className="py-2 pe-4">CA</th>
+                      <th className="py-2 pe-4">Vues</th>
+                      <th className="py-2">Clics</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -484,7 +484,7 @@ export default function AdminPage() {
                     {daily.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="py-8 text-center text-ui-muted">
-                          No daily rows in this range
+                          Aucune donnée quotidienne sur cette période
                         </td>
                       </tr>
                     ) : null}
@@ -505,7 +505,7 @@ export default function AdminPage() {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (setPage(1), void load())}
-                  placeholder="Search: order # / name / phone / city"
+                  placeholder="Recherche : n° / nom / téléphone / ville"
                   className="w-full rounded-xl border border-brand-rose/50 bg-white py-2 pl-9 pr-3 text-sm"
                 />
               </div>
@@ -517,7 +517,7 @@ export default function AdminPage() {
                 }}
                 className="rounded-xl border border-brand-rose/50 bg-white px-3 py-2 text-sm"
               >
-                <option value="">All statuses</option>
+                <option value="">Tous les statuts</option>
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>
                     {STATUS_LABEL[s]}
@@ -525,7 +525,7 @@ export default function AdminPage() {
                 ))}
               </select>
               <button type="button" className="btn-secondary text-sm" onClick={() => (setPage(1), void load())}>
-                Apply
+                Filtrer
               </button>
             </div>
 
@@ -534,12 +534,12 @@ export default function AdminPage() {
                 <table className="min-w-full text-sm">
                   <thead className="bg-brand-plum text-brand-cream">
                     <tr>
-                      <th className="px-3 py-3 text-left">Order</th>
-                      <th className="px-3 py-3 text-left">Customer</th>
-                      <th className="px-3 py-3 text-left">City</th>
+                      <th className="px-3 py-3 text-left">Commande</th>
+                      <th className="px-3 py-3 text-left">Cliente</th>
+                      <th className="px-3 py-3 text-left">Ville</th>
                       <th className="px-3 py-3 text-left">Total</th>
-                      <th className="px-3 py-3 text-left">Status</th>
-                      <th className="px-3 py-3 text-left">Geo</th>
+                      <th className="px-3 py-3 text-left">Statut</th>
+                      <th className="px-3 py-3 text-left">Géo</th>
                       <th className="px-3 py-3 text-left">Sheet</th>
                     </tr>
                   </thead>
@@ -574,7 +574,7 @@ export default function AdminPage() {
                     {orders.length === 0 && !loading ? (
                       <tr>
                         <td colSpan={7} className="px-3 py-8 text-center text-ui-muted">
-                          No orders
+                          Aucune commande
                         </td>
                       </tr>
                     ) : null}
@@ -583,7 +583,7 @@ export default function AdminPage() {
               </div>
               <div className="flex items-center justify-between border-t border-brand-rose/30 px-4 py-3 text-sm">
                 <span className="tabular-nums text-ui-muted">
-                  {formatNumber(ordersTotal)} orders · page {formatNumber(page)}
+                  {formatNumber(ordersTotal)} commandes · page {formatNumber(page)}
                 </span>
                 <div className="flex gap-2">
                   <button
@@ -592,7 +592,7 @@ export default function AdminPage() {
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     className="rounded-full border px-3 py-1 disabled:opacity-40"
                   >
-                    Previous
+                    Précédent
                   </button>
                   <button
                     type="button"
@@ -600,7 +600,7 @@ export default function AdminPage() {
                     onClick={() => setPage((p) => p + 1)}
                     className="rounded-full border px-3 py-1 disabled:opacity-40"
                   >
-                    Next
+                    Suivant
                   </button>
                 </div>
               </div>
@@ -624,25 +624,25 @@ export default function AdminPage() {
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-xs text-ui-muted">Order detail</div>
+                <div className="text-xs text-ui-muted">Détail de la commande</div>
                 <div className="font-display text-xl font-bold tabular-nums text-brand-plum">{selected.order_number}</div>
               </div>
               <button type="button" className="btn-ghost text-sm" onClick={() => setSelected(null)}>
-                Close
+                Fermer
               </button>
             </div>
 
             <div className="mt-4 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-ui-muted">Name</span>
+                <span className="text-ui-muted">Nom</span>
                 <span className="font-bold">{selected.customer_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-ui-muted">Phone</span>
+                <span className="text-ui-muted">Téléphone</span>
                 <span className="tabular-nums">{selected.phone}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-ui-muted">City</span>
+                <span className="text-ui-muted">Ville</span>
                 <span>{selected.city || "—"}</span>
               </div>
               <div className="flex justify-between">
@@ -654,15 +654,15 @@ export default function AdminPage() {
                 <span className="tabular-nums">{selected.created_at?.slice(0, 19) || "—"}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-ui-muted">Geo</span>
+                <span className="text-ui-muted">Géo</span>
                 <span className="text-right text-xs">
-                  {selected.geo?.country || "—"} · allowed={String(selected.geo?.allowed)} · vpn={String(selected.geo?.vpn)}
+                  {selected.geo?.country || "—"} · autorisé={String(selected.geo?.allowed)} · vpn={String(selected.geo?.vpn)}
                 </span>
               </div>
             </div>
 
             <div className="mt-4">
-              <div className="mb-2 font-bold text-brand-plum">Items</div>
+              <div className="mb-2 font-bold text-brand-plum">Articles</div>
               <ul className="space-y-1 text-sm">
                 {selected.items.map((it, i) => (
                   <li key={`${it.slug}-${i}`} className="flex justify-between rounded-xl bg-brand-rose/30 px-3 py-2">
@@ -677,7 +677,7 @@ export default function AdminPage() {
             </div>
 
             <label className="mt-4 block text-sm font-bold">
-              Status
+              Statut
               <select
                 className="mt-1 w-full rounded-xl border border-brand-rose/50 px-3 py-2"
                 value={selected.status}
@@ -692,7 +692,7 @@ export default function AdminPage() {
             </label>
 
             <label className="mt-3 block text-sm font-bold">
-              Notes
+              Notes internes
               <textarea
                 className="mt-1 w-full rounded-xl border border-brand-rose/50 px-3 py-2"
                 rows={3}
@@ -703,7 +703,7 @@ export default function AdminPage() {
 
             <button type="button" className="btn-primary mt-4 w-full" disabled={saving} onClick={() => void saveOrder()}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              Save changes
+              Enregistrer
             </button>
           </div>
         </div>

@@ -124,7 +124,7 @@ def track_site_event(
 ) -> dict:
     """
     First-party page views / clicks.
-    Persists all events; counted=True only for valid KSA non-VPN (MaxMind).
+    Persists all events; counted=True only for valid Morocco non-VPN (MaxMind).
     """
     et = payload.event_type.strip().lower()
     if et not in ALLOWED_TRACK_TYPES:

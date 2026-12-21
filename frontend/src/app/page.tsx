@@ -20,31 +20,31 @@ import { products } from "@/lib/products";
 const pillars = [
   {
     icon: ShieldCheck,
-    title: "معايير عالمية مثبتة",
-    body: "ISO 22716 · GMPC · MSDS · COA · GMP — نفس منطق العلامات الكبيرة: شهادة قبل ما تدفعين.",
+    title: "Normes internationales établies",
+    body: "ISO 22716 · GMPC · MSDS · COA · GMP — la même exigence que les grandes marques : le certificat avant le paiement.",
   },
   {
     icon: FlaskConical,
-    title: "مكوّنات فعّالة بالاسم",
-    body: "كيراتين · كولاجين · أرغان · بيوتين — وضوح علمي زي اللي تتوقعينه من دار عناية محترمة.",
+    title: "Actifs clairement nommés",
+    body: "Kératine · collagène · argan · biotine — une clarté scientifique digne d'une maison de soin sérieuse.",
   },
   {
     icon: Home,
-    title: "عناية بخصوصيتكِ",
-    body: "تحت الحجاب، في بيتكِ، على وقتكِ — روتين فاخر تملكينه، مو حجز صالون كل أسبوع.",
+    title: "Un soin dans votre intimité",
+    body: "Sous le voile, chez vous, à votre rythme — une routine raffinée que vous possédez, sans rendez-vous de salon chaque semaine.",
   },
   {
     icon: Banknote,
-    title: "ثقة عند الباب",
-    body: "ادفعي بعد ما تستلمين وتفحصين + ضمان ٣٠ يوم — المخاطرة علينا، والفخر لكِ.",
+    title: "Confiance à la livraison",
+    body: "Payez après réception et vérification + garantie 30 jours — le risque est pour nous, la fierté pour vous.",
   },
 ];
 
 const brandStats = [
-  { value: "+٢٥٬٠٠٠", label: "امرأة سعودية وثقت فينا" },
-  { value: "٤.٩/٥", label: "من تقييمات حقيقية" },
+  { value: "+25 000", label: "femmes au Maroc nous ont fait confiance" },
+  { value: "4,9/5", label: "d'avis authentiques" },
   { value: "ISO", label: "22716 · GMPC · GMP" },
-  { value: "٢–٤ أيام", label: "لباب بيتكِ في كل المملكة" },
+  { value: "24–72 h", label: "dans les grandes villes" },
 ];
 
 const homeReviews = [
@@ -56,24 +56,24 @@ const homeReviews = [
 
 const homeFaq = [
   {
-    q: "وش يعني «دار عناية تجميلية»؟ هل أنتم صيدلية طبية؟",
-    a: "لا — إحنا دار عناية تجميلية معتمدة: عناية موضعية + دعم جمال من الداخل، بمكوّنات مكتوبة بوضوح وشهادات نقدر نثبتها (ISO · GMP). مو علاج طبي ولا وصفة دواء.",
+    q: "Que signifie « maison de soin cosmétique » ? Êtes-vous une pharmacie ?",
+    a: "Non — nous sommes une maison de soin cosmétique certifiée : soin topique + soutien beauté de l'intérieur, avec des actifs clairement nommés et des certificats que nous pouvons présenter (ISO · GMP). Ce n'est ni un traitement médical, ni une ordonnance.",
   },
   {
-    q: "كيف أدفع؟ أبغى أتأكد إنه مو نصب",
-    a: "الدفع عند الاستلام فقط — تفتحين الطلب، تفحصينه، وبعدين تدفعين المندوب. ما نسحب ولا ريال قبل ما يوصلكِ.",
+    q: "Comment payer ? Je veux m'assurer qu'il ne s'agit pas d'une arnaque",
+    a: "Paiement à la livraison uniquement — vous ouvrez la commande, vous la vérifiez, puis vous payez le livreur. Aucun prélèvement avant que le colis n'arrive.",
   },
   {
-    q: "هل المنتجات معتمدة فعلًا؟",
-    a: "نعم — شهادات ISO 22716/GMPC للتجميل، وGMP/ISO 22000/HACCP للعلكات، مع COA وMSDS. نعرض اللي نملكه فقط — بدون شارات وهميّة.",
+    q: "Les produits sont-ils vraiment certifiés ?",
+    a: "Oui — certificats ISO 22716/GMPC pour les cosmétiques, et GMP/ISO 22000/HACCP pour les gummies, avec COA et MSDS. Nous n'affichons que ce que nous détenons — sans badges fictifs.",
   },
   {
-    q: "وش لو ما عجبني؟",
-    a: "ضمان استرجاع ٣٠ يوم. جرّبي براحتكِ — إذا ما حسّيتي بالفرق اللي تستاهلينه، ترجّعين.",
+    q: "Et si le produit ne me convient pas ?",
+    a: "Garantie de retour 30 jours. Essayez à votre rythme — si vous ne ressentez pas la différence attendue, vous pouvez le retourner.",
   },
   {
-    q: "هل النتائج مضمونة ١٠٠٪؟",
-    a: "نكون صادقين: النتائج تختلف. اللي نقدّمه علم مكوّنات، شهادات، وتقييمات سعوديات — بدون وعود طبية مبالغ فيها.",
+    q: "Les résultats sont-ils garantis à 100 % ?",
+    a: "Soyons clairs : les résultats varient. Ce que nous proposons, c'est la science des actifs, des certificats et des avis de clientes au Maroc — sans promesses médicales excessives.",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function HomePage() {
         <div className="container-lg relative grid items-center gap-8 py-14 sm:py-20 md:grid-cols-2">
           <div className="order-1">
             <Media
-              label="لمسة توهج — روتين دار العناية التجميلية"
+              label="Lamsa Glow — routine de la maison de soin"
               src="/images/hero.png"
               aspect="square"
               fit="cover"
@@ -97,25 +97,25 @@ export default function HomePage() {
           </div>
           <div className="order-2">
             <p className="font-display text-2xl font-bold tracking-tight text-brand-plum sm:text-3xl">
-              لمسة توهج
+              Lamsa Glow
             </p>
             <p className="mt-1 text-sm font-bold tracking-wide text-brand-primary">
-              دار العناية التجميلية المعتمدة… في بيتكِ
+              La maison de soin certifiée… chez vous
             </p>
             <h1 className="mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">
-              عناية بمعايير العلامات اللي تثقين فيها —{" "}
-              <span className="gradient-text">مو برطمان تيك توك</span>
+              Un soin aux standards des marques auxquelles vous faites confiance —{" "}
+              <span className="gradient-text">pas un pot vu sur TikTok</span>
             </h1>
             <p className="mt-4 text-lg text-brand-ink/85">
-              ماسك كيراتين كولاجين · عطر شعر للحجاب · علكات جمال من الداخل — روتين واحد من برا ومن جوّا: مكوّنات فعّالة
-              مكتوبة بوضوح، شهادات ISO · GMP، وهوية تستاهلين تفخرين فيها عند الباب.
+              Masque kératine collagène · parfum cheveux pour le voile · gummies beauté de l&apos;intérieur — une routine unique, de l&apos;extérieur et de l&apos;intérieur : actifs
+              clairement nommés, certificats ISO · GMP, et une identité dont vous pouvez être fière à la livraison.
             </p>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {[
                 "ISO 22716 · GMPC · MSDS · COA · GMP",
-                "كيراتين · كولاجين · أرغان · بيوتين",
-                "ادفعي بعد الاستلام والفحص",
-                "+٢٥٬٠٠٠ عميلة · ⭐ ٤٫٩ · ضمان ٣٠ يوم",
+                "Kératine · collagène · argan · biotine",
+                "Payez après réception et vérification",
+                "+25 000 clientes · ⭐ 4,9 · garantie 30 jours",
               ].map((x) => (
                 <li key={x} className="flex items-center gap-2 font-semibold text-brand-plum">
                   <Check className="h-4 w-4 shrink-0 text-ui-success" /> {x}
@@ -124,14 +124,14 @@ export default function HomePage() {
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/shop" className="btn-primary text-lg">
-                تسوّقي روتين الدار
+                Découvrir la routine
               </Link>
               <Link href="#collection" className="btn-secondary text-lg">
-                اعرفي المنتجات
+                Voir les produits
               </Link>
             </div>
             <p className="mt-3 text-sm font-semibold text-brand-plum/80">
-              الدفع عند الاستلام · توصيل ٢–٤ أيام · افحصي قبل ما تدفعين
+              Paiement à la livraison · 24–72 h dans les grandes villes · vérifiez avant de payer
             </p>
           </div>
         </div>
@@ -148,9 +148,9 @@ export default function HomePage() {
       <section className="section bg-white/50">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="ليش لمسة توهج؟"
-            title="لأن جمالكِ يستاهل دار… مو ضجّة"
-            subtitle="نفس وجع الحجاب والحرارة والصبغة — بإطار علامة عناية كبيرة: مكوّن واضح، شهادة مثبتة، وهوية تفتخرين فيها."
+            eyebrow="Pourquoi Lamsa Glow ?"
+            title="Parce que votre beauté mérite une maison… pas du bruit"
+            subtitle="Le même quotidien du voile, de la chaleur et de la coloration — avec le cadre d'une grande marque de soin : un actif clair, un certificat établi, et une identité dont vous êtes fière."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map(({ icon: Icon, title, body }) => (
@@ -169,9 +169,9 @@ export default function HomePage() {
       <section id="collection" className="section">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="روتين لمسة توهج"
-            title="ثلاث ركائز… عناية متكاملة"
-            subtitle="من برا (ترميم) · على الشعر (انتعاش) · من جوّا (دعم ٣٠ يوم) — اختاري قطعة أو خذي روتين الدار كامل."
+            eyebrow="La routine Lamsa Glow"
+            title="Trois piliers… un soin complet"
+            subtitle="De l'extérieur (réparation) · sur les cheveux (fraîcheur) · de l'intérieur (soutien 30 jours) — choisissez un article ou prenez la routine complète."
           />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p) => (
@@ -186,9 +186,9 @@ export default function HomePage() {
       <section className="section bg-white/50">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="الحسبة الصح"
-            title="صالون كل أسبوع؟ ولا روتين عناية تملكينه؟"
-            subtitle="فلوسكِ، وقتكِ، خصوصيتكِ، وثقتكِ عند الباب — شوفي الفرق."
+            eyebrow="Le bon calcul"
+            title="Un salon chaque semaine ? Ou une routine que vous possédez ?"
+            subtitle="Votre budget, votre temps, votre intimité et votre confiance à la livraison — voyez la différence."
           />
           <ComparisonTable />
         </div>
@@ -196,21 +196,21 @@ export default function HomePage() {
 
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="قصتنا" title="بدأنا من سؤال كل سعودية واعية" />
+          <SectionHeading eyebrow="Notre histoire" title="Nous sommes partis d'une question que se pose chaque femme exigeante au Maroc" />
           <Section
-            imageLabel="قصتنا"
+            imageLabel="Notre histoire"
             imageSrc="/images/brand-story.jpg?v=3"
             aspect="wide"
             imageFit="cover"
             reverse
           >
             <p className="text-lg">
-              «ليش أدفع صالون كل شوي؟ وليش المنتجات الرخيصة أونلاين ما تطمْن؟» من هنا وُلدت لمسة توهج — دار عناية تجميلية
-              معتمدة في البيت: ماسك بشهادة ISO، عطر شعر مصمّم للحجاب، وعلكات بشهادة GMP. نكتب المكوّن الفعّال بوضوح، نعرض
-              الشهادة، وتدفعين بعد ما تستلمين.
+              « Pourquoi payer un salon trop souvent ? Et pourquoi les produits bon marché en ligne ne rassurent-ils pas ? » C&apos;est ainsi qu&apos;est née Lamsa Glow — une maison de soin cosmétique
+              certifiée, à domicile : un masque certifié ISO, un parfum cheveux pensé pour le voile, et des gummies certifiés GMP. Nous nommons l&apos;actif clairement, nous présentons
+              le certificat, et vous payez après réception.
             </p>
             <Link href="/about" className="btn-secondary mt-5">
-              اقرئي هويتنا
+              Découvrir notre identité
             </Link>
           </Section>
         </div>
@@ -219,9 +219,9 @@ export default function HomePage() {
       <section className="section bg-white/50">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="رأي المختصّات"
-            title="سلطة الخبرة… مو رأي إعلان"
-            subtitle="نفس منطق العناية اللي تعتمدها الخبيرات — بشرط مصنع بمعايير والتزام صادق."
+            eyebrow="L'avis des expertes"
+            title="L'autorité de l'expertise… pas l'avis d'une publicité"
+            subtitle="La même logique de soin que recommandent les professionnelles — à condition d'une usine aux normes et d'un engagement sincère."
           />
           <ExpertQuote expert={products[0].expert} />
         </div>
@@ -233,17 +233,17 @@ export default function HomePage() {
       <section className="section">
         <div className="container-lg">
           <SectionHeading
-            eyebrow="دليل اجتماعي"
-            title="سعوديات أكّدن لأن الدليل كان واضح"
-            subtitle="رياض · جدة · دمام · خبر — تقييمات من عميلات استلمن ودفعن عند الباب."
+            eyebrow="Preuve sociale"
+            title="Des clientes au Maroc ont confirmé parce que la preuve était claire"
+            subtitle="Casablanca · Rabat · Marrakech · Fès — des avis de clientes qui ont reçu et payé à la livraison."
           />
           <div className="mb-6 flex flex-wrap items-center justify-center gap-2 text-sm font-bold text-brand-plum">
             <span className="inline-flex items-center gap-1 rounded-full bg-brand-gold/15 px-3 py-1">
-              <Star className="h-4 w-4 fill-brand-gold text-brand-gold" /> ٤٫٩/٥ متوسط
+              <Star className="h-4 w-4 fill-brand-gold text-brand-gold" /> 4,9/5 en moyenne
             </span>
-            <span className="rounded-full bg-brand-rose/60 px-3 py-1">+٢٥٬٠٠٠ عميلة سعودية</span>
+            <span className="rounded-full bg-brand-rose/60 px-3 py-1">+25 000 clientes au Maroc</span>
             <span className="rounded-full bg-white px-3 py-1 ring-1 ring-brand-primary/20">
-              شهادات + COD + ضمان ٣٠ يوم
+              Certificats + COD + garantie 30 jours
             </span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -259,7 +259,7 @@ export default function HomePage() {
 
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="جاوبناكِ بصراحة" title="كل اعتراض عند التأكيد… جاوبناه" />
+          <SectionHeading eyebrow="Nous répondons avec franchise" title="Chaque objection au moment de confirmer… nous y avons répondu" />
           <FAQ items={homeFaq} />
         </div>
       </section>
@@ -269,18 +269,18 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-3xl bg-brand-plum p-8 text-center text-brand-cream sm:p-14">
             <span className="blob end-10 top-0 h-52 w-52 bg-brand-primary/40" />
             <div className="relative">
-              <p className="font-display text-xl font-bold text-brand-gold sm:text-2xl">لمسة توهج</p>
+              <p className="font-display text-xl font-bold text-brand-gold sm:text-2xl">Lamsa Glow</p>
               <h2 className="mt-2 text-2xl font-extrabold text-brand-cream sm:text-4xl">
-                جاهزة لروتين عناية من دار تثقين فيها؟
+                Prête pour une routine de soin auprès d&apos;une maison de confiance ?
               </h2>
               <p className="mt-3 text-brand-cream/85">
-                ابدئي بالماسك، أو خذي الروتين الكامل بـ ٤٩٩ ر.س — استلمي، افحصي، وادفعي عند الباب.
+                Commencez par le masque, ou prenez la routine complète à 499 DH — recevez, vérifiez, et payez à la livraison.
               </p>
               <Link href="/shop" className="btn-primary mt-7 text-lg">
-                اطلبي الآن — الدفع عند الاستلام
+                Commander maintenant — paiement à la livraison
               </Link>
               <div className="mt-4 text-sm text-brand-cream/70">
-                ISO 22716 · GMPC · MSDS · COA · GMP · ضمان ٣٠ يوم · توصيل ٢–٤ أيام
+                ISO 22716 · GMPC · MSDS · COA · GMP · garantie 30 jours · livraison 24–72 h dans les grandes villes
               </div>
             </div>
           </div>

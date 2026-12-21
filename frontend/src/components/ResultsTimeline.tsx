@@ -15,7 +15,7 @@ export function ResultsTimeline({ results }: { results: ResultStep[] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-center text-xs text-ui-muted">النتائج تختلف من شخص لآخر.</p>
+      <p className="mt-4 text-center text-xs text-ui-muted">Les résultats varient d&apos;une personne à l&apos;autre.</p>
     </div>
   );
 }

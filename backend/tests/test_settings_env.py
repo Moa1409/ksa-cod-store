@@ -24,11 +24,11 @@ def test_cors_origins_comma_separated(monkeypatch):
 
 
 def test_whitelist_phones_plain_string(monkeypatch):
-    monkeypatch.setenv("ORDER_WHITELIST_PHONES", "0550000000")
+    monkeypatch.setenv("ORDER_WHITELIST_PHONES", "0600000000")
     monkeypatch.setenv(
         "DATABASE_URL",
         "postgres://u:p@localhost:5432/db?sslmode=disable",
     )
     s = Settings()
-    assert "0550000000" in s.whitelist_phones_list
+    assert "0600000000" in s.whitelist_phones_list
     assert s.whitelist_phones_normalized

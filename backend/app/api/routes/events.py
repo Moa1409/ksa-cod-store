@@ -14,7 +14,7 @@ from app.models.tracking_event import TrackingEvent
 from app.schemas.event import TrackEventIn
 from app.services.capi.common import ConversionEvent
 from app.services.capi.dispatch import dispatch
-from app.services.phone import normalize_ksa
+from app.services.phone import normalize_ma
 
 log = logging.getLogger(__name__)
 router = APIRouter()
@@ -30,7 +30,7 @@ def _persist_tracking_event(
     order_number: str | None = None,
 ) -> TrackingEvent:
     ud = payload.user_data
-    phone = normalize_ksa(ud.ph) if ud and ud.ph else None
+    phone = normalize_ma(ud.ph) if ud and ud.ph else None
     row = TrackingEvent(
         event_name=payload.event_name,
         event_id=payload.event_id,

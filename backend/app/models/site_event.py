@@ -11,7 +11,7 @@ from app.db.base import Base
 
 
 class SiteEvent(Base):
-    """First-party analytics. counted=True only for valid KSA non-VPN traffic."""
+    """First-party analytics. counted=True only for valid Morocco non-VPN traffic."""
 
     __tablename__ = "site_events"
 

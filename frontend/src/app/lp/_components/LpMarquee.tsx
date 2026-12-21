@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react";
 // Generic fake "recent activity" ticker — deliberately mentions no product
 // and no health/beauty outcome, just anonymized order confirmations by city.
 const recent = [
-  "نوف من الرياض أكّدت طلبها قبل ٣ دقائق",
-  "ريم من جدة أتمت طلبها قبل ٧ دقائق",
-  "سارة من الدمام أضافت طلبًا جديدًا قبل ١١ دقيقة",
-  "دانة من الخبر أكّدت طلبها قبل ١٦ دقيقة",
-  "لينا من مكة المكرمة أتمت الدفع عند الاستلام قبل ٢٠ دقيقة",
-  "العنود من الطائف أعادت الطلب قبل ٢٥ دقيقة",
+  "Salma de Casablanca a confirmé sa commande il y a 3 minutes",
+  "Imane de Rabat a finalisé sa commande il y a 7 minutes",
+  "Kenza de Marrakech a ajouté une nouvelle commande il y a 11 minutes",
+  "Yasmine de Fès a confirmé sa commande il y a 16 minutes",
+  "Nadia de Tanger a choisi le paiement à la livraison il y a 20 minutes",
+  "Amal d'Agadir a renouvelé sa commande il y a 25 minutes",
 ];
 
 export function LpMarquee() {

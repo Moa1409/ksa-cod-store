@@ -16,7 +16,7 @@ class ConversionEvent:
     event_id: str
     event_time: int  # unix seconds
     value: float | None = None
-    currency: str = "SAR"
+    currency: str = "MAD"
     contents: list[dict] = field(default_factory=list)  # [{id,quantity,price,name}]
     num_items: int = 0
     order_id: str | None = None

@@ -15,7 +15,7 @@ export function ReviewCard({ review }: { review: Review }) {
         <span className="text-ui-muted">· {review.city}</span>
         {review.verified ? (
           <span className="ms-auto inline-flex items-center gap-1 text-xs font-semibold text-ui-success">
-            <BadgeCheck className="h-4 w-4" /> موثّقة
+            <BadgeCheck className="h-4 w-4" /> Vérifié
           </span>
         ) : null}
       </figcaption>

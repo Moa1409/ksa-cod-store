@@ -1,24 +1,32 @@
-// KSA mobile phone helpers.
-// KSA mobile = country 966 + '5' + 8 digits. Local form: 05XXXXXXXX.
+// Morocco mobile phone helpers.
+// Morocco mobile = country 212 + 6/7 + 8 digits. Local form: 06XXXXXXXX / 07XXXXXXXX.
 
 function digits(raw: string): string {
   return (raw || "").replace(/\D+/g, "");
 }
 
-export function normalizeKsaPhone(raw: string): string | null {
+export function normalizeMaPhone(raw: string): string | null {
   let d = digits(raw);
-  if (d.startsWith("00966")) d = d.slice(2);
-  if (d.startsWith("966")) d = d.slice(3);
+  if (d.startsWith("00212")) d = d.slice(2);
+  if (d.startsWith("212")) d = d.slice(3);
   else if (d.startsWith("0")) d = d.slice(1);
-  if (d.length === 9 && d.startsWith("5")) return "966" + d;
+  if (d.length === 9 && (d.startsWith("6") || d.startsWith("7"))) return "212" + d;
   return null;
 }
 
-export function isValidKsaPhone(raw: string): boolean {
-  return normalizeKsaPhone(raw) !== null;
+export function normalizeKsaPhone(raw: string): string | null {
+  return normalizeMaPhone(raw);
 }
 
-const DEFAULT_TEST_PHONES = ["0550000000"];
+export function isValidMaPhone(raw: string): boolean {
+  return normalizeMaPhone(raw) !== null;
+}
+
+export function isValidKsaPhone(raw: string): boolean {
+  return isValidMaPhone(raw);
+}
+
+const DEFAULT_TEST_PHONES = ["0600000000"];
 
 function testPhones(): string[] {
   const raw =
@@ -34,9 +42,9 @@ function testPhones(): string[] {
 
 /** Test numbers skip fake-number checks (must match backend TEST_ORDER_PHONES). */
 export function isTestOrderPhone(raw: string): boolean {
-  const normalized = normalizeKsaPhone(raw);
+  const normalized = normalizeMaPhone(raw);
   if (!normalized) return false;
-  return testPhones().some((p) => normalizeKsaPhone(p) === normalized);
+  return testPhones().some((p) => normalizeMaPhone(p) === normalized);
 }
 
 function isSequential(digits: string): boolean {
@@ -46,16 +54,22 @@ function isSequential(digits: string): boolean {
   return asc || desc;
 }
 
-/** Reject obvious fake/placeholder numbers; real Saudi mobiles pass. */
+/** Reject obvious fake/placeholder numbers; real Moroccan mobiles pass. */
 export function isLegitimateOrderPhone(raw: string): boolean {
-  const normalized = normalizeKsaPhone(raw);
+  const normalized = normalizeMaPhone(raw);
   if (!normalized) return false;
   if (isTestOrderPhone(raw)) return true;
 
   const local = normalized.slice(3);
   const suffix = local.slice(1);
 
-  if (local.startsWith("55000000") && local !== "550000000") return false;
+  if (
+    (local.startsWith("60000000") || local.startsWith("70000000")) &&
+    local !== "600000000" &&
+    local !== "700000000"
+  ) {
+    return false;
+  }
   if (new Set(suffix).size === 1) return false;
   if (isSequential(suffix)) return false;
   if ((suffix.match(/0/g) ?? []).length >= 5) return false;
@@ -64,14 +78,18 @@ export function isLegitimateOrderPhone(raw: string): boolean {
 }
 
 export function toE164(raw: string): string | null {
-  const n = normalizeKsaPhone(raw);
+  const n = normalizeMaPhone(raw);
   return n ? "+" + n : null;
 }
 
-// Pretty local display: 05X XXX XXXX
-export function formatKsaDisplay(raw: string): string {
-  const n = normalizeKsaPhone(raw);
+// Pretty local display: 06 12 34 56 78
+export function formatMaDisplay(raw: string): string {
+  const n = normalizeMaPhone(raw);
   if (!n) return raw;
-  const local = "0" + n.slice(3); // 05XXXXXXXX
-  return `${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
+  const local = "0" + n.slice(3);
+  return `${local.slice(0, 2)} ${local.slice(2, 4)} ${local.slice(4, 6)} ${local.slice(6, 8)} ${local.slice(8)}`;
+}
+
+export function formatKsaDisplay(raw: string): string {
+  return formatMaDisplay(raw);
 }

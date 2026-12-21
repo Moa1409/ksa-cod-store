@@ -13,9 +13,9 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/", label: "الرئيسية" },
-  { href: "/shop", label: "المتجر" },
-  { href: "/about", label: "من نحن" },
+  { href: "/", label: "Accueil" },
+  { href: "/shop", label: "Boutique" },
+  { href: "/about", label: "À propos" },
 ];
 
 export function SiteHeader() {
@@ -48,7 +48,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="group relative">
-            <button className="btn-ghost text-sm">منتجاتنا</button>
+            <button className="btn-ghost text-sm">Nos produits</button>
             <div className="invisible absolute end-0 top-full z-50 w-64 rounded-2xl border border-brand-rose/50 bg-white p-2 opacity-0 shadow-soft transition group-hover:visible group-hover:opacity-100">
               {products.map((p) => (
                 <Link
@@ -65,7 +65,7 @@ export function SiteHeader() {
             </div>
           </div>
           <Link href="/contact" className="btn-ghost text-sm">
-            تواصلي معنا
+            Contactez-nous
           </Link>
         </nav>
 
@@ -74,7 +74,7 @@ export function SiteHeader() {
             type="button"
             onClick={openCart}
             className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-brand-rose/30"
-            aria-label="السلة"
+            aria-label="Panier"
           >
             <ShoppingBag className="h-5 w-5 text-brand-plum" />
             {hydrated && count > 0 ? (
@@ -87,7 +87,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-rose/30 md:hidden"
-            aria-label="القائمة"
+            aria-label="Menu"
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -115,7 +115,7 @@ export function SiteHeader() {
             </Link>
           ))}
 
-          <CollapsibleMenu title="منتجاتنا">
+          <CollapsibleMenu title="Nos produits">
             <div className="px-1">
               {products.map((p) => (
                 <Link
@@ -138,7 +138,7 @@ export function SiteHeader() {
             onClick={closeMenu}
             className="block rounded-xl px-3 py-3 font-semibold text-brand-plum hover:bg-brand-rose/30"
           >
-            تواصلي معنا
+            Contactez-nous
           </Link>
           <a
             href={`mailto:${CONTACT_EMAIL}`}

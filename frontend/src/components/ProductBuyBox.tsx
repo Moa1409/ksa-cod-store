@@ -7,7 +7,7 @@ import { useCart } from "@/context/CartContext";
 import type { Product } from "@/lib/products";
 import { offersForProduct, productPrice } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
-import { cn, formatSar } from "@/lib/utils";
+import { cn, formatMad } from "@/lib/utils";
 
 export function ProductBuyBox({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -56,7 +56,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
         href="#howto"
         className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-primary underline-offset-4 hover:underline"
       >
-        شوفي طريقة الاستخدام خطوة بخطوة ←
+        Voir le mode d&apos;emploi, étape par étape →
       </a>
 
       {/* Stock urgency */}
@@ -66,16 +66,16 @@ export function ProductBuyBox({ product }: { product: Product }) {
             <TrendingUp className="h-4 w-4 text-brand-primary" /> {product.scarcity}
           </span>
           <span className="inline-flex items-center gap-1.5 text-brand-primary">
-            <Package className="h-4 w-4" /> الكمية شبه منتهية
+            <Package className="h-4 w-4" /> Stock presque épuisé
           </span>
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white">
-          <div className="h-full w-[82%] rounded-full bg-gradient-to-l from-brand-primary to-brand-gold" />
+          <div className="h-full w-[82%] rounded-full bg-gradient-to-r from-brand-primary to-brand-gold" />
         </div>
       </div>
 
       {/* Offer selector */}
-      <div className="mt-4 space-y-2" role="radiogroup" aria-label="اختاري العرض">
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Choisissez l'offre">
         {offers.map((o) => {
           const active = o.qty === qty;
           return (
@@ -110,34 +110,34 @@ export function ProductBuyBox({ product }: { product: Product }) {
                   ) : null}
                   {o.savings ? (
                     <span className="mt-0.5 block text-xs font-semibold text-ui-success">
-                      وفّري {formatSar(o.savings)}
+                      Économisez {formatMad(o.savings)}
                     </span>
                   ) : null}
                 </span>
               </span>
-              <span className="text-lg font-extrabold text-brand-plum">{formatSar(o.total)}</span>
+              <span className="text-lg font-extrabold text-brand-plum">{formatMad(o.total)}</span>
             </button>
           );
         })}
       </div>
 
       <button type="button" onClick={add} className="btn-primary mt-4 w-full text-lg">
-        <ShoppingBag className="h-5 w-5" /> أضيفي للسلة — ادفعي عند الاستلام
+        <ShoppingBag className="h-5 w-5" /> Ajouter au panier — paiement à la livraison
       </button>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-brand-plum">
         <span className="inline-flex items-center gap-1">
-          <Banknote className="h-4 w-4 text-brand-gold" /> افحصي ثم ادفعي عند الباب
+          <Banknote className="h-4 w-4 text-brand-gold" /> Vérifiez, puis payez à la livraison
         </span>
         <span className="inline-flex items-center gap-1">
-          <ShieldCheck className="h-4 w-4 text-brand-gold" /> ضمان ٣٠ يوم
+          <ShieldCheck className="h-4 w-4 text-brand-gold" /> Garantie 30 jours
         </span>
         <span className="inline-flex items-center gap-1">
-          <Truck className="h-4 w-4 text-brand-gold" /> توصيل ٢–٤ أيام
+          <Truck className="h-4 w-4 text-brand-gold" /> Livraison 24–72 h
         </span>
       </div>
       <p className="mt-2 text-center text-xs text-ui-muted">
-        تأكيد قبل الشحن · ISO / MSDS / COA · بدون تحويل مسبق · رجّعي خلال ٣٠ يوم إذا ما عجبكِ
+        Confirmation avant expédition · ISO / MSDS / COA · aucun virement préalable · retour sous 30 jours si le produit ne vous convient pas
       </p>
 
       {/* Sticky mobile bar */}
@@ -151,11 +151,11 @@ function StickyBar({ price, onAdd }: { price: number; onAdd: () => void }) {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-rose/50 bg-brand-cream p-3 md:hidden">
       <div className="container-lg flex items-center gap-3">
         <div className="shrink-0">
-          <div className="text-xs text-ui-muted">الإجمالي</div>
-          <div className="text-lg font-extrabold text-brand-plum">{formatSar(price)}</div>
+          <div className="text-xs text-ui-muted">Total</div>
+          <div className="text-lg font-extrabold text-brand-plum">{formatMad(price)}</div>
         </div>
         <button type="button" onClick={onAdd} className="btn-primary flex-1">
-          <ShoppingBag className="h-5 w-5" /> أضيفي — COD
+          <ShoppingBag className="h-5 w-5" /> Ajouter — COD
         </button>
       </div>
     </div>

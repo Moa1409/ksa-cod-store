@@ -62,7 +62,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     },
     offers: {
       "@type": "Offer",
-      priceCurrency: "SAR",
+      priceCurrency: "MAD",
       price: product.price,
       availability: "https://schema.org/InStock",
       url: `${env.siteUrl}/product/${product.slug}`,
@@ -112,7 +112,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Alternating benefits (image/text flips each row) */}
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="ليش تحبينه" title={`مميزات ${product.name}`} subtitle={product.sub} />
+          <SectionHeading eyebrow="Pourquoi vous l'aimerez" title={`Les atouts de ${product.name}`} subtitle={product.sub} />
           <div className="space-y-14">
             {product.benefits.map((b, i) => (
               <Section
@@ -147,7 +147,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Science */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="العلم وراء النتائج" title="مو مجرد كلام… بل تقنية مدروسة" />
+          <SectionHeading eyebrow="La science derrière les résultats" title="Pas seulement des mots… une technique étudiée" />
           <div className="grid gap-4 sm:grid-cols-3">
             {product.science.map((s) => (
               <div key={s.title} className="card p-6 lift">
@@ -159,7 +159,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
 
           <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-brand-rose/50 bg-white p-6 shadow-card">
-            <div className="mb-3 font-bold text-brand-plum">المكوّنات والمواد</div>
+            <div className="mb-3 font-bold text-brand-plum">Ingrédients et matières</div>
             <ul className="space-y-2">
               {product.materials.map((m) => (
                 <li key={m.label} className="flex justify-between border-b border-brand-rose/30 pb-2 text-sm last:border-0">
@@ -175,7 +175,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Results timeline */}
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="وش تتوقّعين؟" title="نتائج تحسّينها خطوة بخطوة" />
+          <SectionHeading eyebrow="À quoi vous attendre ?" title="Des résultats que vous ressentez, étape par étape" />
           <ResultsTimeline results={product.results} />
         </div>
       </section>
@@ -183,7 +183,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Expert authority */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="رأي الخبراء" title="موصى به من مختصّات" />
+          <SectionHeading eyebrow="L'avis des expertes" title="Recommandé par des professionnelles" />
           <ExpertQuote expert={product.expert} />
         </div>
       </section>
@@ -194,7 +194,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Certificates strip */}
       <section className="section">
         <div className="container-lg text-center">
-          <SectionHeading eyebrow="آمن ومعتمد" title="مطابق للمعايير المعتمدة" center />
+          <SectionHeading eyebrow="Sûr et certifié" title="Conforme aux normes reconnues" center />
           <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             {product.certificates.map((c) => (
               <span key={c} className="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-white px-5 py-3 font-bold text-brand-plum lift">
@@ -202,7 +202,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </span>
             ))}
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-white px-5 py-3 font-bold text-brand-plum lift">
-              <Award className="h-5 w-5 text-brand-gold" /> ضمان ٣٠ يوم
+              <Award className="h-5 w-5 text-brand-gold" /> Garantie 30 jours
             </span>
           </div>
         </div>
@@ -211,7 +211,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Comparison */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="المقارنة" title="ليش تختارين لمسة توهج؟" />
+          <SectionHeading eyebrow="Comparaison" title="Pourquoi choisir Lamsa Glow ?" />
           <ComparisonTable />
         </div>
       </section>
@@ -219,7 +219,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Specs */}
       <section className="section">
         <div className="container-lg mx-auto max-w-2xl">
-          <SectionHeading title="المواصفات" />
+          <SectionHeading title="Caractéristiques" />
           <div className="overflow-hidden rounded-3xl border border-brand-rose/50 bg-white shadow-card">
             {product.specs.map((s) => (
               <div key={s.label} className="flex justify-between border-b border-brand-rose/30 p-4 text-sm last:border-0">
@@ -234,7 +234,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Reviews */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading eyebrow="تقييمات موثّقة" title="آراء عميلاتنا" subtitle={`${product.reviewsCount.toLocaleString("ar-SA")} تقييم بمعدل ${product.rating.toFixed(1)} من ٥`} />
+          <SectionHeading eyebrow="Avis vérifiés" title="Ce que disent nos clientes" subtitle={`${product.reviewsCount.toLocaleString("fr-FR")} avis, note moyenne ${product.rating.toFixed(1).replace(".", ",")} sur 5`} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {product.reviews.map((r, i) => (
               <ReviewCard key={i} review={r} />
@@ -252,7 +252,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* FAQ */}
       <section className="section">
         <div className="container-lg">
-          <SectionHeading eyebrow="جاوبناكِ" title="أسئلة شائعة" />
+          <SectionHeading eyebrow="Nous vous répondons" title="Questions fréquentes" />
           <FAQ items={product.faq} />
         </div>
       </section>
@@ -260,7 +260,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       {/* Cross-sell */}
       <section className="section bg-white/50">
         <div className="container-lg">
-          <SectionHeading title="قد يعجبكِ أيضًا" subtitle="أكملي روتين جمالكِ ووفّري أكثر مع القطع المتعددة." />
+          <SectionHeading title="Vous aimerez aussi" subtitle="Complétez votre routine beauté et économisez davantage avec plusieurs articles." />
           <CrossSell slugs={product.crossSell} />
         </div>
       </section>

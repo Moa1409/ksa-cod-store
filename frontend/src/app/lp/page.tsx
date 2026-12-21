@@ -11,54 +11,54 @@ import { LpMarquee } from "./_components/LpMarquee";
 // trigger an ads-policy review.
 
 const trustBadges = [
-  { icon: Banknote, label: "الدفع عند الاستلام" },
-  { icon: Truck, label: "توصيل ٢–٤ أيام لكل مدن المملكة" },
-  { icon: ShieldCheck, label: "ضمان استرجاع خلال ٣٠ يوم" },
-  { icon: Headset, label: "دعم عملاء بالعربي" },
+  { icon: Banknote, label: "Paiement à la livraison" },
+  { icon: Truck, label: "Livraison 24–72 h dans les grandes villes du Maroc" },
+  { icon: ShieldCheck, label: "Garantie de retour sous 30 jours" },
+  { icon: Headset, label: "Service client en français" },
 ];
 
 const reviews = [
   {
-    name: "نوف",
-    city: "الرياض",
+    name: "Salma",
+    city: "Casablanca",
     stars: 5,
     verified: true,
-    text: "التغليف كان أنيق جدًا والتوصيل أسرع مما توقعت.",
+    text: "L'emballage était très soigné et la livraison plus rapide que prévu.",
   },
   {
-    name: "ريم",
-    city: "جدة",
+    name: "Imane",
+    city: "Rabat",
     stars: 5,
     verified: true,
-    text: "أحببت إني أقدر أدفع عند الاستلام، يريحني نفسيًا وأنا أول مرة أطلب.",
+    text: "J'ai apprécié de pouvoir payer à la livraison, cela me rassure pour une première commande.",
   },
   {
-    name: "سارة",
-    city: "الدمام",
+    name: "Kenza",
+    city: "Marrakech",
     stars: 4.5,
     verified: true,
-    text: "خدمة العملاء متعاونة وردّوا علي بسرعة لما تواصلت بخصوص طلبي.",
+    text: "Le service client a été attentif et m'a répondu rapidement lorsque j'ai écrit au sujet de ma commande.",
   },
   {
-    name: "دانة",
-    city: "مكة المكرمة",
+    name: "Yasmine",
+    city: "Fès",
     stars: 5,
     verified: true,
-    text: "تجربة الشراء كانت سهلة من البداية للنهاية، بدون أي تعقيد.",
+    text: "L'expérience d'achat a été simple du début à la fin, sans aucune complication.",
   },
   {
-    name: "لمى",
-    city: "الطائف",
+    name: "Nadia",
+    city: "Tanger",
     stars: 4.8,
     verified: true,
-    text: "وصل طلبي بسرعة وبالتغليف المطلوب — تجربة تسوّق ممتازة.",
+    text: "Ma commande est arrivée rapidement, dans l'emballage attendu — une très belle expérience.",
   },
   {
-    name: "هند",
-    city: "الخبر",
+    name: "Amal",
+    city: "Agadir",
     stars: 5,
     verified: true,
-    text: "متابعة الطلب كانت واضحة، وعرفت بالضبط متى بيوصل.",
+    text: "Le suivi de commande était clair, et je savais exactement quand elle arriverait.",
   },
 ];
 
@@ -75,17 +75,17 @@ export default function LandingSoftPage() {
       {/* Hero — generic shopping-experience positioning, no product/health claims */}
       <section className="container-lg py-12 text-center sm:py-16">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-rose/40 px-3 py-1 text-xs font-bold text-brand-plum">
-          متجر إلكتروني سعودي
+          Boutique en ligne au Maroc
         </span>
         <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-brand-plum sm:text-4xl">
-          تجربة تسوّق تستحق ثقتكِ
+          Une expérience d&apos;achat digne de votre confiance
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-brand-ink/80">
-          دفع عند الاستلام، توصيل سريع لجميع مدن المملكة، وخدمة عملاء تهتم بكِ من أول تواصل لحد وصول طلبكِ.
+          Paiement à la livraison, livraison rapide dans les villes du Maroc, et un service client attentif du premier contact jusqu&apos;à l&apos;arrivée de votre commande.
         </p>
         <div className="mt-6 flex items-center justify-center gap-3">
           <Link href="/shop" className="btn-primary">
-            تسوّقي الآن
+            Découvrir la boutique
           </Link>
         </div>
       </section>
@@ -112,7 +112,7 @@ export default function LandingSoftPage() {
       {/* Reviews — about the shopping/delivery experience, no product/outcome claims */}
       <section className="container-lg py-10">
         <h2 className="text-center font-display text-2xl font-bold text-brand-plum">
-          آراء عميلاتنا عن تجربة التسوّق
+          Ce que nos clientes disent de l&apos;expérience d&apos;achat
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r, i) => (
@@ -127,7 +127,7 @@ export default function LandingSoftPage() {
           <div className="rounded-2xl bg-brand-cream/95 p-2 [width:fit-content]">
             <Logo />
           </div>
-          <p className="text-xs text-brand-cream/70">© 2026 لمسة توهج — جميع الحقوق محفوظة</p>
+          <p className="text-xs text-brand-cream/70">© 2026 Lamsa Glow — Tous droits réservés</p>
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-xs text-brand-cream/70 hover:text-brand-gold" dir="ltr">
             {CONTACT_EMAIL}
           </a>

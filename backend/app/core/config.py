@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.core.database_url import normalize_database_url
-from app.services.phone import normalize_ksa
+from app.services.phone import normalize_ma
 
 
 def _csv_to_list(value: str) -> list[str]:
@@ -76,13 +76,21 @@ class Settings(BaseSettings):
     MAXMIND_ORDER_CHECK_ENABLED: bool = True
     MAXMIND_ACCOUNT_ID: str | None = None
     MAXMIND_LICENSE_KEY: str | None = None
-    MAXMIND_REQUIRE_KSA: bool = True
+    MAXMIND_REQUIRE_MA: bool = Field(
+        default=True,
+        validation_alias=AliasChoices("MAXMIND_REQUIRE_MA", "MAXMIND_REQUIRE_KSA"),
+    )
     MAXMIND_BLOCK_VPN_PROXY: bool = True
 
-    ORDER_WHITELIST_PHONES: str = "0550000000"
+    ORDER_WHITELIST_PHONES: str = "0600000000"
 
     # Phones exempt from fake-number checks (testing only)
-    TEST_ORDER_PHONES: str = "0550000000"
+    TEST_ORDER_PHONES: str = "0600000000"
+
+    @property
+    def MAXMIND_REQUIRE_KSA(self) -> bool:
+        """Legacy alias kept for health checks and older env files."""
+        return self.MAXMIND_REQUIRE_MA
 
     @property
     def cors_origins_list(self) -> list[str]:
@@ -96,7 +104,7 @@ class Settings(BaseSettings):
     def whitelist_phones_normalized(self) -> set[str]:
         out: set[str] = set()
         for raw in self.whitelist_phones_list:
-            n = normalize_ksa(raw)
+            n = normalize_ma(raw)
             if n:
                 out.add(n)
         return out
@@ -109,7 +117,7 @@ class Settings(BaseSettings):
     def test_order_phones_normalized(self) -> set[str]:
         out: set[str] = set()
         for raw in self.test_order_phones_list:
-            n = normalize_ksa(raw)
+            n = normalize_ma(raw)
             if n:
                 out.add(n)
         return out

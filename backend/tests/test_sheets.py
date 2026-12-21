@@ -24,9 +24,9 @@ def test_build_sheet_payload_multi_product():
     order = Order(
         order_number="lam-KCM7429_HMP3841-20260501-a1b2",
         customer_name="Sara",
-        phone="966504752333",
-        phone_e164="+966504752333",
-        city="الرياض",
+        phone="212612345678",
+        phone_e164="+212612345678",
+        city="Casablanca",
         items=[
             {
                 "slug": "keratin-collagen-mask",
@@ -43,7 +43,7 @@ def test_build_sheet_payload_multi_product():
         ],
         num_items=3,
         total=329.0,
-        currency="SAR",
+        currency="MAD",
         created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
         first_landing_url="https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123",
     )
@@ -51,9 +51,9 @@ def test_build_sheet_payload_multi_product():
     row = payload["order"]
     assert row["date"] == "01/05/2026"
     assert row["order"] == "lam-KCM7429_HMP3841-20260501-a1b2"
-    assert row["country"] == "KSA"
+    assert row["country"] == "MA"
     assert row["name"] == "Sara"
-    assert row["phone"] == "966504752333"
+    assert row["phone"] == "212612345678"
     assert row["product"] == "/".join(
         [
             product_name("keratin-collagen-mask"),
@@ -68,7 +68,7 @@ def test_build_sheet_payload_multi_product():
     )
     assert row["quantity"] == "1/2"
     assert row["totalprice"] == 329.0
-    assert row["currency"] == "SAR"
+    assert row["currency"] == "MAD"
     assert row["status"] == ""
     assert row["url"] == (
         "https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123"
@@ -79,9 +79,9 @@ def test_build_sheet_payload_url_falls_back_to_landing_url():
     order = Order(
         order_number="lam-KCM7429-20260501-c3d4",
         customer_name="Nour",
-        phone="966504752333",
-        phone_e164="+966504752333",
-        city="جدة",
+        phone="212612345678",
+        phone_e164="+212612345678",
+        city="Rabat",
         items=[
             {
                 "slug": "keratin-collagen-mask",
@@ -92,7 +92,7 @@ def test_build_sheet_payload_url_falls_back_to_landing_url():
         ],
         num_items=1,
         total=219.0,
-        currency="SAR",
+        currency="MAD",
         created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
         landing_url="https://lamsaglow.shop/checkout",
         first_landing_url=None,

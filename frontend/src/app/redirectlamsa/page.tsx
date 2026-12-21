@@ -29,21 +29,21 @@ import { policies } from "@/lib/policies";
 import { env } from "@/lib/env";
 
 const STATIC_PAGES = [
-  { label: "الرئيسية — /", value: "/" },
-  { label: "المتجر — /shop", value: "/shop" },
-  { label: "من نحن — /about", value: "/about" },
-  { label: "تواصلي معنا — /contact", value: "/contact" },
+  { label: "Home — /", value: "/" },
+  { label: "Shop — /shop", value: "/shop" },
+  { label: "About — /about", value: "/about" },
+  { label: "Contact — /contact", value: "/contact" },
 ];
 
 function quickPickOptions() {
   return [
-    { group: "صفحات", items: STATIC_PAGES },
+    { group: "Pages", items: STATIC_PAGES },
     {
-      group: "منتجات",
+      group: "Products",
       items: products.map((p) => ({ label: p.name, value: `/product/${p.slug}` })),
     },
     {
-      group: "سياسات",
+      group: "Policies",
       items: policies.map((p) => ({ label: p.title, value: `/policies/${p.slug}` })),
     },
   ];
@@ -70,7 +70,7 @@ function CopyButton({ text }: { text: string }) {
       }}
     >
       {copied ? <Check className="h-3.5 w-3.5 text-ui-success" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied ? "تم النسخ" : "نسخ"}
+      {copied ? "Copied" : "Copy"}
     </button>
   );
 }
@@ -105,7 +105,7 @@ function EditableRow({
   }
 
   async function remove() {
-    if (!window.confirm(`حذف الرابط "${link.slug}"؟ الروابط المستخدمة في إعلانات قائمة ستتوقف.`)) return;
+    if (!window.confirm(`Delete the link "${link.slug}"? Links used in live ads will stop working.`)) return;
     setDeleting(true);
     try {
       await deleteRedirectLink(link.slug);
@@ -152,7 +152,7 @@ function EditableRow({
         )}
       </td>
       <td className="px-3 py-3 text-xs text-ui-muted tabular-nums">
-        {link.updated_at ? new Date(link.updated_at).toLocaleString("ar-SA") : "—"}
+        {link.updated_at ? new Date(link.updated_at).toLocaleString("fr-MA") : "—"}
       </td>
       <td className="px-3 py-3">
         <div className="flex items-center gap-2">
@@ -165,7 +165,7 @@ function EditableRow({
                 onClick={() => void save()}
               >
                 {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
-                حفظ
+                Save
               </button>
               <button
                 type="button"
@@ -177,7 +177,7 @@ function EditableRow({
                 }}
               >
                 <X className="h-3.5 w-3.5" />
-                إلغاء
+                Cancel
               </button>
             </>
           ) : (
@@ -188,7 +188,7 @@ function EditableRow({
                 onClick={() => setEditing(true)}
               >
                 <Pencil className="h-3.5 w-3.5" />
-                تعديل
+                Edit
               </button>
               <button
                 type="button"
@@ -197,7 +197,7 @@ function EditableRow({
                 onClick={() => void remove()}
               >
                 {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
-                حذف
+                Delete
               </button>
             </>
           )}
