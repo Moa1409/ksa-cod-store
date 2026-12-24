@@ -91,7 +91,7 @@ export function HowToRitualStrip({ products }: { products: Product[] }) {
           title={m.howto.ritualTitle}
           subtitle={m.howto.ritualSubtitle}
         />
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {products.map((p, idx) => (
             <div key={p.slug} className="card flex flex-col p-5 lift">
               <div className="mb-3 flex items-center gap-3">

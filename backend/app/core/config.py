@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     REDIRECT_ADMIN_SESSION_SECRET: str = "change-me-redirect-session-secret-long-random"
 
     GOOGLE_SHEET_WEBHOOK_URL: str | None = None
+    GOOGLE_SHEETS_WEBHOOK_URL: str | None = None
     SHEET_SHARED_SECRET: str | None = None
 
     ENABLE_CAPI: bool = True

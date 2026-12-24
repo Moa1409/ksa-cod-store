@@ -67,14 +67,14 @@ def test_login_and_crud_flow(client):
     # Create
     res = test_client.post(
         "/api/redirect-admin/redirects",
-        json={"slug": "Killer Ad!", "target_url": "/product/keratin-collagen-mask"},
+        json={"slug": "Killer Ad!", "target_url": "/product/masque-cheveux"},
         headers=headers,
     )
     assert res.status_code == 201, res.text
     data = res.json()
     # slug gets normalized (lowercased, spaces -> hyphens, punctuation stripped)
     assert data["slug"] == "killer-ad"
-    assert data["target_url"] == "/product/keratin-collagen-mask"
+    assert data["target_url"] == "/product/masque-cheveux"
 
     # Duplicate slug -> 409
     res = test_client.post(
@@ -92,16 +92,16 @@ def test_login_and_crud_flow(client):
     # Update
     res = test_client.put(
         "/api/redirect-admin/redirects/killer-ad",
-        json={"target_url": "/product/hair-perfume-mist"},
+        json={"target_url": "/product/niacinamide"},
         headers=headers,
     )
     assert res.status_code == 200
-    assert res.json()["target_url"] == "/product/hair-perfume-mist"
+    assert res.json()["target_url"] == "/product/niacinamide"
 
     # Public resolve reflects the update, no auth required
     res = test_client.get("/api/redirects/resolve/killer-ad")
     assert res.status_code == 200
-    assert res.json()["target_url"] == "/product/hair-perfume-mist"
+    assert res.json()["target_url"] == "/product/niacinamide"
 
     # Delete
     res = test_client.delete("/api/redirect-admin/redirects/killer-ad", headers=headers)

@@ -6,8 +6,6 @@ import { ReviewCard } from "@/components/ReviewCard";
 import { messages } from "@/lib/i18n/messages";
 import { getLocale } from "@/lib/i18n/server";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { LpMarquee } from "./_components/LpMarquee";
-
 const trustIcons = [Banknote, Truck, ShieldCheck, Headset];
 
 const reviewNames = ["Salma", "Imane", "Kenza", "Yasmine", "Nadia", "Amal"];
@@ -32,7 +30,7 @@ export default function LandingSoftPage() {
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-rose/40 px-3 py-1 text-xs font-bold text-brand-plum">
           {lp.badge}
         </span>
-        <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-brand-plum sm:text-4xl">
+        <h1 className="mt-4 font-display text-4xl font-medium leading-tight text-brand-plum sm:text-5xl">
           {lp.title}
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-brand-ink/80">{lp.lead}</p>
@@ -42,8 +40,6 @@ export default function LandingSoftPage() {
           </Link>
         </div>
       </section>
-
-      <LpMarquee />
 
       <section className="container-lg py-10">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

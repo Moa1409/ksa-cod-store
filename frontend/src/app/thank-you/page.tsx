@@ -60,9 +60,9 @@ function ProductThumb({
 }
 
 const RESULT_KEYS = {
-  "keratin-collagen-mask": "mask",
-  "hair-perfume-mist": "mist",
-  "hair-skin-nails-gummies": "gummies",
+  "masque-cheveux": "mask",
+  niacinamide: "mist",
+  "collagen-marin": "gummies",
 } as const;
 
 function firstName(full: string): string {
@@ -92,7 +92,7 @@ export default function ThankYouPage() {
   const orderLines = order?.items.map((i) => ({ slug: i.slug, qty: i.qty })) ?? [];
   const lineTotals = order ? allocatedLineTotals(orderLines) : [];
   const displayTotal = order
-    ? orderTotal(orderLines, order.upsell?.price ?? 0)
+    ? orderTotal(orderLines)
     : 0;
   const name = order?.customer_name ? firstName(order.customer_name) : "";
   const phoneDisplay = order?.phone ? formatMaDisplay(order.phone) : "";

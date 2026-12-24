@@ -1,33 +1,42 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Noto_Sans_Arabic, Outfit } from "next/font/google";
+import { Amiri, Cormorant_Garamond, Noto_Sans_Arabic, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { HeadPixels } from "@/components/HeadPixels";
 import { Providers } from "@/components/Providers";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { env } from "@/lib/env";
 import { messages } from "@/lib/i18n/messages";
 import { htmlDir, htmlLang } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 
-const outfit = Outfit({
+const sourceSans = Source_Sans_3({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-outfit",
+  weight: ["400", "500", "600"],
+  variable: "--font-source",
   display: "swap",
   preload: true,
 });
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
-  preload: false,
+  preload: true,
 });
 const arabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-arabic",
+  display: "swap",
+  preload: false,
+});
+const amiri = Amiri({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-amiri",
   display: "swap",
   preload: false,
 });
@@ -146,7 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
   };
   return (
-    <html lang={htmlLang(locale)} dir={htmlDir(locale)} className={`${outfit.variable} ${cormorant.variable} ${arabic.variable}`}>
+    <html lang={htmlLang(locale)} dir={htmlDir(locale)} className={`${sourceSans.variable} ${cormorant.variable} ${arabic.variable} ${amiri.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -173,6 +182,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader />
           <main className="min-h-[60vh]">{children}</main>
           <SiteFooter />
+          <WhatsAppButton />
         </Providers>
       </body>
     </html>

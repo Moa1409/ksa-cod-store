@@ -37,6 +37,14 @@ def to_e164(raw: str) -> str | None:
     return "+" + n if n else None
 
 
+def to_local_ma(raw: str) -> str | None:
+    """Return 06XXXXXXXX / 07XXXXXXXX for SpaceSeller, or None."""
+    n = normalize_ma(raw)
+    if not n:
+        return None
+    return "0" + n[3:]
+
+
 def is_valid_ma(raw: str) -> bool:
     return normalize_ma(raw) is not None
 

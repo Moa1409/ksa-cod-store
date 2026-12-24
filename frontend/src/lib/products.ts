@@ -1,3 +1,5 @@
+import { catalogBySlug, catalogProducts, productImage, productPlaceholderLabel } from "@/data/products";
+
 export type Review = {
   name: string;
   city: string;
@@ -10,14 +12,12 @@ export type Benefit = {
   title: string;
   body: string;
   imageLabel: string;
-  /** Optional section image; falls back to product.image */
   image?: string;
   imageAspect?: "square" | "wide" | "portrait" | "hero";
   imageFit?: "cover" | "contain";
 };
 
 export type ScienceBlock = { title: string; body: string; stat?: string };
-
 export type Stat = { value: string; label: string };
 export type ResultStep = { when: string; text: string };
 export type Expert = { name: string; title: string; quote: string };
@@ -39,8 +39,14 @@ export type Product = {
   nameEn: string;
   heading: string;
   sub: string;
+  need: string;
+  forWhom: string;
+  destined: string;
+  ingredientsNote: string;
+  format: string;
   emoji: string;
   image: string;
+  placeholderLabel: string;
   price: number;
   rating: number;
   reviewsCount: number;
@@ -64,580 +70,541 @@ export type Product = {
   crossSell: string[];
   metaTitle: string;
   metaDescription: string;
+  legalNotice?: string;
 };
 
-export const products: Product[] = [
-  {
-    slug: "keratin-collagen-mask",
-    sku: "lam-KCM7429",
-    name: "Masque Kératine Collagène",
-    nameEn: "Lamsa Keratin Collagen Mask",
-    heading: "Dès le premier lavage… des cheveux plus souples, plus brillants, comme en salon",
-    sub: "Masque à l'huile d'argan marocaine, collagène et kératine — 470 g, format salon. Réparation d'apparence, nutrition et brillance, chez vous, en toute intimité.",
-    emoji: "🧴",
-    image: "/images/products/keratin-collagen-mask.jpg?v=5",
-    price: 219,
-    rating: 4.9,
-    reviewsCount: 2140,
-    scarcity: "Le lot de cette semaine s'épuise — plus de 470 commandes en 7 jours",
-    gallery: ["Pot 470 g", "Texture crème", "Pendant l'application", "Douceur après le lavage"],
+const copy: Record<
+  string,
+  Omit<Product, "slug" | "sku" | "name" | "image" | "placeholderLabel" | "price" | "format">
+> = {
+  "masque-cheveux": {
+    nameEn: "Repairing Hair Mask",
+    heading: "Les longueurs retrouvent leur souplesse dans un geste que l'on tient chez soi.",
+    sub: "Un masque en pot, à poser puis à rincer. Il soigne l'apparence du cheveu, facilite le démêlage, et s'inscrit dans une routine calme.",
+    need: "Longueurs sèches, toucher rêche, coiffage difficile",
+    forWhom:
+      "Pour vous, si le peigne accroche, si les longueurs paraissent ternes après la chaleur ou le quotidien, et si vous préférez un geste clair à une promesse de salon.",
+    destined:
+      "Destiné aux longueurs et aux pointes. Un soin cosmétique d'apparence : souplesse, confort, discipline du cheveu. Ce n'est pas un traitement contre la chute.",
+    ingredientsNote:
+      "La composition complète figure sur l'emballage. Un actif n'est nommé que lorsqu'il peut être garanti. Ici, le format, le geste et l'usage sont clairs : un masque à rincer.",
+    emoji: "",
+    rating: 0,
+    reviewsCount: 0,
+    scarcity: "",
+    gallery: ["Pot", "Texture", "Application", "Après le soin"],
     bullets: [
-      "3 actifs dans un seul pot : kératine + collagène + huile d'argan marocaine",
-      "Plus de douceur, plus de brillance, moins de frisottis dès le premier lavage (les résultats varient)",
-      "Sans sulfates ni parabènes · doux pour les cheveux colorés",
-      "ISO 22716 · GMPC · COA · MSDS — des certificats avant de payer",
+      "Nourrit l'apparence des longueurs et facilite le démêlage",
+      "Pose d'environ 10 minutes, puis rinçage",
+      "Format pot, pour une routine que vous répétez chez vous",
+      "249 DH · livraison offerte · paiement à la livraison",
     ],
-    valueProps: ["Sensation salon", "Science des actifs", "Certificats clairs", "Payez à la porte"],
+    valueProps: ["Souplesse", "Geste simple", "Routine maison", "Paiement à la livraison"],
     problem:
-      "Vous connaissez cette sensation ? Les cheveux sont secs, ternes, difficiles à coiffer après la chaleur, la coloration ou une journée sous le foulard. Le salon soulage deux jours, puis tout recommence — avec une facture qui ne s'arrête pas.",
+      "Quand les longueurs manquent de souplesse, le coiffage tire et le toucher reste rêche. Le soin juste n'est pas le plus bruyant. C'est un masque dont le geste, le temps de pose et le prix se comprennent.",
     pains: [
-      "Mes cheveux paraissent fatigués… ils ne se coiffent plus comme avant",
-      "Chaque occasion = salon + budget + attente",
-      "Les sérums bon marché disparaissent au premier lavage",
-      "Je veux une douceur salon, chez moi, avec des certificats rassurants avant de payer",
+      "Mes longueurs manquent de souplesse",
+      "Je veux un soin que je peux faire seule, chez moi",
+      "Je veux comprendre le geste avant de commander",
     ],
     stats: [
-      { value: "470 g", label: "vrai format salon" },
-      { value: "2–3×", label: "par semaine pour plus de douceur" },
-      { value: "+2 100", label: "avis vérifiés" },
-      { value: "4,9/5", label: "satisfaction clientes" },
+      { value: "Pot", label: "format soin" },
+      { value: "10 min", label: "temps de pose" },
+      { value: "2–3×", label: "par semaine" },
+      { value: "249 DH", label: "livraison offerte" },
     ],
     results: [
-      { when: "Dès le premier lavage", text: "Toucher plus doux, moins de frisottis, et une brillance visible dans le miroir." },
-      { when: "Les deux premières semaines", text: "Démêlage plus facile, fourches moins visibles, cheveux plus disciplinés avec la régularité." },
-      { when: "4 à 8 semaines", text: "Une routine stable à la maison — et l'envie de recommander avant même la fin du pot." },
+      {
+        when: "Après la première pose",
+        text: "Le toucher peut paraître plus souple, et le peigne passe plus facilement. Les résultats varient.",
+      },
+      {
+        when: "Quand le geste devient une habitude",
+        text: "Les longueurs paraissent plus disciplinées. La régularité compte plus que la quantité.",
+      },
     ],
     howto: {
-      title: "Mode d'emploi — aussi simple qu'en salon",
-      subtitle: "4 étapes claires pour savoir exactement quoi faire à la réception.",
+      title: "Mode d'emploi",
+      subtitle: "Quatre gestes, pour que le soin soit juste dès la première fois.",
       frequency: "2 à 3 fois par semaine",
-      timeNeeded: "10 à 15 minutes",
+      timeNeeded: "10 minutes",
       steps: [
-        {
-          title: "Lavez vos cheveux comme d'habitude",
-          body: "Shampooing doux, rincez bien, puis essorez l'excès d'eau avec une serviette — les cheveux doivent être humides, pas trempés.",
-        },
-        {
-          title: "Répartissez le masque des longueurs aux pointes",
-          body: "Prenez une noisette généreuse, selon la longueur. Insistez sur les pointes et les zones abîmées — évitez le cuir chevelu s'il est gras.",
-        },
-        {
-          title: "Laissez poser 10 minutes",
-          body: "Couvrez d'une serviette si vous le souhaitez. Ne rincez pas avant 10 minutes — c'est le temps de nutrition.",
-        },
-        {
-          title: "Rincez soigneusement et séchez en douceur",
-          body: "Rincez à l'eau tiède jusqu'à disparition de la texture. Démêlez au peigne à dents larges et poursuivez votre routine.",
-        },
+        { title: "Lavez les cheveux", body: "Shampooing doux, puis essorez l'excès d'eau. Les cheveux restent humides." },
+        { title: "Répartissez le masque", body: "Des longueurs aux pointes. Évitez le cuir chevelu s'il est gras." },
+        { title: "Laissez poser", body: "Environ 10 minutes. Ce temps de pose fait partie du soin." },
+        { title: "Rincez", body: "À l'eau tiède, puis démêlez en douceur." },
       ],
-      tip: "Première fois ? Commencez par deux fois par semaine. Le résultat vient de la régularité, pas de la quantité. Les résultats varient selon les cheveux.",
-      ritualLine: "Après le masque : vaporisez la brume avant de sortir, et complétez de l'intérieur avec les gummies pendant 30 jours — une routine plus complète, avec une meilleure offre à 2 ou 3 articles.",
+      tip: "Un masque utile se juge à la régularité. Ceci est un soin cosmétique, pas un traitement médical.",
+      ritualLine: "Si vous voulez une routine plus complète, le masque s'associe au sérum niacinamide ou au collagène marin.",
     },
     expert: {
-      name: "Mme Rahaf El Otmani",
-      title: "Experte coiffure certifiée",
-      quote:
-        "Quand les cheveux sont fatigués par la chaleur, la coloration et le quotidien, des protéines comme la kératine et le collagène, associées à l'huile d'argan, aident à retrouver douceur et brillance — à condition d'une formule issue d'une usine ISO 22716 et d'un usage régulier. Ce n'est pas de la magie, c'est du soin.",
+      name: "Lamsa Glow",
+      title: "Maison de soin",
+      quote: "Un masque juste n'a pas besoin d'élever la voix. Il a besoin d'un geste clair, d'une texture que l'on comprend, et d'un prix visible avant la commande.",
     },
     benefits: [
       {
-        title: "Une réparation qui se sent, pas seulement qui se dit",
-        body: "La kératine et le collagène soutiennent l'apparence des fibres abîmées et réduisent la sensation de casse grâce à une hydratation profonde.",
-        imageLabel: "Réparation",
-        image: "/images/products/keratin-collagen-mask-repair-section.jpg?v=5",
+        title: "Un toucher plus souple",
+        body: "Le masque se pose sur les longueurs pour soigner leur apparence. Après le rinçage, le cheveu se démêle plus volontiers, et le coiffage devient plus simple.",
+        imageLabel: "Masque Capillaire Réparateur",
         imageAspect: "portrait",
-        imageFit: "cover",
       },
       {
-        title: "La brillance de l'argan marocain",
-        body: "L'huile d'argan retient l'hydratation et apporte une brillance salon — sans quitter la maison.",
-        imageLabel: "Brillance",
-        image: "/images/products/keratin-collagen-mask-shine.png?v=5",
+        title: "Un choix que l'on peut tenir",
+        body: "Un pot, dix minutes, un rinçage. Dès la réception, le geste est connu. Cette clarté rassure davantage qu'une promesse trop grande.",
+        imageLabel: "Masque Capillaire Réparateur",
         imageAspect: "portrait",
-        imageFit: "cover",
-      },
-      {
-        title: "Une formule propre, digne de confiance",
-        body: "Sans sulfates ni parabènes · douce pour la coloration · soutenue par ISO 22716, MSDS et COA.",
-        imageLabel: "Certificats",
-        image: "/images/products/keratin-collagen-mask-clean-section.jpg?v=5",
-        imageAspect: "portrait",
-        imageFit: "cover",
       },
     ],
     science: [
       {
-        title: "Kératine — la protéine de la fibre",
-        body: "Elle comble l'apparence des zones abîmées et redonne une sensation de douceur et de densité visuelle avec un usage régulier.",
-        stat: "Réparation d'apparence",
+        title: "Pourquoi un masque",
+        body: "Un shampooing nettoie. Un masque laisse au cheveu un temps de soin, puis se rince. C'est ce temps qui sert les longueurs sèches.",
+        stat: "Soin à rincer",
       },
       {
-        title: "Collagène — souplesse et brillance",
-        body: "Il soutient le toucher du cheveu et réduit la sensation de rugosité après la chaleur et les lavages répétés.",
-        stat: "Moins de rugosité",
+        title: "Ce qu'il vise",
+        body: "L'apparence du cheveu : souplesse, confort, discipline. Pas une transformation médicale.",
+        stat: "Cosmétique",
       },
       {
-        title: "Argan marocain + ISO 22716",
-        body: "Nutrition et hydratation, issues d'une usine cosmétique aux standards GMPC — pas d'un pot sans origine.",
-        stat: "Usine certifiée",
+        title: "Ce qui rend le choix juste",
+        body: "Un format pot, un usage 2 à 3 fois par semaine, un prix unitaire visible.",
+        stat: "Routine claire",
       },
     ],
     materials: [
-      { label: "Actifs", value: "Collagène · kératine · huile d'argan marocaine" },
-      { label: "Formule", value: "Sans sulfates ni parabènes · douce pour la coloration" },
-      { label: "Usage", value: "Après le lavage — laisser 10 minutes puis rincer" },
+      { label: "Format", value: "Pot" },
+      { label: "Usage", value: "Longueurs et pointes, après le lavage" },
+      { label: "Composition", value: "Indiquée sur l'emballage" },
+      { label: "Catégorie", value: "Soin capillaire cosmétique" },
     ],
-    certificates: ["ISO 22716", "GMPC", "COA", "MSDS"],
+    certificates: [],
     specs: [
-      { label: "Contenance", value: "470 g — pot format salon" },
-      { label: "Type", value: "Masque kératine et collagène (à rincer)" },
-      { label: "Certificats", value: "ISO 22716 · GMPC · MSDS · COA" },
-      { label: "Convient à", value: "Cheveux abîmés / secs / colorés · usage quotidien" },
-      { label: "Garantie", value: "Retour 30 jours — paiement à la livraison" },
+      { label: "Format", value: "Pot" },
+      { label: "Prix", value: "249 DH · livraison offerte" },
+      { label: "Paiement", value: "À la livraison" },
     ],
     faq: [
       {
-        q: "Comment utiliser le masque exactement ?",
-        a: "Après le lavage, sur cheveux humides : répartissez des longueurs aux pointes, laissez 10 minutes, puis rincez. 2 à 3 fois par semaine suffisent pour la plupart des clientes.",
+        q: "Est-ce le bon soin si mes cheveux sont secs ?",
+        a: "Oui, s'il s'agit d'un manque de souplesse et de confort sur les longueurs. Le masque se pose, puis se rince. Les résultats varient.",
       },
-      {
-        q: "Est-ce que cela traite la chute ou fait pousser les cheveux ?",
-        a: "Non, en toute franchise. C'est un soin cosmétique : nutrition, réparation d'apparence, douceur et brillance. Ce n'est ni un traitement médical ni un produit de repousse.",
-      },
-      {
-        q: "Pourquoi lui faire confiance si je paie à la porte ?",
-        a: "Parce que les certificats sont là (ISO 22716 · GMPC · COA · MSDS), la garantie est de 30 jours, et vous payez après avoir vérifié le colis. La confiance repose sur des preuves, pas sur la pression.",
-      },
-      {
-        q: "Combien de fois l'utiliser ?",
-        a: "Deux à trois fois par semaine. La régularité compte plus que la quantité. Les résultats varient selon les cheveux.",
-      },
-      {
-        q: "Quand arrive la commande à Casablanca, Rabat ou Marrakech ?",
-        a: "En général 24 à 72 heures dans les grandes villes, et 3 à 5 jours ouvrés ailleurs, avec confirmation avant l'expédition.",
-      },
-      {
-        q: "Comment payer ?",
-        a: "Paiement à la livraison uniquement — vous recevez, vous vérifiez, puis vous payez le livreur.",
-      },
+      { q: "Comment l'utiliser ?", a: "Sur cheveux humides, des longueurs aux pointes, environ 10 minutes, puis rincer." },
+      { q: "Est-ce un traitement contre la chute ?", a: "Non. C'est un soin cosmétique d'apparence. Ce n'est pas un traitement médical." },
+      { q: "Comment payer ?", a: "Paiement à la livraison. La livraison est offerte. Une conseillère confirme la commande avant l'envoi." },
     ],
-    reviews: [
-      {
-        name: "Nour",
-        city: "Casablanca",
-        stars: 5,
-        verified: true,
-        text: "Je détestais démêler mes cheveux. Dès le premier lavage, ils étaient plus souples et plus brillants. Le pot est grand et donne vraiment une impression premium.",
-      },
-      {
-        name: "Rim",
-        city: "Rabat",
-        stars: 4.5,
-        verified: true,
-        text: "La coloration avait abîmé mes cheveux et je me méfiais des produits en ligne. Quand j'ai vu ISO et MSDS, j'ai confirmé. La brillance est revenue — je paie à la porte, sereine.",
-      },
-      {
-        name: "Sara",
-        city: "Marrakech",
-        stars: 5,
-        verified: true,
-        text: "Avant les fiançailles, je n'avais pas le temps d'aller au salon. Ce masque m'a permis de sortir soignée de chez moi. On me demande ce que j'utilise.",
-      },
-      {
-        name: "Chaimae",
-        city: "Fès",
-        stars: 4,
-        verified: true,
-        text: "La texture est riche et le parfum élégant. Ce n'est pas magique le premier jour, mais dès le deuxième et le troisième lavage la différence est nette. J'ai recommandé avant la fin du pot.",
-      },
-    ],
-    crossSell: ["hair-perfume-mist", "hair-skin-nails-gummies"],
-    metaTitle: "Masque Kératine Collagène — argan marocain | Douceur dès le premier lavage",
+    reviews: [],
+    crossSell: ["niacinamide", "collagen-marin"],
+    metaTitle: "Masque Capillaire Réparateur | Lamsa Glow",
     metaDescription:
-      "Masque kératine et collagène à l'huile d'argan marocaine — douceur et brillance salon chez vous. ISO 22716 · MSDS · COA · Paiement à la livraison · Garantie 30 jours.",
+      "Masque capillaire pour des longueurs plus souples. 249 DH, livraison offerte, paiement à la livraison.",
   },
-  {
-    slug: "hair-perfume-mist",
-    sku: "lam-HMP3841",
-    name: "Brume Parfum Cheveux",
-    nameEn: "Lamsa Hair Perfume Mist",
-    heading: "Avant de sortir… un sillage miel et rose qui reste élégant toute la journée",
-    sub: "Brume parfum cheveux longue tenue — miel et rose, avec jojoba et argan. Légère, sans alourdir, pensée pour la fraîcheur et la confiance.",
-    emoji: "🌸",
-    image: "/images/products/hair-perfume-mist.png?v=2",
-    price: 149,
-    rating: 4.8,
-    reviewsCount: 1860,
-    scarcity: "127 flacons écoulés cette semaine — le stock actuel est limité",
-    gallery: ["Flacon 88 ml", "Coffret miel et rose", "Brume fine", "Avant l'occasion"],
+  niacinamide: {
+    nameEn: "Niacinamide Radiance Serum",
+    heading: "Un teint plus uni commence par un actif nommé, dans un flacon qui dure.",
+    sub: "Sérum à la niacinamide, en flacon de 50 ml. Un geste quotidien pour l'apparence du teint : plus confortable, plus lumineux, sans alourdir la routine.",
+    need: "Teint irrégulier, peau qui manque d'éclat",
+    forWhom:
+      "Pour vous, si la peau paraît fatiguée ou irrégulière, et si vous voulez un soin visage simple, avec un actif nommé et un format qui dure.",
+    destined:
+      "Destiné au visage, matin ou soir, avant la crème. Soin cosmétique pour l'apparence du teint. Ce n'est pas un traitement dermatologique.",
+    ingredientsNote:
+      "L'actif nommé est la niacinamide, aussi appelée vitamine B3. Actif cosmétique utilisé pour l'apparence d'un teint plus uniforme et d'une peau plus confortable. La composition complète figure sur l'emballage.",
+    emoji: "",
+    rating: 0,
+    reviewsCount: 0,
+    scarcity: "",
+    gallery: ["Flacon 50 ml", "Texture", "Application", "Routine"],
     bullets: [
-      "Sillage miel et rose élégant — une tenue qui rassure toute la journée",
-      "Jojoba + argan : une brume légère qui ne colle pas et n'alourdit pas les longueurs",
-      "88 ml — un format qui dure et se recommande vite (3 à 6 semaines)",
-      "ISO 22716 · GMPC · MSDS — un vrai parfum cheveux, pas une brume corps bas de gamme",
+      "Niacinamide, actif cosmétique pour l'apparence du teint",
+      "Flacon généreux de 50 ml, pensé pour durer",
+      "Texture légère, matin ou soir, avant la crème",
+      "239 DH · livraison offerte · paiement à la livraison",
     ],
-    valueProps: ["Confiance sociale", "Pensée pour le quotidien", "Tenue légère", "Réachat facile"],
+    valueProps: ["Niacinamide", "50 ml", "Geste quotidien", "Paiement à la livraison"],
     problem:
-      "Avant le travail ou une occasion, le parfum corps paraît trop lourd, ou les cheveux perdent leur fraîcheur trop vite. Vous voulez une touche élégante et discrète — pas un produit qui fait bon marché.",
+      "Un teint irrégulier se voit dans la lumière du matin. Faut-il multiplier les soins, ou choisir un sérum que l'on comprend ? La niacinamide est un actif connu. Le flacon de 50 ml permet de tenir le geste assez longtemps pour le juger avec calme.",
     pains: [
-      "Mes cheveux perdent leur fraîcheur trop vite… et je me sens gênée",
-      "J'ai peur de l'odeur avant une réunion ou une invitation",
-      "Les brumes corps alourdissent ou ne tiennent pas sur les cheveux",
-      "Je veux une fraîcheur qui me permet de sortir confiante — avec des certificats, pas au hasard",
+      "Mon teint paraît irrégulier ou fatigué",
+      "Je veux un actif nommé, pas un slogan",
+      "Je veux un format qui accompagne vraiment la routine",
     ],
     stats: [
-      { value: "88 ml", label: "flacon élégant" },
-      { value: "3–6 sem.", label: "cycle de réachat" },
-      { value: "+1 800", label: "avis clientes" },
-      { value: "4,8/5", label: "satisfaction clientes" },
+      { value: "50 ml", label: "format généreux" },
+      { value: "Niacinamide", label: "actif nommé" },
+      { value: "Quotidien", label: "matin ou soir" },
+      { value: "239 DH", label: "livraison offerte" },
     ],
     results: [
-      { when: "Dès la première vaporisation", text: "Fraîcheur immédiate — un sillage miel et rose avant même d'ouvrir la porte." },
-      { when: "Dans la journée", text: "Tenue légère, sans effet collant ni sensation grasse." },
-      { when: "Toutes les 3 à 6 semaines", text: "Le flacon se termine et vous recommandez — une routine de confiance qui ne s'interrompt pas." },
+      {
+        when: "Dès les premières applications",
+        text: "La peau peut paraître plus confortable. La texture légère se pose sans alourdir. Les résultats varient.",
+      },
+      {
+        when: "Avec un geste quotidien",
+        text: "Le teint peut paraître plus uni lorsque le sérum devient une habitude, avec la crème et la protection solaire le matin.",
+      },
     ],
     howto: {
-      title: "Mode d'emploi — avant de sortir",
-      subtitle: "Quelques secondes… et une confiance immédiate. Suivez les étapes pour une tenue sans lourdeur.",
-      frequency: "Tous les jours ou avant chaque sortie",
-      timeNeeded: "Moins d'une minute",
+      title: "Mode d'emploi",
+      subtitle: "Un geste court, pour que le sérum trouve sa place dans la journée.",
+      frequency: "Chaque jour",
+      timeNeeded: "1 minute",
       steps: [
-        {
-          title: "Cheveux secs ou presque secs",
-          body: "Le meilleur résultat s'obtient sur cheveux propres et secs. Si vous venez de les laver, attendez qu'ils soient presque secs.",
-        },
-        {
-          title: "Secouez légèrement le flacon",
-          body: "Un geste doux avant de vaporiser, pour bien répartir la formule.",
-        },
-        {
-          title: "Vaporisez à 20–30 cm",
-          body: "2 à 3 pressions sur les longueurs et les pointes — pas directement sur le cuir chevelu. Bougez les cheveux pendant la vaporisation.",
-        },
-        {
-          title: "Laissez poser une minute, puis sortez",
-          body: "Laissez le sillage se fixer. Pour une touche plus présente avant une occasion, revaporisez légèrement sur les pointes uniquement.",
-        },
+        { title: "Nettoyez le visage", body: "Peau propre et sèche." },
+        { title: "Déposez quelques gouttes", body: "Sur le visage, en évitant le contour immédiat des yeux." },
+        { title: "Faites pénétrer", body: "Par de légers mouvements, sans frotter." },
+        { title: "Poursuivez la routine", body: "Crème ensuite, et protection solaire le matin." },
       ],
-      tip: "Moins, c'est mieux — trop de brume alourdit. Convient au travail, à l'université et aux occasions. Formule légère, pensée pour le quotidien.",
-      ritualLine: "La meilleure routine : masque 2 à 3 fois par semaine pour la douceur, et brume chaque jour avant de sortir. Ajoutez les gummies pour un soutien de 30 jours et une meilleure offre.",
+      tip: "En cas de sensibilité, espacez les applications. Ceci est un cosmétique, pas un médicament.",
+      ritualLine: "Le sérum se combine avec la crème zones délicates, ou avec le collagène marin si vous voulez une routine intérieur et extérieur.",
     },
     expert: {
-      name: "Mme Liane El Idrissi",
-      title: "Experte parfums et soins capillaires",
-      quote:
-        "Une brume cheveux doit rester légère et non grasse. Un sillage miel et rose avec des huiles légères comme le jojoba et l'argan apporte fraîcheur et confiance sans alourdir les longueurs — c'est la vraie différence avec une brume corps générique.",
+      name: "Lamsa Glow",
+      title: "Maison de soin",
+      quote: "Un sérum juste se reconnaît à trois choses : l'actif est nommé, le format est généreux, et la promesse reste à la mesure d'un soin cosmétique.",
     },
     benefits: [
       {
-        title: "La confiance avant d'ouvrir la porte",
-        body: "Une vaporisation avant le travail ou l'occasion — un sillage qui vous fait sentir soignée et sûre de vous.",
-        imageLabel: "Confiance",
-        image: "/images/products/hair-perfume-mist-confidence-section.jpg?v=3",
-        imageAspect: "square",
-        imageFit: "cover",
-      },
-      {
-        title: "Pensée pour le quotidien, pas par hasard",
-        body: "Une formule légère qui tient face à la chaleur et à l'humidité de la journée, sans lourdeur.",
-        imageLabel: "Tenue légère",
-        image: "/images/products/hair-perfume-mist-hijab-section.jpg?v=2",
+        title: "La niacinamide, dite clairement",
+        body: "La niacinamide est un actif cosmétique utilisé pour l'apparence du teint. Elle est nommée, son rôle est expliqué, et le résultat est laissé à la régularité.",
+        imageLabel: "Sérum Éclat Niacinamide",
         imageAspect: "portrait",
-        imageFit: "cover",
       },
       {
-        title: "Un soin léger avec le parfum",
-        body: "Jojoba + argan à dose douce : une brillance délicate avec la tenue du sillage.",
-        imageLabel: "MSDS",
-        image: "/images/products/hair-perfume-mist-care-section.jpg?v=3",
-        imageAspect: "wide",
-        imageFit: "cover",
+        title: "Le format 50 ml porte la routine",
+        body: "Un flacon généreux évite d'interrompre le geste trop tôt. L'habitude peut s'installer, matin ou soir, et le soin se juge dans la durée.",
+        imageLabel: "Sérum Éclat Niacinamide",
+        imageAspect: "portrait",
       },
     ],
     science: [
       {
-        title: "Formule capillaire (pas corps)",
-        body: "Elle se fixe sur la fibre plus longtemps, sans résidu collant sur les vêtements.",
-        stat: "Sans lourdeur",
+        title: "Niacinamide",
+        body: "Actif cosmétique associé à l'apparence d'un teint plus uni et d'une peau plus confortable.",
+        stat: "Vitamine B3",
       },
       {
-        title: "Jojoba + argan",
-        body: "Des huiles légères qui nourrissent l'apparence de la fibre et ajoutent une brillance douce avec le parfum.",
-        stat: "Brillance douce",
+        title: "Format 50 ml",
+        body: "Un volume pensé pour un usage quotidien, sans que le flacon s'épuise trop vite.",
+        stat: "50 ml",
       },
       {
-        title: "ISO 22716 + MSDS",
-        body: "Fabrication cosmétique certifiée et fiche de sécurité des ingrédients — une transparence qui facilite la confirmation.",
-        stat: "Usine certifiée",
+        title: "Place dans la routine",
+        body: "Après le nettoyage, avant la crème. Le matin, la protection solaire suit.",
+        stat: "Geste court",
       },
     ],
     materials: [
-      { label: "Type", value: "Brume / parfum cheveux longue tenue" },
-      { label: "Sillage", value: "Miel et rose (Honey & Rose)" },
-      { label: "Compléments", value: "Huile de jojoba · huile d'argan" },
+      { label: "Actif nommé", value: "Niacinamide" },
+      { label: "Format", value: "Flacon 50 ml" },
+      { label: "Composition", value: "Indiquée sur l'emballage" },
+      { label: "Catégorie", value: "Soin visage cosmétique" },
     ],
-    certificates: ["ISO 22716", "GMPC", "COA", "MSDS"],
+    certificates: [],
     specs: [
-      { label: "Contenance", value: "88 ml — flacon élégant" },
-      { label: "Type", value: "Parfum cheveux / brume" },
-      { label: "Certificats", value: "ISO 22716 · GMPC · MSDS · COA" },
-      { label: "Usage", value: "Vaporiser sur cheveux secs avant de sortir" },
-      { label: "Garantie", value: "30 jours · paiement à la livraison" },
+      { label: "Contenance", value: "50 ml" },
+      { label: "Actif", value: "Niacinamide" },
+      { label: "Prix", value: "239 DH · livraison offerte" },
+      { label: "Paiement", value: "À la livraison" },
     ],
     faq: [
       {
-        q: "Comment vaporiser pour un résultat élégant ?",
-        a: "Sur cheveux secs, 2 à 3 pressions à 20–30 cm sur les longueurs et les pointes — pas sur le cuir chevelu. Moins, c'est mieux.",
+        q: "À quoi sert la niacinamide ?",
+        a: "C'est un actif cosmétique utilisé pour l'apparence du teint et le confort de la peau. Ce n'est pas un traitement médical. Les résultats varient.",
       },
-      {
-        q: "Est-ce adapté au quotidien et au foulard ?",
-        a: "Oui — une formule légère pensée pour rester fraîche sans lourdeur ni effet collant. Des milliers de clientes l'utilisent chaque matin avant le travail.",
-      },
-      {
-        q: "Le produit est-il certifié ?",
-        a: "Oui — certificats ISO 22716/GMPC avec COA et MSDS.",
-      },
-      {
-        q: "Combien de temps tient le sillage ?",
-        a: "Formule longue tenue — cela varie selon les cheveux et le climat. La plupart des clientes vaporisent avant de sortir et renouvellent si besoin.",
-      },
-      {
-        q: "Comment payer ?",
-        a: "Paiement à la livraison — vous recevez, vous vérifiez, puis vous payez le livreur.",
-      },
+      { q: "Pourquoi 50 ml ?", a: "Pour que le geste quotidien puisse durer. Le format généreux fait partie du soin." },
+      { q: "Quand l'appliquer ?", a: "Matin ou soir, sur peau propre, avant la crème. Le matin, ajoutez une protection solaire." },
+      { q: "Comment payer ?", a: "Paiement à la livraison. La livraison est offerte." },
     ],
-    reviews: [
-      {
-        name: "Dounia",
-        city: "Tanger",
-        stars: 4.5,
-        verified: true,
-        text: "Je la vaporise avant chaque journée de travail. Le miel et la rose sont élégants, jamais lourds. Je me sens prête, pas pressée.",
-      },
-      {
-        name: "Lina",
-        city: "Casablanca",
-        stars: 5,
-        verified: true,
-        text: "Bien plus agréable que les brumes corps. Le flacon est chic et les certificats m'ont permis de confirmer sans crainte.",
-      },
-      {
-        name: "Meryem",
-        city: "Rabat",
-        stars: 4.5,
-        verified: true,
-        text: "Je l'ai prise avec le masque — la routine complète. On m'a dit que mes cheveux sentaient vraiment bon.",
-      },
-      {
-        name: "Jihane",
-        city: "Agadir",
-        stars: 4,
-        verified: true,
-        text: "Le sillage rose et miel est délicieux. J'ai fini le flacon vite et j'ai recommandé — la fidélité devient simple quand le produit résout un vrai quotidien.",
-      },
-    ],
-    crossSell: ["keratin-collagen-mask", "hair-skin-nails-gummies"],
-    metaTitle: "Brume Parfum Cheveux — miel et rose | Tenue et confiance",
+    reviews: [],
+    crossSell: ["eclat-zone-intime", "collagen-marin"],
+    metaTitle: "Sérum Éclat Niacinamide 50 ml | Lamsa Glow",
     metaDescription:
-      "Parfum cheveux longue tenue miel et rose, avec jojoba et argan. ISO 22716 · MSDS · Paiement à la livraison.",
+      "Sérum niacinamide 50 ml pour l'apparence du teint. 239 DH, livraison offerte, paiement à la livraison au Maroc.",
   },
-  {
-    slug: "hair-skin-nails-gummies",
-    sku: "lam-HSN9258",
-    name: "Gummies Beauté Cheveux Peau Ongles",
-    nameEn: "Lamsa Hair Skin Nails Gummies",
-    heading: "De l'intérieur… des cheveux, une peau et des ongles qui paraissent plus forts en 30 jours",
-    sub: "Gummies collagène + kératine + biotine — 60 gummies gourmands. Un soutien d'apparence quotidien qui complète le masque, issu d'une usine GMP — pas un traitement médical.",
-    emoji: "🍬",
-    image: "/images/products/hair-skin-nails-gummies.png?v=2",
-    price: 199,
-    rating: 4.8,
-    reviewsCount: 1520,
-    scarcity: "Lot de lancement — quantité limitée ce mois-ci",
-    gallery: ["La boîte", "60 gummies", "Routine 30 jours", "Cheveux, peau et ongles"],
+  "eclat-zone-intime": {
+    nameEn: "Delicate Areas Radiance Cream",
+    heading: "Les zones de frottement méritent un soin nommé avec précision, et posé avec discrétion.",
+    sub: "Soin unifiant et apaisant pour zones sensibles et de frottement : aisselles, coudes, genoux, maillot.",
+    need: "Aisselles, coudes, genoux, maillot",
+    forWhom:
+      "Pour vous, si ces zones demandent un soin régulier et discret, et si vous voulez savoir exactement où l'appliquer avant de commander.",
+    destined:
+      "Destiné aux zones sensibles et de frottement : aisselles, coudes, genoux, maillot. Soin cosmétique unifiant et apaisant, usage externe. Aucune promesse médicale.",
+    ingredientsNote:
+      "La composition complète figure sur l'emballage. Ce soin est décrit par son usage et par les zones concernées, sans rôle médical.",
+    emoji: "",
+    rating: 0,
+    reviewsCount: 0,
+    scarcity: "",
+    gallery: ["Tube", "Texture", "Zones de soin", "Routine"],
     bullets: [
-      "3 en 1 : collagène + kératine + biotine dans un gummy quotidien",
-      "Soutien de l'apparence des cheveux, de la peau et des ongles de l'intérieur (les résultats varient)",
-      "60 gummies ≈ cycle de 30 jours — facile à tenir",
-      "GMP · ISO 22000 · HACCP · COA — un complément transparent, pas de la magie",
+      "Soin unifiant et apaisant pour zones sensibles et de frottement",
+      "Aisselles, coudes, genoux, maillot",
+      "Une petite quantité, un geste localisé, à la maison",
+      "239 DH · livraison offerte · paiement à la livraison",
     ],
-    valueProps: ["Soutien de l'intérieur", "GMP clair", "Engagement 30 jours", "Complète le masque"],
+    valueProps: ["Zones nommées", "Geste discret", "Texture crème", "Paiement à la livraison"],
     problem:
-      "Les crèmes et masques agissent de l'extérieur… mais les ongles cassent et les cheveux paraissent fragiles de l'intérieur. Vous voulez une routine simple de 30 jours, avec des certificats, sans comprimés amers et sans promesses médicales.",
+      "Certaines zones sont sollicitées chaque jour par le frottement, et l'on hésite à en parler, donc à choisir. Le soin juste nomme les zones, dit comment l'appliquer, et reste à sa place : un cosmétique unifiant et apaisant.",
     pains: [
-      "Mes ongles cassent et mes cheveux paraissent faibles malgré les sérums",
-      "J'en ai assez des compléments sans origine et des prix flous",
-      "Je veux un geste simple — un gummy, pas un protocole compliqué",
-      "Je veux compléter le masque : de l'extérieur + de l'intérieur",
+      "Je cherche un soin pour les zones de frottement",
+      "Je veux un geste discret, chez moi",
+      "Je veux un texte clair, sans promesse médicale",
     ],
     stats: [
-      { value: "60 gummies", label: "cycle ≈ 30 jours" },
-      { value: "3 en 1", label: "collagène · kératine · biotine" },
-      { value: "+1 500", label: "avis clientes" },
-      { value: "4,8/5", label: "satisfaction clientes" },
+      { value: "Tube", label: "format crème" },
+      { value: "4 zones", label: "aisselles, coudes, genoux, maillot" },
+      { value: "Local", label: "application ciblée" },
+      { value: "239 DH", label: "livraison offerte" },
     ],
     results: [
-      { when: "Semaines 1–2", text: "Vous installez une habitude quotidienne facilement — un gummy plutôt qu'un comprimé difficile à avaler." },
-      { when: "Autour de 30 jours", text: "Beaucoup de clientes remarquent des ongles moins cassants et des cheveux d'apparence plus forte — les résultats sont individuels." },
-      { when: "Chaque mois", text: "Vous recommandez avant la fin de la boîte — une fidélité née d'une routine, pas d'une publicité." },
+      {
+        when: "Avec un usage régulier",
+        text: "La peau de ces zones peut paraître plus confortable. Les résultats varient d'une personne à l'autre.",
+      },
+      {
+        when: "Dans la routine",
+        text: "Le geste reste court, localisé, et facile à tenir. C'est ce qui permet de juger le soin avec calme.",
+      },
     ],
     howto: {
-      title: "Mode d'emploi — un gummy chaque jour",
-      subtitle: "Une routine simple de 30 jours, pour tenir sans se demander comment faire.",
-      frequency: "Deux fois par jour (ou selon l'emballage)",
-      timeNeeded: "10 secondes",
+      title: "Mode d'emploi",
+      subtitle: "Une noisette, sur peau propre et sèche.",
+      frequency: "Chaque jour, ou selon le besoin",
+      timeNeeded: "1 minute",
       steps: [
-        {
-          title: "Choisissez un horaire fixe",
-          body: "Par exemple après le petit-déjeuner et après le dîner — la même heure chaque jour facilite les 30 jours.",
-        },
-        {
-          title: "Un gummy… à mâcher tranquillement",
-          body: "Prenez le gummy selon les indications de l'emballage (en général 1 gummy × 2 par jour). N'augmentez pas la dose en espérant un résultat plus rapide.",
-        },
-        {
-          title: "Tenez 30 jours sans interruption",
-          body: "Le soutien d'apparence de l'intérieur demande de la régularité. Mettez un rappel, ou laissez la boîte près de l'eau.",
-        },
-        {
-          title: "Associez-le au soin extérieur",
-          body: "Les gummies soutiennent de l'intérieur — le masque répare de l'extérieur. Ensemble, la routine devient plus claire pour beaucoup de clientes.",
-        },
+        { title: "Nettoyez la zone", body: "Peau propre et parfaitement sèche." },
+        { title: "Déposez une petite quantité", body: "Sur aisselles, coudes, genoux ou maillot." },
+        { title: "Faites pénétrer", body: "Par de légers mouvements, sans frotter." },
+        { title: "Laissez absorber", body: "Avant de vous habiller." },
       ],
-      tip: "Complément alimentaire cosmétique — pas un traitement médical ni un traitement de la chute. En cas de condition de santé ou de grossesse, demandez l'avis d'un professionnel. Les résultats varient.",
-      ritualLine: "La confirmation la plus solide : gummies + masque (+ brume). 2 articles à 329 DH ou la routine complète à 499 DH — économisez et payez à la porte.",
+      tip: "Usage externe uniquement. En cas d'irritation, arrêtez l'application. Ceci n'est pas un médicament.",
+      ritualLine: "Cette crème s'associe au sérum niacinamide si vous voulez aussi un geste pour le visage.",
     },
     expert: {
-      name: "Mme Hind El Fassi",
-      title: "Spécialiste nutrition beauté",
-      quote:
-        "La biotine, la kératine et le collagène font partie des actifs les plus connus des compléments beauté pour soutenir l'apparence des cheveux, de la peau et des ongles. L'essentiel : une usine GMP/ISO 22000, 30 jours de régularité, et un discours honnête — sans promesse de traitement de la chute.",
+      name: "Lamsa Glow",
+      title: "Maison de soin",
+      quote: "Un soin pour les zones délicates inspire confiance lorsqu'il dit où se poser, comment faire, et ce qu'il ne promet pas.",
     },
     benefits: [
       {
-        title: "Il complète le masque, il ne le remplace pas",
-        body: "Le masque répare de l'extérieur, les gummies soutiennent de l'intérieur — une routine complète pour cheveux, peau et ongles.",
-        imageLabel: "De l'intérieur",
-        image: "/images/products/hair-skin-nails-gummies-complete-section.jpg?v=3",
-        imageAspect: "wide",
-        imageFit: "cover",
+        title: "Des zones nommées, sans détour",
+        body: "Aisselles, coudes, genoux, maillot. Un soin unifiant et apaisant pour zones sensibles et de frottement. Sa destination est connue avant d'ouvrir le tube.",
+        imageLabel: "Crème Éclat Zones Délicates",
+        imageAspect: "portrait",
       },
       {
-        title: "Facile à tenir tout le mois",
-        body: "Des gummies au goût agréable — les 30 jours deviennent une habitude, pas une contrainte.",
-        imageLabel: "Simplicité",
-        image: "/images/products/hair-skin-nails-gummies-habit-section.jpg?v=3",
-        imageAspect: "wide",
-        imageFit: "cover",
-      },
-      {
-        title: "Des certificats avant de commencer",
-        body: "GMP + ISO 22000/HACCP + COA — nous ne vendons pas des gummies sans origine.",
-        imageLabel: "GMP",
-        image: "/images/products/hair-skin-nails-gummies-certs-section.jpg?v=2",
-        imageAspect: "hero",
-        imageFit: "cover",
+        title: "Un geste que l'on peut garder pour soi",
+        body: "Une petite quantité, une application locale, une minute. La discrétion fait partie du confort.",
+        imageLabel: "Crème Éclat Zones Délicates",
+        imageAspect: "portrait",
       },
     ],
     science: [
       {
-        title: "Biotine (vitamine B7)",
-        body: "Elle contribue à la voie naturelle de production de kératine — base de l'apparence de force des cheveux et des ongles.",
-        stat: "Soutien kératine",
+        title: "Pourquoi un soin local",
+        body: "Ces zones ne demandent pas la même routine que le visage. La crème se pose uniquement là où le frottement se fait sentir.",
+        stat: "Geste ciblé",
       },
       {
-        title: "Collagène + kératine",
-        body: "Des protéines de structure qui soutiennent l'apparence des cheveux, de la peau et des ongles dans le cadre d'une alimentation équilibrée.",
-        stat: "3 actifs",
+        title: "Zones concernées",
+        body: "Aisselles, coudes, genoux, maillot.",
+        stat: "Zones nommées",
       },
       {
-        title: "Fabrication alimentaire certifiée",
-        body: "Bonnes pratiques GMP et standards de sécurité alimentaire (ISO 22000 / HACCP) + certificat d'analyse du lot.",
-        stat: "GMP · COA",
+        title: "Cadre du soin",
+        body: "Cosmétique unifiant et apaisant. Aucune promesse médicale. Les résultats varient.",
+        stat: "Sobre",
       },
     ],
     materials: [
-      { label: "Actifs principaux", value: "Collagène · kératine · biotine" },
-      { label: "Forme", value: "Gummies (60 unités / environ 30 jours)" },
-      { label: "Catégorie", value: "Complément alimentaire — usage cosmétique général" },
+      { label: "Format", value: "Tube / crème" },
+      { label: "Zones", value: "Aisselles, coudes, genoux, maillot" },
+      { label: "Composition", value: "Indiquée sur l'emballage" },
+      { label: "Catégorie", value: "Soin cosmétique externe" },
     ],
-    certificates: ["GMP", "ISO 22000", "HACCP", "COA"],
+    certificates: [],
     specs: [
-      { label: "Boîte", value: "60 gummies — cycle d'environ 30 jours" },
-      { label: "Formule", value: "Collagène + kératine + biotine" },
-      { label: "Certificats", value: "GMP · ISO 22000 · HACCP · COA" },
-      { label: "Avertissement", value: "Pas un traitement médical · les résultats varient" },
-      { label: "Garantie", value: "30 jours · paiement à la livraison" },
+      { label: "Format", value: "Tube" },
+      { label: "Prix", value: "239 DH · livraison offerte" },
+      { label: "Paiement", value: "À la livraison" },
     ],
     faq: [
       {
-        q: "Comment prendre les gummies ?",
-        a: "En général un gummy deux fois par jour (suivez l'emballage), à la même heure, pendant environ 30 jours. N'augmentez pas la dose. Complément alimentaire, pas traitement médical.",
+        q: "Où l'appliquer ?",
+        a: "Sur les zones sensibles et de frottement : aisselles, coudes, genoux, maillot. Peau propre et sèche.",
       },
       {
-        q: "Est-ce que cela traite la chute ?",
-        a: "Non. C'est un complément alimentaire pour soutenir l'apparence des cheveux, de la peau et des ongles. Nous ne faisons aucune promesse médicale.",
+        q: "Est-ce un traitement médical ?",
+        a: "Non. C'est un soin cosmétique unifiant et apaisant. Les résultats varient.",
       },
-      {
-        q: "Le produit est-il certifié ?",
-        a: "Oui — nous exigeons GMP, ISO 22000/HACCP et COA. Nous n'affichons une autorisation officielle qu'après enregistrement réel.",
-      },
-      {
-        q: "Quand voir une différence ?",
-        a: "En général avec une régularité d'environ 30 jours ou plus. Les résultats varient selon la personne et l'alimentation.",
-      },
-      {
-        q: "Comment payer ?",
-        a: "Paiement à la livraison partout au Maroc — vérifiez, puis payez.",
-      },
+      { q: "Comment payer ?", a: "Paiement à la livraison. La livraison est offerte." },
     ],
-    reviews: [
-      {
-        name: "Amal",
-        city: "Casablanca",
-        stars: 4.5,
-        verified: true,
-        text: "Après environ un mois, mes ongles cassaient moins. Ce qui m'a convaincue : GMP, COA et paiement à la porte — pas des slogans.",
-      },
-      {
-        name: "Hind",
-        city: "Rabat",
-        stars: 5,
-        verified: true,
-        text: "Plus simple que tous les comprimés que j'ai essayés. Avec le masque, ma routine est complète, de l'extérieur et de l'intérieur.",
-      },
-      {
-        name: "Nora",
-        city: "Marrakech",
-        stars: 4,
-        verified: true,
-        text: "Le goût est agréable et la boîte est soignée. Conseil : tenez un mois entier, n'attendez pas un miracle en une semaine.",
-      },
-      {
-        name: "Lamiae",
-        city: "Kénitra",
-        stars: 4.5,
-        verified: true,
-        text: "J'ai recommandé la deuxième boîte avant la fin de la première. Quand les certificats sont clairs, la fidélité devient naturelle.",
-      },
-    ],
-    crossSell: ["keratin-collagen-mask", "hair-perfume-mist"],
-    metaTitle: "Gummies Beauté — collagène kératine biotine | GMP",
+    reviews: [],
+    crossSell: ["niacinamide", "collagen-marin"],
+    metaTitle: "Crème Éclat Zones Délicates | Lamsa Glow",
     metaDescription:
-      "Gummies collagène + kératine + biotine pour soutenir l'apparence des cheveux, de la peau et des ongles. GMP · COA · Paiement à la livraison · Garantie 30 jours.",
+      "Soin unifiant et apaisant pour zones sensibles et de frottement : aisselles, coudes, genoux, maillot. 239 DH, livraison offerte.",
   },
-];
+  "collagen-marin": {
+    nameEn: "Marine Collagen — Inner Beauty",
+    heading: "La beauté intérieure se choisit avec la même clarté : une cure lisible, et une mention juste.",
+    sub: "Complément alimentaire à base de collagène marin, en boîte de 30 gélules. Un geste intérieur, dans le cadre d'une alimentation variée et équilibrée.",
+    need: "Routine intérieure, cure d'un mois",
+    forWhom:
+      "Pour vous, si vous voulez compléter les soins extérieurs par un geste simple, et si vous préférez lire la mention légale avant de commander.",
+    destined:
+      "Complément alimentaire à base de collagène marin. Il s'inscrit dans une alimentation variée et équilibrée. Ce n'est pas un médicament, et il ne remplace pas un avis médical.",
+    ingredientsNote:
+      "La composition est à base de collagène marin. La boîte contient 30 gélules. Respectez la dose indiquée sur l'emballage. Tenir hors de portée des enfants.",
+    emoji: "",
+    rating: 0,
+    reviewsCount: 0,
+    scarcity: "",
+    gallery: ["Boîte", "30 gélules", "Cure", "Routine"],
+    bullets: [
+      "Collagène marin, 30 gélules",
+      "Complément alimentaire, pas un médicament",
+      "Ne se substitue pas à une alimentation variée et équilibrée",
+      "199 DH · livraison offerte · paiement à la livraison",
+    ],
+    valueProps: ["30 gélules", "Collagène marin", "Cure lisible", "Paiement à la livraison"],
+    problem:
+      "Les soins extérieurs ne disent pas tout d'une routine. Un geste intérieur peut s'y ajouter, à condition d'être clair : ce que c'est, combien de gélules, et ce que le produit n'est pas. Le collagène marin se présente ainsi.",
+    pains: [
+      "Je veux un complément simple à comprendre",
+      "Je veux lire la mention légale avant de commander",
+      "Je préfère une cure d'un mois, lisible",
+    ],
+    stats: [
+      { value: "30", label: "gélules" },
+      { value: "Marin", label: "collagène" },
+      { value: "1 mois", label: "cure lisible" },
+      { value: "199 DH", label: "livraison offerte" },
+    ],
+    results: [
+      {
+        when: "Pendant la cure",
+        text: "Le geste est quotidien, selon l'emballage. Les résultats varient d'une personne à l'autre.",
+      },
+      {
+        when: "Avec l'alimentation",
+        text: "Le complément ne remplace pas une alimentation variée et équilibrée. Il s'y ajoute, sans s'y substituer.",
+      },
+    ],
+    howto: {
+      title: "Mode d'emploi",
+      subtitle: "Suivez l'indication de l'emballage.",
+      frequency: "Selon l'emballage",
+      timeNeeded: "Quelques secondes",
+      steps: [
+        { title: "Lisez l'emballage", body: "Respectez la dose indiquée. N'augmentez pas la prise." },
+        { title: "Prenez les gélules", body: "Avec un verre d'eau, au moment choisi dans votre journée." },
+        { title: "Tenez la cure", body: "La boîte contient 30 gélules." },
+        { title: "Gardez une alimentation variée", body: "Le complément ne s'y substitue pas." },
+      ],
+      tip: "Tenir hors de portée des enfants. Demandez l'avis d'un professionnel en cas de grossesse, d'allaitement ou de traitement.",
+      ritualLine: "La cure de 2 mois réunit deux boîtes à 299 DH. Le Duo Glow associe le collagène à un soin au choix, à 349 DH.",
+    },
+    expert: {
+      name: "Lamsa Glow",
+      title: "Maison de soin",
+      quote: "Un complément inspire confiance lorsqu'il dit sa nature, sa dose, et sa limite : ce n'est pas un médicament.",
+    },
+    benefits: [
+      {
+        title: "Une cure que l'on peut suivre",
+        body: "30 gélules, pour une routine intérieure d'un mois. Le format est lisible. La cure de 2 mois prolonge le geste à 299 DH.",
+        imageLabel: "Collagène Marin",
+        imageAspect: "portrait",
+      },
+      {
+        title: "La mention fait partie du soin",
+        body: "Complément alimentaire à base de collagène marin. Ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
+        imageLabel: "Collagène Marin",
+        imageAspect: "portrait",
+      },
+    ],
+    science: [
+      {
+        title: "Collagène marin",
+        body: "Complément alimentaire, dans le cadre d'une alimentation équilibrée. Aucune promesse de médicament.",
+        stat: "Complément",
+      },
+      {
+        title: "30 gélules",
+        body: "Une boîte pour une cure courte et lisible.",
+        stat: "30 gélules",
+      },
+      {
+        title: "Mention obligatoire",
+        body: "Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
+        stat: "Conformité",
+      },
+    ],
+    materials: [
+      { label: "Composition", value: "Collagène marin" },
+      { label: "Format", value: "30 gélules" },
+      { label: "Catégorie", value: "Complément alimentaire" },
+    ],
+    certificates: [],
+    specs: [
+      { label: "Contenance", value: "30 gélules" },
+      { label: "Prix", value: "199 DH · livraison offerte" },
+      { label: "Paiement", value: "À la livraison" },
+    ],
+    faq: [
+      { q: "Comment le prendre ?", a: "Selon l'indication de l'emballage, sans augmenter la dose." },
+      {
+        q: "Est-ce un médicament ?",
+        a: "Non. C'est un complément alimentaire. Il ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
+      },
+      { q: "Puis-je prendre une cure de 2 mois ?", a: "Oui. Deux boîtes, 60 gélules, 299 DH, livraison offerte." },
+      { q: "Comment payer ?", a: "Paiement à la livraison. La livraison est offerte." },
+    ],
+    reviews: [],
+    crossSell: ["masque-cheveux", "niacinamide"],
+    metaTitle: "Collagène Marin — Beauté Intérieure | Lamsa Glow",
+    metaDescription:
+      "Complément alimentaire à base de collagène marin, 30 gélules, 199 DH. Livraison offerte. Ce produit n'est pas un médicament.",
+    legalNotice:
+      "Complément alimentaire à base de collagène marin. Ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
+  },
+};
+
+export const products: Product[] = catalogProducts.map((item) => {
+  const detail = copy[item.slug];
+  return {
+    ...detail,
+    slug: item.slug,
+    sku: item.sku,
+    name: item.name,
+    format: item.format,
+    image: productImage(item.slug),
+    placeholderLabel: productPlaceholderLabel(item.slug),
+    price: item.price,
+    benefits: detail.benefits.map((benefit) => ({
+      ...benefit,
+      image: productImage(item.slug),
+    })),
+  };
+});
 
 export function getProduct(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+  return products.find((product) => product.slug === slug);
 }
 
 export function getCrossSell(slug: string): Product[] {
-  const p = getProduct(slug);
-  if (!p) return products.filter((x) => x.slug !== slug);
-  return p.crossSell.map((s) => getProduct(s)).filter(Boolean) as Product[];
+  const product = getProduct(slug);
+  if (!product) return products.filter((item) => item.slug !== slug);
+  return product.crossSell.map((item) => getProduct(item)).filter(Boolean) as Product[];
 }
 
 export function allSlugs(): string[] {
-  return products.map((p) => p.slug);
+  return products.map((product) => product.slug);
 }
+
+export { catalogBySlug };

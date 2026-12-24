@@ -2,12 +2,12 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { BadgePercent, Banknote, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, X } from "lucide-react";
+import { Banknote, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, X } from "lucide-react";
 import { CrossSell } from "@/components/CrossSell";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { getCatalog } from "@/lib/i18n/catalog";
-import { allocatedLineTotals, BASE_PRICE, marginalPriceForNextUnit, productPrice } from "@/lib/pricing";
+import { allocatedLineTotals, productPrice } from "@/lib/pricing";
 import { track } from "@/lib/tracking";
 import { formatMad } from "@/lib/utils";
 
@@ -39,8 +39,6 @@ export function CartDrawer() {
   const crossSlugs = products.filter((p) => !inCart.has(p.slug)).map((p) => p.slug);
   const cartLines = items.map((i) => ({ slug: i.slug, qty: i.qty }));
   const lineTotals = allocatedLineTotals(cartLines, subtotal);
-  const nextUnitPrice = count > 0 ? marginalPriceForNextUnit(cartLines) : BASE_PRICE;
-
   function goCheckout() {
     track("InitiateCheckout", {
       value: subtotal,
@@ -94,7 +92,9 @@ export function CartDrawer() {
                       {it.image ? (
                         <Image src={it.image} alt={it.name} fill className="object-cover" sizes="56px" />
                       ) : (
-                        <span className="grid h-full w-full place-items-center text-2xl">{it.emoji}</span>
+                        <span className="grid h-full w-full place-items-center bg-[#F6F0E6] px-1 text-center text-[9px] uppercase tracking-wide text-[#3C2A24]/50">
+                          Lamsa
+                        </span>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -116,14 +116,6 @@ export function CartDrawer() {
                   </div>
                 ))}
               </div>
-
-              {/* Tier nudge */}
-              {count < 3 ? (
-                <div className="mt-3 flex items-center justify-center gap-1.5 rounded-2xl bg-brand-gold/15 p-3 text-center text-sm font-semibold text-brand-plum">
-                  <BadgePercent className="h-4 w-4 shrink-0 text-brand-gold" />
-                  {c.nudge} {formatMad(nextUnitPrice, locale)} {c.nudgeEnd}
-                </div>
-              ) : null}
 
               {/* Cross-sell */}
               {crossSlugs.length ? (

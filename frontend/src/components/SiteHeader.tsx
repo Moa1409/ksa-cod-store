@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, Menu, ShoppingBag, X } from "lucide-react";
 import { CollapsibleMenu } from "@/components/CollapsibleMenu";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Logo } from "@/components/Logo";
+import { Media } from "@/components/Media";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { getCatalog } from "@/lib/i18n/catalog";
@@ -40,7 +40,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-rose/50 bg-brand-cream">
+    <header className="sticky top-0 z-40 border-b border-[#E6D8C8] bg-[#F7F1E8]/95 backdrop-blur">
       <div className="container-lg flex items-center justify-between gap-3 py-3">
         <Logo />
 
@@ -59,9 +59,13 @@ export function SiteHeader() {
                   href={`/product/${p.slug}`}
                   className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-semibold text-brand-plum hover:bg-brand-rose/30"
                 >
-                  <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-brand-rose/20 ring-1 ring-brand-rose/40">
-                    <Image src={p.image} alt={p.name} fill className="object-cover" sizes="40px" />
-                  </span>
+                  <Media
+                    label={p.placeholderLabel || p.name}
+                    src={p.image}
+                    aspect="square"
+                    className="h-10 w-10 shrink-0 rounded-lg"
+                    sizes="40px"
+                  />
                   <span className="leading-snug">{p.name}</span>
                 </Link>
               ))}
@@ -128,9 +132,13 @@ export function SiteHeader() {
                   onClick={closeMenu}
                   className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-plum hover:bg-brand-rose/30"
                 >
-                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-brand-rose/20 ring-1 ring-brand-rose/40">
-                    <Image src={p.image} alt={p.name} fill className="object-cover" sizes="48px" />
-                  </span>
+                  <Media
+                    label={p.placeholderLabel || p.name}
+                    src={p.image}
+                    aspect="square"
+                    className="h-12 w-12 shrink-0 rounded-xl"
+                    sizes="48px"
+                  />
                   <span className="leading-snug">{p.name}</span>
                 </Link>
               ))}

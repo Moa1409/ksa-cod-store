@@ -3,34 +3,65 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # Server-side catalog + pricing — never trust client totals.
-# Unit: Keratin Collagen Mask 219, Hair Perfume Mist 149, Hair Skin Nails Gummies 199.
-# Bundles by count: 2 → 329, 3 → 499. Upsell add-on → 99.
+# SKUs SpaceSeller : masque-cheveux, niacinamide, eclat-zone-intime, collagen-marin.
+# Packs : duo glow 349, duo soins 379, cure collagène 299, rituel 499.
+# packSku vide tant que My Packs n'est pas créé — le détail part dans la note.
+
+CARE_SKUS = ("masque-cheveux", "niacinamide", "eclat-zone-intime")
+COLLAGEN_SKU = "collagen-marin"
 
 PRODUCT_PRICES: dict[str, float] = {
-    "keratin-collagen-mask": 219.0,
-    "hair-perfume-mist": 149.0,
-    "hair-skin-nails-gummies": 199.0,
+    "masque-cheveux": 249.0,
+    "niacinamide": 239.0,
+    "eclat-zone-intime": 239.0,
+    "collagen-marin": 199.0,
 }
-BUNDLE_2 = 329.0
-BUNDLE_3 = 499.0
-UPSELL_PRICE = 99.0
+
+PACKS: dict[str, dict] = {
+    "duo-glow": {
+        "name": "Duo Glow Intérieur & Extérieur",
+        "price": 349.0,
+        "packSku": "",
+    },
+    "duo-soins": {
+        "name": "Duo Soins au Choix",
+        "price": 379.0,
+        "packSku": "",
+    },
+    "cure-collagene": {
+        "name": "Cure Collagène 2 Mois",
+        "price": 299.0,
+        "packSku": "",
+    },
+    "rituel-complet": {
+        "name": "Rituel Complet Lamsa Glow",
+        "price": 499.0,
+        "packSku": "",
+    },
+}
+
 CURRENCY = "MAD"
 
 CATALOG: dict[str, dict] = {
-    "keratin-collagen-mask": {
-        "slug": "keratin-collagen-mask",
-        "name": "Masque Kératine Collagène",
-        "sku": "lam-KCM7429",
+    "masque-cheveux": {
+        "slug": "masque-cheveux",
+        "name": "Masque Capillaire Réparateur",
+        "sku": "masque-cheveux",
     },
-    "hair-perfume-mist": {
-        "slug": "hair-perfume-mist",
-        "name": "Brume Parfum Cheveux",
-        "sku": "lam-HMP3841",
+    "niacinamide": {
+        "slug": "niacinamide",
+        "name": "Sérum Éclat Niacinamide",
+        "sku": "niacinamide",
     },
-    "hair-skin-nails-gummies": {
-        "slug": "hair-skin-nails-gummies",
-        "name": "Gummies Beauté Cheveux Peau Ongles",
-        "sku": "lam-HSN9258",
+    "eclat-zone-intime": {
+        "slug": "eclat-zone-intime",
+        "name": "Crème Éclat Zones Délicates",
+        "sku": "eclat-zone-intime",
+    },
+    "collagen-marin": {
+        "slug": "collagen-marin",
+        "name": "Collagène Marin — Beauté Intérieure",
+        "sku": "collagen-marin",
     },
 }
 
@@ -39,6 +70,15 @@ CATALOG: dict[str, dict] = {
 class CartLine:
     slug: str
     qty: int
+
+
+@dataclass(frozen=True)
+class ResolvedOffer:
+    pack_id: str | None
+    total: float
+    note: str
+    sku: str
+    qte: int
 
 
 def is_valid_slug(slug: str) -> bool:
@@ -70,25 +110,70 @@ def msrp_total(lines: list[CartLine]) -> float:
     return sum(product_price(line.slug) * line.qty for line in lines)
 
 
-def cart_subtotal(lines: list[CartLine]) -> float:
-    """Tiered cart total from line items."""
-    count = sum(line.qty for line in lines)
-    if count <= 0:
-        return 0.0
-    if count == 1:
-        line = lines[0]
-        return product_price(line.slug) * line.qty
-    if count == 2:
-        return BUNDLE_2
+def _pack_for_units(units: list[str]) -> str | None:
+    count = len(units)
+    collagen = sum(1 for slug in units if slug == COLLAGEN_SKU)
+    cares = sum(1 for slug in units if slug in CARE_SKUS)
+    if count == 2 and collagen == 2:
+        return "cure-collagene"
+    if count == 2 and cares == 2:
+        return "duo-soins"
+    if count == 2 and cares == 1 and collagen == 1:
+        return "duo-glow"
     if count == 3:
-        return BUNDLE_3
+        return "rituel-complet"
+    return None
+
+
+def resolve_offer(lines: list[CartLine]) -> ResolvedOffer:
     units = _expand_units(lines)
-    extra = sum(product_price(slug) for slug in units[3:])
-    return BUNDLE_3 + extra
+    if not units:
+        return ResolvedOffer(None, 0.0, "", "", 0)
+
+    if len(units) > 3:
+        head = resolve_offer([CartLine(slug=slug, qty=1) for slug in units[:3]])
+        extra = sum(product_price(slug) for slug in units[3:])
+        return ResolvedOffer(
+            head.pack_id,
+            head.total + extra,
+            f"{head.note} · articles supplémentaires",
+            head.sku,
+            head.qte,
+        )
+
+    pack_id = _pack_for_units(units)
+    if not pack_id:
+        slug = units[0]
+        qty = len(units)
+        return ResolvedOffer(
+            None,
+            product_price(slug) * qty,
+            product_name(slug),
+            product_sku(slug),
+            qty,
+        )
+
+    pack = PACKS[pack_id]
+    names = " + ".join(product_name(slug) for slug in units)
+    note = f"{pack['name']} : {names}"
+    if pack_id == "cure-collagene":
+        return ResolvedOffer(pack_id, float(pack["price"]), note, COLLAGEN_SKU, 2)
+
+    pack_sku = str(pack.get("packSku") or "")
+    return ResolvedOffer(
+        pack_id,
+        float(pack["price"]),
+        note,
+        pack_sku or product_sku(units[0]),
+        1 if pack_sku else len(units),
+    )
+
+
+def cart_subtotal(lines: list[CartLine]) -> float:
+    return resolve_offer(lines).total
 
 
 def allocate_unit_prices(lines: list[CartLine], total: float) -> list[float]:
-    """Effective unit price per cart line (proportional to MSRP)."""
     msrp = msrp_total(lines)
     if msrp <= 0:
         return [0.0] * len(lines)
@@ -98,18 +183,16 @@ def allocate_unit_prices(lines: list[CartLine], total: float) -> list[float]:
     ]
 
 
-# --- legacy helpers (count-only estimates) ---
-
 def bundle_total(total_qty: int) -> float:
     if total_qty <= 0:
         return 0.0
     if total_qty == 1:
         return min(PRODUCT_PRICES.values())
     if total_qty == 2:
-        return BUNDLE_2
+        return float(PACKS["duo-soins"]["price"])
     if total_qty == 3:
-        return BUNDLE_3
-    return BUNDLE_3 + (total_qty - 3) * min(PRODUCT_PRICES.values())
+        return float(PACKS["rituel-complet"]["price"])
+    return float(PACKS["rituel-complet"]["price"]) + (total_qty - 3) * min(PRODUCT_PRICES.values())
 
 
 def unit_price_for(total_qty: int) -> float:

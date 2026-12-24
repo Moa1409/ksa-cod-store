@@ -58,7 +58,6 @@ function isSequential(digits: string): boolean {
 export function isLegitimateOrderPhone(raw: string): boolean {
   const normalized = normalizeMaPhone(raw);
   if (!normalized) return false;
-  if (isTestOrderPhone(raw)) return true;
 
   const local = normalized.slice(3);
   const suffix = local.slice(1);
@@ -80,6 +79,12 @@ export function isLegitimateOrderPhone(raw: string): boolean {
 export function toE164(raw: string): string | null {
   const n = normalizeMaPhone(raw);
   return n ? "+" + n : null;
+}
+
+/** SpaceSeller local form: 06XXXXXXXX / 07XXXXXXXX */
+export function toLocalMaPhone(raw: string): string | null {
+  const n = normalizeMaPhone(raw);
+  return n ? "0" + n.slice(3) : null;
 }
 
 // Pretty local display: 06 12 34 56 78

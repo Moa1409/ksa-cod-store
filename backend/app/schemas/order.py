@@ -34,6 +34,8 @@ class OrderIn(BaseModel):
     upsell: UpsellIn | None = None
     event_id: str | None = None
     city: str | None = Field(default=None, min_length=2, max_length=80)
+    address: str | None = Field(default=None, min_length=4, max_length=240)
+    delivery_note: str | None = Field(default=None, max_length=240)
     attribution: AttributionIn | None = None
 
     @field_validator("items")

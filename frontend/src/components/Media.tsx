@@ -3,26 +3,17 @@ import { cn } from "@/lib/utils";
 
 export type MediaAspect = "square" | "wide" | "portrait" | "hero";
 
-/**
- * Ratios match the store’s real product assets so photos fill the frame
- * edge-to-edge (no letterboxing / no awkward crop).
- * - square: 1:1 catalog & hero
- * - wide: 1024×764 lifestyle / brand shots
- * - portrait: 764×1024 benefit portraits
- * - hero: 16:9 cinematic
- */
 const aspectClass: Record<MediaAspect, string> = {
   square: "aspect-square",
   wide: "aspect-[1024/764]",
-  portrait: "aspect-[764/1024]",
+  portrait: "aspect-[4/5]",
   hero: "aspect-video",
 };
 
 export function Media({
   label,
-  aspect = "square",
+  aspect = "portrait",
   className,
-  emoji,
   src,
   fit = "cover",
   priority = false,
@@ -37,44 +28,42 @@ export function Media({
   priority?: boolean;
   sizes?: string;
 }) {
+  const hasImage = Boolean(src);
+
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-brand-rose/40 bg-[#F3EDEF]",
+        "relative overflow-hidden rounded-2xl border border-[#E6D8C8] bg-[#F6F0E6]",
         aspectClass[aspect],
         className,
       )}
       role="img"
       aria-label={label}
     >
-      {src ? (
+      {hasImage ? (
         <Image
-          src={src}
+          src={src as string}
           alt={label}
           fill
           priority={priority}
           loading={priority ? undefined : "lazy"}
           decoding="async"
-          className={cn(
-            fit === "contain" ? "object-contain" : "object-cover object-center",
-          )}
+          className={cn(fit === "contain" ? "object-contain" : "object-cover object-center")}
           sizes={sizes}
         />
       ) : (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-rose/60 via-brand-cream to-brand-gold/25" />
-          <div className="absolute inset-0 grid place-items-center p-4 text-center">
-            <div>
-              {emoji ? <div className="mb-2 text-4xl">{emoji}</div> : null}
-              <div className="font-display text-sm font-bold text-brand-plum/70">
-                {label}
-              </div>
-              <div className="mt-1 font-latin text-[10px] uppercase tracking-widest text-brand-plum/40">
-                Lamsa Glow
-              </div>
+        <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(180deg,#FBF7F1_0%,#F3E8D8_100%)] p-6 text-center">
+          <div className="w-full max-w-[14rem]">
+            <div className="mx-auto mb-5 h-px w-12 bg-[#C4A35A]/80" />
+            <div className="font-display text-xl font-semibold leading-snug tracking-wide text-[#3C2A24]/75">
+              {label}
             </div>
+            <div className="mt-3 text-[10px] uppercase tracking-[0.28em] text-[#3C2A24]/40">
+              Lamsa Glow
+            </div>
+            <div className="mx-auto mt-5 h-px w-12 bg-[#C4A35A]/50" />
           </div>
-        </>
+        </div>
       )}
     </div>
   );

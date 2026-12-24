@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BadgeCheck, FlaskConical, Heart, Lock } from "lucide-react";
-import { Authority } from "@/components/Authority";
 import { GuaranteeBand } from "@/components/GuaranteeBand";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -24,10 +23,10 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-mesh">
         <span className="blob end-0 top-0 h-64 w-64 bg-brand-primary/20" />
         <div className="container-lg relative py-14 text-center sm:py-20">
-          <p className="font-display text-2xl font-bold text-brand-plum sm:text-3xl">Lamsa Glow</p>
-          <p className="mt-1 text-sm font-bold text-brand-primary">{m.kicker}</p>
-          <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-extrabold sm:text-4xl">
-            {m.h1} <span className="gradient-text">{m.h1Em}</span>
+          <p className="font-display text-2xl font-medium text-brand-plum sm:text-3xl">Lamsa Glow</p>
+          <p className="mt-1 text-xs uppercase tracking-[0.22em] text-brand-ink/45">{m.kicker}</p>
+          <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-medium leading-tight sm:text-5xl">
+            {m.h1} {m.h1Em}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-brand-ink/85">{m.lead}</p>
         </div>
@@ -63,7 +62,7 @@ export default function AboutPage() {
                   <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-full bg-brand-rose/60">
                     <Icon className="h-7 w-7 text-brand-primary" />
                   </div>
-                  <h3 className="font-bold">{t}</h3>
+                  <h3 className="font-display text-xl font-medium">{t}</h3>
                   <p className="mt-1 text-sm text-brand-ink/80">{d}</p>
                 </div>
               );
@@ -72,7 +71,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Authority />
       <GuaranteeBand />
 
       <section className="section">

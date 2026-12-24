@@ -26,7 +26,7 @@ export function Logo({
         sizes={`${mark}px`}
       />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-lg font-bold text-brand-plum sm:text-xl">
+        <span className="font-display text-lg font-medium text-brand-plum sm:text-xl">
           Lamsa Glow
         </span>
         <span className="mt-0.5 font-latin text-[10px] font-medium uppercase tracking-[0.25em] text-ui-muted">

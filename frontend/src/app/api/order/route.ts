@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isBackendNetworkError, postBackendJson } from "@/lib/backend-fetch";
-import { cartSubtotal, CURRENCY, UPSELL_PRICE, type CartLine } from "@/lib/pricing";
+import { cartSubtotal, CURRENCY, type CartLine } from "@/lib/pricing";
 import { formatApiErrorDetail } from "@/lib/api-error";
 import { getServerApiUrl } from "@/lib/server-api";
 import { normalizeMaPhone } from "@/lib/phone";
@@ -38,8 +38,7 @@ function mockOrder(body: { items?: Item[]; upsell?: { price?: number } }) {
     slug: String(it.slug),
     qty: Number(it.qty) || 0,
   }));
-  const upsell = body.upsell ? UPSELL_PRICE : 0;
-  const total = cartSubtotal(lines) + upsell;
+  const total = cartSubtotal(lines);
   return {
     order_number: buildOrderNumber(body.items ?? []),
     total,
@@ -55,35 +54,35 @@ async function forwardSheetEmergency(order: {
   items: Item[];
   total: number;
 }): Promise<boolean> {
-  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.GOOGLE_SHEET_WEBHOOK_URL;
   if (!url) return false;
   const secret = process.env.SHEET_SHARED_SECRET || "";
-  const names = order.items.map((i) => getProduct(i.slug)?.name || i.slug);
-  const skus = order.items.map((i) => getProduct(i.slug)?.sku || i.slug);
-  const qtys = order.items.map((i) => String(i.qty));
-  const date = new Intl.DateTimeFormat("en-GB", {
+  const first = order.items[0];
+  const date = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Africa/Casablanca",
-    day: "2-digit",
-    month: "2-digit",
     year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
   })
     .format(new Date())
-    .replace(/\//g, "/");
+    .replace("T", " ");
 
   const payload = {
     secret: secret || undefined,
     order: {
-      date,
-      order: order.order_number,
-      country: "MA",
-      name: order.customer_name,
+      date_order: date,
+      full_name: order.customer_name,
       phone: order.phone,
-      product: names.join("/"),
-      sku: skus.join("/"),
-      quantity: qtys.join("/"),
-      totalprice: order.total,
-      currency: "MAD",
-      status: "emergency-frontend",
+      address: "",
+      sku: getProduct(first?.slug || "")?.sku || first?.slug || "",
+      qte: first?.qty || 1,
+      price: order.total,
+      note: order.items.map((item) => `${getProduct(item.slug)?.name || item.slug} x${item.qty}`).join(" + "),
+      delivery_note: "",
     },
   };
 
@@ -123,8 +122,7 @@ function emergencyOrder(body: Record<string, unknown>) {
   }
 
   const lines: CartLine[] = items.map((it) => ({ slug: it.slug, qty: it.qty }));
-  const hasUpsell = Boolean(body.upsell);
-  const total = cartSubtotal(lines) + (hasUpsell ? UPSELL_PRICE : 0);
+  const total = cartSubtotal(lines);
   const order_number = buildOrderNumber(items);
 
   return {

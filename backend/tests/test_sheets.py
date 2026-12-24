@@ -1,107 +1,75 @@
 from datetime import datetime, timezone
 
 from app.models.order import Order
-from app.services.catalog import product_name, product_sku
+from app.services.catalog import product_sku
 from app.services.order_number import generate_order_number
-from app.services.sheets import build_sheet_payload, format_sheet_date
+from app.services.sheets import SHEET_COLUMNS, build_sheet_payload, format_sheet_datetime
 
 
-def test_format_sheet_date():
+def test_format_sheet_datetime():
     dt = datetime(2026, 5, 1, 10, 0, tzinfo=timezone.utc)
-    assert format_sheet_date(dt) == "01/05/2026"
+    assert format_sheet_datetime(dt) == "2026-05-01 11:00:00"
 
 
 def test_order_number_includes_sku_codes():
-    single = generate_order_number(["keratin-collagen-mask"])
-    assert single.startswith("lam-KCM7429-")
-    multi = generate_order_number(
-        ["keratin-collagen-mask", "hair-perfume-mist", "hair-skin-nails-gummies"]
-    )
-    assert multi.startswith("lam-KCM7429_HMP3841_HSN9258-")
+    single = generate_order_number(["masque-cheveux"])
+    assert single.startswith("lam-masque-cheveux-")
 
 
-def test_build_sheet_payload_multi_product():
+def test_build_sheet_payload_spaceseller_columns():
     order = Order(
-        order_number="lam-KCM7429_HMP3841-20260501-a1b2",
-        customer_name="Sara",
+        order_number="lam-masque-cheveux-20260501-a1b2",
+        customer_name="Sara Benali",
         phone="212612345678",
         phone_e164="+212612345678",
         city="Casablanca",
+        address="Maarif, rue 12",
+        delivery_note="Appeler avant",
         items=[
-            {
-                "slug": "keratin-collagen-mask",
-                "name": product_name("keratin-collagen-mask"),
-                "qty": 1,
-                "unit_price": 164.5,
-            },
-            {
-                "slug": "hair-perfume-mist",
-                "name": product_name("hair-perfume-mist"),
-                "qty": 2,
-                "unit_price": 82.25,
-            },
+            {"slug": "masque-cheveux", "name": "Masque Capillaire Réparateur", "qty": 1, "unit_price": 249.0},
         ],
-        num_items=3,
-        total=329.0,
+        num_items=1,
+        total=249.0,
         currency="MAD",
         created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
-        first_landing_url="https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123",
     )
     payload = build_sheet_payload(order)
     row = payload["order"]
-    assert row["date"] == "01/05/2026"
-    assert row["order"] == "lam-KCM7429_HMP3841-20260501-a1b2"
-    assert row["country"] == "MA"
-    assert row["name"] == "Sara"
-    assert row["phone"] == "212612345678"
-    assert row["product"] == "/".join(
-        [
-            product_name("keratin-collagen-mask"),
-            product_name("hair-perfume-mist"),
-        ]
-    )
-    assert row["sku"] == "/".join(
-        [
-            product_sku("keratin-collagen-mask"),
-            product_sku("hair-perfume-mist"),
-        ]
-    )
-    assert row["quantity"] == "1/2"
-    assert row["totalprice"] == 329.0
-    assert row["currency"] == "MAD"
-    assert row["status"] == ""
-    assert row["url"] == (
-        "https://lamsaglow.shop/air-glow?utm_source=tiktok&utm_medium=paid&ttclid=abc123"
-    )
+    assert list(row.keys()) == list(SHEET_COLUMNS)
+    assert row["date_order"] == "2026-05-01 20:00:00"
+    assert row["full_name"] == "Sara Benali"
+    assert row["phone"] == "0612345678"
+    assert row["address"] == "Casablanca, Maarif, rue 12"
+    assert row["sku"] == "masque-cheveux"
+    assert row["qte"] == 1
+    assert row["price"] == 249.0
+    assert row["delivery_note"] == "Appeler avant"
+    assert payload["row"] == [row[column] for column in SHEET_COLUMNS]
 
 
-def test_build_sheet_payload_url_falls_back_to_landing_url():
+def test_cure_collagene_sheet_mapping():
     order = Order(
-        order_number="lam-KCM7429-20260501-c3d4",
+        order_number="lam-collagen-marin-20260501-c3d4",
         customer_name="Nour",
-        phone="212612345678",
-        phone_e164="+212612345678",
+        phone="212712345678",
+        phone_e164="+212712345678",
         city="Rabat",
-        items=[
-            {
-                "slug": "keratin-collagen-mask",
-                "name": product_name("keratin-collagen-mask"),
-                "qty": 1,
-                "unit_price": 219.0,
-            },
-        ],
-        num_items=1,
-        total=219.0,
+        address="Agdal",
+        items=[{"slug": "collagen-marin", "name": "Collagène Marin", "qty": 2, "unit_price": 149.5}],
+        num_items=2,
+        total=299.0,
         currency="MAD",
         created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
-        landing_url="https://lamsaglow.shop/checkout",
-        first_landing_url=None,
     )
-    payload = build_sheet_payload(order)
-    assert payload["order"]["url"] == "https://lamsaglow.shop/checkout"
+    row = build_sheet_payload(order)["order"]
+    assert row["sku"] == "collagen-marin"
+    assert row["qte"] == 2
+    assert row["price"] == 299.0
+    assert row["phone"] == "0712345678"
 
 
 def test_catalog_skus_are_set():
-    assert product_sku("keratin-collagen-mask") == "lam-KCM7429"
-    assert product_sku("hair-perfume-mist") == "lam-HMP3841"
-    assert product_sku("hair-skin-nails-gummies") == "lam-HSN9258"
+    assert product_sku("masque-cheveux") == "masque-cheveux"
+    assert product_sku("niacinamide") == "niacinamide"
+    assert product_sku("eclat-zone-intime") == "eclat-zone-intime"
+    assert product_sku("collagen-marin") == "collagen-marin"

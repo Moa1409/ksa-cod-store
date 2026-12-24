@@ -32,6 +32,8 @@ class Order(Base):
     phone: Mapped[str] = mapped_column(String(20), index=True)  # 2126XXXXXXXX
     phone_e164: Mapped[str] = mapped_column(String(20))  # +2126XXXXXXXX
     city: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    address: Mapped[str | None] = mapped_column(String(240), nullable=True)
+    delivery_note: Mapped[str | None] = mapped_column(String(240), nullable=True)
 
     # contents
     items: Mapped[list] = mapped_column(JSONB)  # [{slug,name,qty,unit_price}]

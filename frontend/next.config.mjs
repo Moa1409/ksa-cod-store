@@ -20,6 +20,9 @@ const nextConfig = {
     return [
       // Legacy static shell → React admin (bypass path if /admin is hijacked externally).
       { source: "/admin.html", destination: "/cod", permanent: false },
+      { source: "/product/keratin-collagen-mask", destination: "/product/masque-cheveux", permanent: true },
+      { source: "/product/hair-perfume-mist", destination: "/shop", permanent: true },
+      { source: "/product/hair-skin-nails-gummies", destination: "/product/collagen-marin", permanent: true },
     ];
   },
 };

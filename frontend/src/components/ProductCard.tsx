@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Flame, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { Media } from "@/components/Media";
-import { StarRating } from "@/components/StarRating";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import type { Product } from "@/lib/products";
@@ -16,49 +15,46 @@ export function ProductCard({ product }: { product: Product }) {
 
   function add() {
     addItem(
-      { slug: product.slug, name: product.name, emoji: product.emoji, image: product.image },
+      {
+        slug: product.slug,
+        name: product.name,
+        emoji: product.emoji,
+        image: product.image,
+      },
       1,
     );
-    track(
-      "AddToCart",
-      {
-        value: product.price,
-        num_items: 1,
-        contents: [{ id: product.slug, quantity: 1, price: product.price, name: product.name }],
-      },
-    );
+    track("AddToCart", {
+      value: product.price,
+      num_items: 1,
+      contents: [{ id: product.slug, quantity: 1, price: product.price, name: product.name }],
+    });
   }
 
   return (
-    <div className="card flex h-full flex-col overflow-hidden lift">
+    <div className="card flex h-full flex-col overflow-hidden">
       <Link href={`/product/${product.slug}`} className="block">
         <Media
-          label={product.gallery[0]}
-          emoji={product.emoji}
+          label={product.placeholderLabel || product.name}
           src={product.image}
-          aspect="square"
+          aspect="portrait"
           fit="cover"
           className="rounded-none border-0"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
       </Link>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="inline-flex w-fit items-center gap-1 rounded-full bg-brand-gold/15 px-2.5 py-1 text-xs font-bold text-brand-gold">
-          <Flame className="h-3.5 w-3.5" /> {product.scarcity}
-        </div>
+      <div className="flex flex-1 flex-col gap-3 p-5">
         <Link href={`/product/${product.slug}`}>
-          <h3 className="text-lg font-bold text-brand-plum">{product.name}</h3>
-          <p className="mt-1 text-sm text-brand-ink/80">{product.heading}</p>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-ink/45">{product.format}</p>
+          <h3 className="mt-1 font-display text-2xl font-medium text-brand-plum">{product.name}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-brand-ink/75">{product.need}</p>
         </Link>
-        <StarRating value={product.rating} count={product.reviewsCount} size={14} />
         <div className="mt-auto">
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-extrabold text-brand-plum">{formatMad(product.price, locale)}</span>
-          </div>
-          <p className="text-xs font-semibold text-ui-success">
-            {m.card.bundle}
-          </p>
-          <button type="button" onClick={add} className="btn-primary mt-3 w-full">
+          <div className="font-display text-3xl font-medium text-brand-plum">{formatMad(product.price, locale)}</div>
+          <p className="mt-1 text-xs text-brand-ink/60">{m.card.shipping}</p>
+          <Link href={`/product/${product.slug}`} className="btn-secondary mt-4 w-full">
+            {m.card.discover}
+          </Link>
+          <button type="button" onClick={add} className="btn-primary mt-2 w-full">
             <ShoppingBag className="h-4 w-4" /> {m.card.add}
           </button>
         </div>

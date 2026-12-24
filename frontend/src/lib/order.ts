@@ -13,6 +13,7 @@ export type LastOrder = {
   customer_name: string;
   phone: string;
   city: string;
+  address?: string;
   items: { slug: string; name: string; qty: number; image?: string }[];
   upsell?: { slug: string; name: string; price: number; image?: string };
 };
@@ -34,6 +35,8 @@ export async function submitOrder(input: {
   customer_name: string;
   phone: string;
   city: string;
+  address: string;
+  delivery_note?: string;
   items: OrderItemPayload[];
   upsell?: UpsellPayload;
   event_id: string;
@@ -43,6 +46,8 @@ export async function submitOrder(input: {
     customer_name: input.customer_name,
     phone: input.phone,
     city: input.city,
+    address: input.address,
+    delivery_note: input.delivery_note || "",
     items: input.items,
     upsell: input.upsell,
     event_id: input.event_id,

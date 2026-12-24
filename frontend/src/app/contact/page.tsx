@@ -16,7 +16,7 @@ export default function ContactPage() {
     <section className="section">
       <div className="container-lg grid gap-8 md:grid-cols-2">
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{m.h1}</h1>
+          <h1 className="font-display text-4xl font-medium sm:text-5xl">{m.h1}</h1>
           <p className="mt-3 text-brand-ink/85">{m.lead}</p>
           <div className="mt-6 space-y-4">
             <div className="flex items-center gap-3">

@@ -9,66 +9,87 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 from app.core.config import settings
 from app.models.order import Order
-from app.services.catalog import product_name, product_sku
+from app.services.catalog import resolve_offer, CartLine
+from app.services.phone import to_local_ma
 
 log = logging.getLogger(__name__)
 
-SHEET_COUNTRY = "MA"
 CASABLANCA = ZoneInfo("Africa/Casablanca")
 
+SHEET_COLUMNS = (
+    "date_order",
+    "full_name",
+    "phone",
+    "address",
+    "sku",
+    "qte",
+    "price",
+    "note",
+    "delivery_note",
+)
 
-def format_sheet_date(dt: datetime | None) -> str:
-    """DD/MM/YYYY in Morocco local time."""
+
+def format_sheet_datetime(dt: datetime | None) -> str:
+    """YYYY-MM-DD HH:mm:ss in Morocco local time."""
     if dt is None:
         dt = datetime.now(timezone.utc)
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(CASABLANCA).strftime("%d/%m/%Y")
+    return dt.astimezone(CASABLANCA).strftime("%Y-%m-%d %H:%M:%S")
 
 
-def _sheet_line_groups(items: list[dict]) -> tuple[str, str, str]:
-    """product / sku / quantity columns — slash-separated per line item."""
-    names: list[str] = []
-    skus: list[str] = []
-    qtys: list[str] = []
-    for item in items:
-        slug = str(item.get("slug") or "")
-        names.append(str(item.get("name") or product_name(slug)))
-        skus.append(product_sku(slug))
-        qtys.append(str(int(item.get("qty") or 0)))
-    return "/".join(names), "/".join(skus), "/".join(qtys)
+def format_sheet_date(dt: datetime | None) -> str:
+    """Backward-compatible alias used by older tests."""
+    return format_sheet_datetime(dt)
+
+
+def _sheet_address(order: Order) -> str:
+    city = (order.city or "").strip()
+    address = (getattr(order, "address", None) or "").strip()
+    if city and address:
+        return f"{city}, {address}"
+    return address or city
+
+
+def build_sheet_row(order: Order) -> dict:
+    """One SpaceSeller row, in the exact 9-column order."""
+    lines = [
+        CartLine(slug=str(item.get("slug") or ""), qty=int(item.get("qty") or 0))
+        for item in order.items_as_dicts()
+        if item.get("slug") and int(item.get("qty") or 0) > 0
+    ]
+    offer = resolve_offer(lines)
+    phone = to_local_ma(order.phone or "") or (order.phone or "")
+    return {
+        "date_order": format_sheet_datetime(order.created_at),
+        "full_name": order.customer_name.strip(),
+        "phone": phone,
+        "address": _sheet_address(order),
+        "sku": offer.sku,
+        "qte": offer.qte,
+        "price": float(order.total),
+        "note": offer.note,
+        "delivery_note": (getattr(order, "delivery_note", None) or "").strip(),
+    }
 
 
 def build_sheet_payload(order: Order) -> dict:
-    """Payload for Google Apps Script — matches Orders Lamsa Store columns.
+    """Payload for the Apps Script webhook.
 
-    Columns: date, order, country, name, phone, product, URL, sku, quantity,
-    totalprice, currency, status (status left empty for the confirmation team).
-    Multi-item fields use slash separators: product1/product2, sku1/sku2, qty1/qty2.
-    Phone is canonical 2126XXXXXXXX / 2127XXXXXXXX (no +).
-    URL is the first page (with UTM/ad-click params) the customer landed on —
-    used to identify which ad platform/campaign the order came from.
+    `order` keeps the 9 SpaceSeller fields. `row` is the same values as a list,
+    in column order, so the sheet append cannot drift.
     """
-    line_items = order.items_as_dicts()
-    product, sku, quantity = _sheet_line_groups(line_items)
-    phone = (order.phone or "").lstrip("+").replace(" ", "")
+    row = build_sheet_row(order)
     return {
         "secret": settings.SHEET_SHARED_SECRET,
-        "order": {
-            "date": format_sheet_date(order.created_at),
-            "order": order.order_number,
-            "country": SHEET_COUNTRY,
-            "name": order.customer_name.strip(),
-            "phone": phone,
-            "product": product,
-            "url": order.first_landing_url or order.landing_url or "",
-            "sku": sku,
-            "quantity": quantity,
-            "totalprice": float(order.total),
-            "currency": order.currency or "MAD",
-            "status": "",
-        },
+        "order": row,
+        "row": [row[column] for column in SHEET_COLUMNS],
+        "columns": list(SHEET_COLUMNS),
     }
+
+
+def sheet_webhook_url() -> str | None:
+    return settings.GOOGLE_SHEETS_WEBHOOK_URL or settings.GOOGLE_SHEET_WEBHOOK_URL
 
 
 @retry(stop=stop_after_attempt(3), wait=wait_exponential(min=1, max=8), reraise=True)
@@ -104,15 +125,15 @@ def _post(url: str, payload: dict) -> httpx.Response:
 
 def forward_order(order: Order) -> bool:
     """Send order to the Google Apps Script webhook. Returns True on success."""
-    if not settings.GOOGLE_SHEET_WEBHOOK_URL:
-        log.warning("GOOGLE_SHEET_WEBHOOK_URL not set; skipping sheet sync")
+    url = sheet_webhook_url()
+    if not url:
+        log.warning("GOOGLE_SHEETS_WEBHOOK_URL not set; skipping sheet sync")
         return False
     try:
         payload = build_sheet_payload(order)
-        # Secret is optional — if unset, Apps Script must also leave SHARED_SECRET empty.
         if not settings.SHEET_SHARED_SECRET:
             log.warning("SHEET_SHARED_SECRET not set; posting without secret")
-        _post(settings.GOOGLE_SHEET_WEBHOOK_URL, payload)
+        _post(url, payload)
         log.info("sheet sync ok for %s", order.order_number)
         return True
     except Exception as exc:  # noqa: BLE001
@@ -122,7 +143,7 @@ def forward_order(order: Order) -> bool:
 
 def ping_sheet_webhook() -> dict:
     """Best-effort GET against the Apps Script /exec URL (calls doGet)."""
-    url = settings.GOOGLE_SHEET_WEBHOOK_URL
+    url = sheet_webhook_url()
     if not url:
         return {"status": "missing_url"}
     try:

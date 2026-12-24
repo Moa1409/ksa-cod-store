@@ -27,4 +27,5 @@ export const env = {
   metaPixelId: cleanMetaPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ""),
   tiktokPixelId: cleanTikTokPixelId(process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID ?? ""),
   snapPixelId: cleanSnapPixelId(process.env.NEXT_PUBLIC_SNAP_PIXEL_ID ?? ""),
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D+/g, ""),
 };

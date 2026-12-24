@@ -6,6 +6,8 @@ import time
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from slowapi import Limiter
 from slowapi.util import get_remote_address
+from datetime import datetime, timedelta, timezone
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
@@ -190,6 +192,11 @@ def _create_order(
     if not city:
         raise HTTPException(status_code=422, detail="Merci de choisir votre ville.")
 
+    address = (payload.address or "").strip() or None
+    if not address:
+        raise HTTPException(status_code=422, detail="Merci d'indiquer l'adresse de livraison.")
+    delivery_note = (payload.delivery_note or "").strip() or None
+
     # 2) validate slugs
     for it in payload.items:
         if not catalog.is_valid_slug(it.slug):
@@ -204,6 +211,18 @@ def _create_order(
                 total=float(existing.total),
                 currency=existing.currency,
             )
+
+    recent_cutoff = datetime.now(timezone.utc) - timedelta(minutes=5)
+    recent = db.scalar(
+        select(Order)
+        .where(Order.phone == phone, Order.created_at >= recent_cutoff)
+        .order_by(Order.created_at.desc())
+    )
+    if recent:
+        raise HTTPException(
+            status_code=409,
+            detail="Une commande vient d'être enregistrée avec ce numéro. Merci de patienter quelques minutes.",
+        )
 
     # 4) re-price server-side (ignore any client totals)
     lines = [catalog.CartLine(slug=it.slug, qty=it.qty) for it in payload.items]
@@ -224,26 +243,6 @@ def _create_order(
     upsell_slug = None
     upsell_price = None
     total = bundle_subtotal
-    if payload.upsell is not None:
-        # 199 upsell: only when cart has exactly 2 devices (3rd device offer)
-        if (
-            num_items == 2
-            and payload.upsell.slug not in {i["slug"] for i in items}
-            and catalog.is_valid_slug(payload.upsell.slug)
-        ):
-            upsell_taken = True
-            upsell_slug = payload.upsell.slug
-            upsell_price = float(catalog.UPSELL_PRICE)
-            total = bundle_subtotal + upsell_price
-            items.append(
-                {
-                    "slug": upsell_slug,
-                    "name": catalog.product_name(upsell_slug),
-                    "qty": 1,
-                    "unit_price": upsell_price,
-                    "upsell": True,
-                }
-            )
 
     attr = payload.attribution
     # 5) persist with unique order_number (retry on collision)
@@ -256,6 +255,8 @@ def _create_order(
             phone=phone,
             phone_e164=phone_e164,
             city=city,
+            address=address,
+            delivery_note=delivery_note,
             items=items,
             num_items=num_items + (1 if upsell_taken else 0),
             bundle_subtotal=bundle_subtotal,
@@ -327,6 +328,79 @@ def _create_order(
     return OrderOut(
         order_number=order.order_number, total=float(order.total), currency=order.currency
     )
+
+
+def _public_first_name(full: str) -> str:
+    token = (full or "").strip().split(" ")[0]
+    cleaned = "".join(ch for ch in token if ch.isalpha() or ch in {"'", "-"})
+    if len(cleaned) < 2:
+        return ""
+    return cleaned[:1].upper() + cleaned[1:].lower()
+
+
+def _public_product_name(order: Order) -> str:
+    items = order.items_as_dicts()
+    if not items:
+        return "Lamsa Glow"
+    name = str(items[0].get("name") or "").strip()
+    if len(items) > 1:
+        return f"{name} et {len(items) - 1} autre{'s' if len(items) > 2 else ''}" if name else "Routine Lamsa Glow"
+    return name or "Lamsa Glow"
+
+
+@router.get("/public/recent-orders")
+@limiter.limit("30/minute")
+def recent_public_orders(request: Request, db: Session = Depends(get_db)) -> dict:
+    """Anonymized recent orders for the storefront. No phone, address, or full name."""
+    from app.core.config import settings
+
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(days=14)
+    week_since = now - timedelta(days=7)
+    test_phones = settings.test_order_phones_normalized
+    hidden = {"cancelled", "returned"}
+
+    rows = db.scalars(
+        select(Order)
+        .where(Order.created_at >= since)
+        .options(selectinload(Order.order_items))
+        .order_by(Order.created_at.desc())
+        .limit(40)
+    ).all()
+
+    week_rows = db.scalars(select(Order).where(Order.created_at >= week_since)).all()
+    week_count = 0
+    for order in week_rows:
+        if order.status in hidden or order.phone in test_phones:
+            continue
+        if _public_first_name(order.customer_name) and len((order.city or "").strip()) >= 2:
+            week_count += 1
+
+    items: list[dict] = []
+    for order in rows:
+        if order.status in hidden:
+            continue
+        if order.phone in test_phones:
+            continue
+        first = _public_first_name(order.customer_name)
+        city = (order.city or "").strip()
+        if not first or len(city) < 2:
+            continue
+        created = order.created_at
+        if created.tzinfo is None:
+            created = created.replace(tzinfo=timezone.utc)
+        items.append(
+            {
+                "first_name": first,
+                "city": city,
+                "product": _public_product_name(order),
+                "created_at": created.isoformat(),
+            }
+        )
+        if len(items) >= 8:
+            break
+
+    return {"items": items, "week_count": week_count}
 
 
 @router.get("/orders/{order_number}", dependencies=[Depends(require_admin)])
