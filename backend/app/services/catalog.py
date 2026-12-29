@@ -45,7 +45,7 @@ CURRENCY = "MAD"
 CATALOG: dict[str, dict] = {
     "masque-cheveux": {
         "slug": "masque-cheveux",
-        "name": "Masque Capillaire Réparateur",
+        "name": "Masque Capillaire Hydratant",
         "sku": "masque-cheveux",
     },
     "niacinamide": {
@@ -55,7 +55,7 @@ CATALOG: dict[str, dict] = {
     },
     "eclat-zone-intime": {
         "slug": "eclat-zone-intime",
-        "name": "Crème Éclat Zones Délicates",
+        "name": "Crème Intime",
         "sku": "eclat-zone-intime",
     },
     "collagen-marin": {

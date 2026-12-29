@@ -2,6 +2,7 @@
 
 import { Clock, Lightbulb, Sparkles } from "lucide-react";
 import { CrossSell } from "@/components/CrossSell";
+import { Media } from "@/components/Media";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useLocale } from "@/context/LocaleContext";
 import type { HowTo, Product } from "@/lib/products";
@@ -31,6 +32,18 @@ export function HowToUse({
             {h.ready}
           </span>
         </div>
+
+        {product.howtoImage ? (
+          <div className="mx-auto mb-8 max-w-md overflow-hidden rounded-3xl">
+            <Media
+              label={`${product.name} — ${howto.title}`}
+              src={product.howtoImage}
+              aspect="portrait"
+              fit="cover"
+              sizes="(max-width: 768px) 100vw, 448px"
+            />
+          </div>
+        ) : null}
 
         <ol className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
           {howto.steps.map((step, i) => (
@@ -68,6 +81,7 @@ export function HowToUse({
             <CrossSell
               slugs={product.crossSell}
               variant="compact"
+              currentSlug={product.slug}
               title={`${h.addWith} ${product.name} — ${h.offer}`}
             />
           </div>

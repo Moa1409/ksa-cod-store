@@ -10,6 +10,7 @@ import { HowToUse } from "@/components/HowToUse";
 import { Media } from "@/components/Media";
 import { PainPoints } from "@/components/PainPoints";
 import { ProductBuyBox } from "@/components/ProductBuyBox";
+import { ProductGallery } from "@/components/ProductGallery";
 import { RecentPurchases } from "@/components/RecentPurchases";
 import { ResultsTimeline } from "@/components/ResultsTimeline";
 import { ReviewCard } from "@/components/ReviewCard";
@@ -78,14 +79,24 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <section className="bg-[#F6F0E6] pb-28 pt-8 md:pb-16">
         <div className="container-lg grid gap-10 md:grid-cols-2">
           <div className="md:sticky md:top-24 md:self-start">
-            <Media
-              label={product.placeholderLabel || product.name}
-              src={product.image}
-              aspect="portrait"
-              fit="cover"
-              priority
-              sizes="(max-width: 768px) 100vw, 480px"
-            />
+            {product.galleryShots?.length ? (
+              <ProductGallery
+                name={product.name}
+                shots={product.galleryShots.map((shot, index) => ({
+                  ...shot,
+                  label: product.gallery[index] || shot.label,
+                }))}
+              />
+            ) : (
+              <Media
+                label={product.placeholderLabel || product.name}
+                src={product.image}
+                aspect="portrait"
+                fit="cover"
+                priority
+                sizes="(max-width: 768px) 100vw, 480px"
+              />
+            )}
           </div>
           <ProductBuyBox product={product} />
         </div>
@@ -220,7 +231,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       <section className="section bg-white/50">
         <div className="container-lg">
           <SectionHeading title={copy.alsoTitle} subtitle={copy.alsoSubtitle} />
-          <CrossSell slugs={product.crossSell} />
+          <CrossSell slugs={product.crossSell} currentSlug={product.slug} />
         </div>
       </section>
     </>

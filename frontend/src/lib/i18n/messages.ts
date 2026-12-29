@@ -58,6 +58,7 @@ const fr = {
     eyebrow: "De la commande à la porte",
     title: "Un parcours simple, jusqu'à chez vous",
     subtitle: "Chaque étape est dite à l'avance, surtout si c'est votre première commande avec paiement à la livraison.",
+    imageAlt: "Commande Lamsa Glow préparée dans son coffret",
     steps: [
       { t: "Nous confirmons", d: "Un appel ou un message pour valider l'adresse et la commande. Aucun paiement avant." },
       { t: "Nous préparons et expédions", d: "Un emballage soigné. 24 à 72 heures dans les grandes villes, 3 à 5 jours ailleurs au Maroc." },
@@ -135,7 +136,7 @@ const fr = {
     items: {
       "duo-glow": { name: "Duo Glow Intérieur & Extérieur", composition: "1 soin au choix + Collagène Marin", savings: "Jusqu'à -99 DH" },
       "duo-soins": { name: "Duo Soins au Choix", composition: "2 soins au choix", savings: "Jusqu'à -109 DH" },
-      "cure-collagene": { name: "Cure Collagène 2 Mois", composition: "2 × Collagène Marin (60 gélules)", savings: "-99 DH" },
+      "cure-collagene": { name: "Cure Collagène 2 Mois", composition: "2 × Collagène Marin (250 g)", savings: "-99 DH" },
       "rituel-complet": { name: "Rituel Complet Lamsa Glow", composition: "3 produits au choix dans la gamme", savings: "Jusqu'à -228 DH" },
     },
   },
@@ -597,6 +598,7 @@ const en: typeof fr = {
     eyebrow: "From the order to the door",
     title: "A simple path, all the way home",
     subtitle: "Each step is said in advance, especially if this is your first order with cash on delivery.",
+    imageAlt: "A Lamsa Glow order packed in its box",
     steps: [
       { t: "We confirm", d: "A call or a message to check the address and the order. Nothing is paid before." },
       { t: "We prepare and ship", d: "Careful packaging. 24 to 72 hours in major cities, 3 to 5 days elsewhere in Morocco." },
@@ -674,7 +676,7 @@ const en: typeof fr = {
     items: {
       "duo-glow": { name: "Inner & Outer Glow Duo", composition: "1 care of your choice + Marine Collagen", savings: "Up to 99 DH off" },
       "duo-soins": { name: "Two Cares of Your Choice", composition: "2 cares of your choice", savings: "Up to 109 DH off" },
-      "cure-collagene": { name: "Two-Month Collagen Course", composition: "2 × Marine Collagen (60 capsules)", savings: "99 DH off" },
+      "cure-collagene": { name: "Two-Month Collagen Course", composition: "2 × Marine Collagen (250 g)", savings: "99 DH off" },
       "rituel-complet": { name: "Complete Lamsa Glow Ritual", composition: "3 products of your choice", savings: "Up to 228 DH off" },
     },
   },
@@ -1098,6 +1100,7 @@ const ar: typeof fr = {
     eyebrow: "من الطلب إلى الباب",
     title: "مسار بسيط، حتى بيتك",
     subtitle: "كل خطوة تُقال مسبقاً، خصوصاً إذا كان هذا أول طلب بالدفع عند الاستلام.",
+    imageAlt: "طلب لمسة توهج مجهّز في علبته",
     steps: [
       { t: "نؤكد", d: "اتصال أو رسالة للتحقق من العنوان والطلب. لا دفع قبل ذلك." },
       { t: "نجهّز ونشحن", d: "تغليف بعناية. من 24 إلى 72 ساعة في المدن الكبرى، ومن 3 إلى 5 أيام في باقي المغرب." },
@@ -1175,7 +1178,7 @@ const ar: typeof fr = {
     items: {
       "duo-glow": { name: "ثنائي التوهج من الداخل والخارج", composition: "عناية من اختيارك + الكولاجين البحري", savings: "حتى 99 درهماً أقل" },
       "duo-soins": { name: "عنايتان من اختيارك", composition: "عنايتان من اختيارك", savings: "حتى 109 دراهم أقل" },
-      "cure-collagene": { name: "دورة الكولاجين لشهرين", composition: "2 × كولاجين بحري (60 كبسولة)", savings: "99 درهماً أقل" },
+      "cure-collagene": { name: "دورة الكولاجين لشهرين", composition: "2 × كولاجين بحري (250 غ)", savings: "99 درهماً أقل" },
       "rituel-complet": { name: "روتين لمسة توهج الكامل", composition: "3 منتجات من اختيارك", savings: "حتى 228 درهماً أقل" },
     },
   },

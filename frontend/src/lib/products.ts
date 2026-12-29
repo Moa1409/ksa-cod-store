@@ -52,6 +52,8 @@ export type Product = {
   reviewsCount: number;
   scarcity: string;
   gallery: string[];
+  galleryShots?: { src: string; label: string }[];
+  howtoImage?: string;
   bullets: string[];
   valueProps: string[];
   problem: string;
@@ -78,7 +80,7 @@ const copy: Record<
   Omit<Product, "slug" | "sku" | "name" | "image" | "placeholderLabel" | "price" | "format">
 > = {
   "masque-cheveux": {
-    nameEn: "Repairing Hair Mask",
+    nameEn: "Hydrating Hair Mask",
     heading: "Les longueurs retrouvent leur souplesse dans un geste que l'on tient chez soi.",
     sub: "Un masque en pot, à poser puis à rincer. Il soigne l'apparence du cheveu, facilite le démêlage, et s'inscrit dans une routine calme.",
     need: "Longueurs sèches, toucher rêche, coiffage difficile",
@@ -93,6 +95,13 @@ const copy: Record<
     reviewsCount: 0,
     scarcity: "",
     gallery: ["Pot", "Texture", "Application", "Après le soin"],
+    galleryShots: [
+      { src: "/images/products/masque-cheveux.jpg", label: "Pot" },
+      { src: "/images/products/masque-cheveux-texture.jpg", label: "Texture" },
+      { src: "/images/products/masque-cheveux-application.jpg", label: "Application" },
+      { src: "/images/products/masque-cheveux-apres.jpg", label: "Après le soin" },
+    ],
+    howtoImage: "/images/products/masque-cheveux-application.jpg",
     bullets: [
       "Nourrit l'apparence des longueurs et facilite le démêlage",
       "Pose d'environ 10 minutes, puis rinçage",
@@ -146,13 +155,15 @@ const copy: Record<
       {
         title: "Un toucher plus souple",
         body: "Le masque se pose sur les longueurs pour soigner leur apparence. Après le rinçage, le cheveu se démêle plus volontiers, et le coiffage devient plus simple.",
-        imageLabel: "Masque Capillaire Réparateur",
+        imageLabel: "Masque Capillaire Hydratant",
+        image: "/images/products/masque-cheveux-apres.jpg",
         imageAspect: "portrait",
       },
       {
         title: "Un choix que l'on peut tenir",
         body: "Un pot, dix minutes, un rinçage. Dès la réception, le geste est connu. Cette clarté rassure davantage qu'une promesse trop grande.",
-        imageLabel: "Masque Capillaire Réparateur",
+        imageLabel: "Masque Capillaire Hydratant",
+        image: "/images/products/masque-cheveux-rituel.jpg",
         imageAspect: "portrait",
       },
     ],
@@ -196,7 +207,7 @@ const copy: Record<
     ],
     reviews: [],
     crossSell: ["niacinamide", "collagen-marin"],
-    metaTitle: "Masque Capillaire Réparateur | Lamsa Glow",
+    metaTitle: "Masque Capillaire Hydratant | Lamsa Glow",
     metaDescription:
       "Masque capillaire pour des longueurs plus souples. 249 DH, livraison offerte, paiement à la livraison.",
   },
@@ -216,6 +227,13 @@ const copy: Record<
     reviewsCount: 0,
     scarcity: "",
     gallery: ["Flacon 50 ml", "Texture", "Application", "Routine"],
+    galleryShots: [
+      { src: "/images/products/niacinamide.jpg", label: "Flacon 50 ml" },
+      { src: "/images/products/niacinamide-texture.jpg", label: "Texture" },
+      { src: "/images/products/niacinamide-application.jpg", label: "Application" },
+      { src: "/images/products/niacinamide-routine.jpg", label: "Routine" },
+    ],
+    howtoImage: "/images/products/niacinamide-application.jpg",
     bullets: [
       "Niacinamide, actif cosmétique pour l'apparence du teint",
       "Flacon généreux de 50 ml, pensé pour durer",
@@ -270,12 +288,14 @@ const copy: Record<
         title: "La niacinamide, dite clairement",
         body: "La niacinamide est un actif cosmétique utilisé pour l'apparence du teint. Elle est nommée, son rôle est expliqué, et le résultat est laissé à la régularité.",
         imageLabel: "Sérum Éclat Niacinamide",
+        image: "/images/products/niacinamide-application.jpg",
         imageAspect: "portrait",
       },
       {
         title: "Le format 50 ml porte la routine",
         body: "Un flacon généreux évite d'interrompre le geste trop tôt. L'habitude peut s'installer, matin ou soir, et le soin se juge dans la durée.",
         imageLabel: "Sérum Éclat Niacinamide",
+        image: "/images/products/niacinamide-format.jpg",
         imageAspect: "portrait",
       },
     ],
@@ -325,7 +345,7 @@ const copy: Record<
       "Sérum niacinamide 50 ml pour l'apparence du teint. 239 DH, livraison offerte, paiement à la livraison au Maroc.",
   },
   "eclat-zone-intime": {
-    nameEn: "Delicate Areas Radiance Cream",
+    nameEn: "Intimate Cream",
     heading: "Les zones de frottement méritent un soin nommé avec précision, et posé avec discrétion.",
     sub: "Soin unifiant et apaisant pour zones sensibles et de frottement : aisselles, coudes, genoux, maillot.",
     need: "Aisselles, coudes, genoux, maillot",
@@ -339,7 +359,14 @@ const copy: Record<
     rating: 0,
     reviewsCount: 0,
     scarcity: "",
-    gallery: ["Tube", "Texture", "Zones de soin", "Routine"],
+    gallery: ["Pot", "Texture", "Application", "Routine"],
+    galleryShots: [
+      { src: "/images/products/creme-intime.jpg", label: "Pot" },
+      { src: "/images/products/creme-intime-texture.jpg", label: "Texture" },
+      { src: "/images/products/creme-intime-application.jpg", label: "Application" },
+      { src: "/images/products/creme-intime-routine.jpg", label: "Routine" },
+    ],
+    howtoImage: "/images/products/creme-intime-zones.jpg",
     bullets: [
       "Soin unifiant et apaisant pour zones sensibles et de frottement",
       "Aisselles, coudes, genoux, maillot",
@@ -355,7 +382,7 @@ const copy: Record<
       "Je veux un texte clair, sans promesse médicale",
     ],
     stats: [
-      { value: "Tube", label: "format crème" },
+      { value: "Pot 50g", label: "format crème" },
       { value: "4 zones", label: "aisselles, coudes, genoux, maillot" },
       { value: "Local", label: "application ciblée" },
       { value: "239 DH", label: "livraison offerte" },
@@ -392,14 +419,16 @@ const copy: Record<
     benefits: [
       {
         title: "Des zones nommées, sans détour",
-        body: "Aisselles, coudes, genoux, maillot. Un soin unifiant et apaisant pour zones sensibles et de frottement. Sa destination est connue avant d'ouvrir le tube.",
-        imageLabel: "Crème Éclat Zones Délicates",
+        body: "Aisselles, coudes, genoux, maillot. Un soin unifiant et apaisant pour zones sensibles et de frottement. Sa destination est connue avant d'ouvrir le pot.",
+        imageLabel: "Crème Intime",
+        image: "/images/products/creme-intime-zones.jpg",
         imageAspect: "portrait",
       },
       {
         title: "Un geste que l'on peut garder pour soi",
         body: "Une petite quantité, une application locale, une minute. La discrétion fait partie du confort.",
-        imageLabel: "Crème Éclat Zones Délicates",
+        imageLabel: "Crème Intime",
+        image: "/images/products/creme-intime-routine.jpg",
         imageAspect: "portrait",
       },
     ],
@@ -421,14 +450,14 @@ const copy: Record<
       },
     ],
     materials: [
-      { label: "Format", value: "Tube / crème" },
+      { label: "Format", value: "Pot 50g" },
       { label: "Zones", value: "Aisselles, coudes, genoux, maillot" },
       { label: "Composition", value: "Indiquée sur l'emballage" },
       { label: "Catégorie", value: "Soin cosmétique externe" },
     ],
     certificates: [],
     specs: [
-      { label: "Format", value: "Tube" },
+      { label: "Format", value: "Pot 50g" },
       { label: "Prix", value: "239 DH · livraison offerte" },
       { label: "Paiement", value: "À la livraison" },
     ],
@@ -445,50 +474,57 @@ const copy: Record<
     ],
     reviews: [],
     crossSell: ["niacinamide", "collagen-marin"],
-    metaTitle: "Crème Éclat Zones Délicates | Lamsa Glow",
+    metaTitle: "Crème Intime | Lamsa Glow",
     metaDescription:
       "Soin unifiant et apaisant pour zones sensibles et de frottement : aisselles, coudes, genoux, maillot. 239 DH, livraison offerte.",
   },
   "collagen-marin": {
     nameEn: "Marine Collagen — Inner Beauty",
-    heading: "La beauté intérieure se choisit avec la même clarté : une cure lisible, et une mention juste.",
-    sub: "Complément alimentaire à base de collagène marin, en boîte de 30 gélules. Un geste intérieur, dans le cadre d'une alimentation variée et équilibrée.",
-    need: "Routine intérieure, cure d'un mois",
+    heading: "La beauté intérieure se choisit avec la même clarté : un pot lisible, et une mention juste.",
+    sub: "Complément alimentaire en poudre, à base de collagène marin hydrolysé, en pot de 250 g. Un geste intérieur, dans le cadre d'une alimentation variée et équilibrée.",
+    need: "Routine intérieure, pot de 250 g",
     forWhom:
       "Pour vous, si vous voulez compléter les soins extérieurs par un geste simple, et si vous préférez lire la mention légale avant de commander.",
     destined:
       "Complément alimentaire à base de collagène marin. Il s'inscrit dans une alimentation variée et équilibrée. Ce n'est pas un médicament, et il ne remplace pas un avis médical.",
     ingredientsNote:
-      "La composition est à base de collagène marin. La boîte contient 30 gélules. Respectez la dose indiquée sur l'emballage. Tenir hors de portée des enfants.",
+      "Collagène marin hydrolysé, vitamine C (acide ascorbique), gomme arabique, arôme naturel selon la version, édulcorant naturel : stevia. Pot de 250 g. Dissoudre 1 cuillère de 5 g dans un verre d'eau ou de jus, une fois par jour. Ne pas dépasser la dose journalière recommandée. Tenir hors de portée des enfants.",
     emoji: "",
     rating: 0,
     reviewsCount: 0,
     scarcity: "",
-    gallery: ["Boîte", "30 gélules", "Cure", "Routine"],
+    gallery: ["Pot 250g", "Poudre", "Préparation", "Routine"],
+    galleryShots: [
+      { src: "/images/products/collagen-marin.jpg", label: "Pot 250g" },
+      { src: "/images/products/collagen-marin-texture.jpg", label: "Poudre" },
+      { src: "/images/products/collagen-marin-preparation.jpg", label: "Préparation" },
+      { src: "/images/products/collagen-marin-routine.jpg", label: "Routine" },
+    ],
+    howtoImage: "/images/products/collagen-marin-preparation.jpg",
     bullets: [
-      "Collagène marin, 30 gélules",
+      "Collagène marin hydrolysé, pot de 250 g",
       "Complément alimentaire, pas un médicament",
       "Ne se substitue pas à une alimentation variée et équilibrée",
       "199 DH · livraison offerte · paiement à la livraison",
     ],
-    valueProps: ["30 gélules", "Collagène marin", "Cure lisible", "Paiement à la livraison"],
+    valueProps: ["Pot 250 g", "Collagène marin", "Geste quotidien", "Paiement à la livraison"],
     problem:
-      "Les soins extérieurs ne disent pas tout d'une routine. Un geste intérieur peut s'y ajouter, à condition d'être clair : ce que c'est, combien de gélules, et ce que le produit n'est pas. Le collagène marin se présente ainsi.",
+      "Les soins extérieurs ne disent pas tout d'une routine. Un geste intérieur peut s'y ajouter, à condition d'être clair : ce que c'est, comment le préparer, et ce que le produit n'est pas. Le collagène marin se présente ainsi.",
     pains: [
       "Je veux un complément simple à comprendre",
       "Je veux lire la mention légale avant de commander",
-      "Je préfère une cure d'un mois, lisible",
+      "Je préfère un geste quotidien, lisible",
     ],
     stats: [
-      { value: "30", label: "gélules" },
-      { value: "Marin", label: "collagène" },
-      { value: "1 mois", label: "cure lisible" },
+      { value: "250 g", label: "pot" },
+      { value: "5 g", label: "cuillère" },
+      { value: "1×", label: "par jour" },
       { value: "199 DH", label: "livraison offerte" },
     ],
     results: [
       {
-        when: "Pendant la cure",
-        text: "Le geste est quotidien, selon l'emballage. Les résultats varient d'une personne à l'autre.",
+        when: "Pendant la prise",
+        text: "Le geste est quotidien : une cuillère de 5 g, dissoute dans un verre d'eau ou de jus. Les résultats varient d'une personne à l'autre.",
       },
       {
         when: "Avec l'alimentation",
@@ -497,17 +533,17 @@ const copy: Record<
     ],
     howto: {
       title: "Mode d'emploi",
-      subtitle: "Suivez l'indication de l'emballage.",
-      frequency: "Selon l'emballage",
+      subtitle: "Une cuillère, un verre, une fois par jour.",
+      frequency: "Une fois par jour",
       timeNeeded: "Quelques secondes",
       steps: [
         { title: "Lisez l'emballage", body: "Respectez la dose indiquée. N'augmentez pas la prise." },
-        { title: "Prenez les gélules", body: "Avec un verre d'eau, au moment choisi dans votre journée." },
-        { title: "Tenez la cure", body: "La boîte contient 30 gélules." },
-        { title: "Gardez une alimentation variée", body: "Le complément ne s'y substitue pas." },
+        { title: "Prélevez 5 g", body: "Une cuillère, comme indiqué sur l'emballage." },
+        { title: "Dissolvez", body: "Dans un verre d'eau ou de jus." },
+        { title: "Une fois par jour", body: "Le complément ne se substitue pas à une alimentation variée." },
       ],
-      tip: "Tenir hors de portée des enfants. Demandez l'avis d'un professionnel en cas de grossesse, d'allaitement ou de traitement.",
-      ritualLine: "La cure de 2 mois réunit deux boîtes à 299 DH. Le Duo Glow associe le collagène à un soin au choix, à 349 DH.",
+      tip: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Demandez l'avis d'un médecin en cas de grossesse, d'allaitement ou de traitement.",
+      ritualLine: "La cure de 2 mois réunit deux pots à 299 DH. Le Duo Glow associe le collagène à un soin au choix, à 349 DH.",
     },
     expert: {
       name: "Lamsa Glow",
@@ -516,15 +552,17 @@ const copy: Record<
     },
     benefits: [
       {
-        title: "Une cure que l'on peut suivre",
-        body: "30 gélules, pour une routine intérieure d'un mois. Le format est lisible. La cure de 2 mois prolonge le geste à 299 DH.",
+        title: "Un geste que l'on peut suivre",
+        body: "Un pot de 250 g, une cuillère de 5 g, un verre d'eau ou de jus, une fois par jour. Le format est lisible. La cure de 2 mois prolonge le geste à 299 DH.",
         imageLabel: "Collagène Marin",
+        image: "/images/products/collagen-marin-preparation.jpg",
         imageAspect: "portrait",
       },
       {
         title: "La mention fait partie du soin",
         body: "Complément alimentaire à base de collagène marin. Ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
         imageLabel: "Collagène Marin",
+        image: "/images/products/collagen-marin-format.jpg",
         imageAspect: "portrait",
       },
     ],
@@ -535,9 +573,9 @@ const copy: Record<
         stat: "Complément",
       },
       {
-        title: "30 gélules",
-        body: "Une boîte pour une cure courte et lisible.",
-        stat: "30 gélules",
+        title: "Pot 250 g",
+        body: "Un pot de poudre, avec une cuillère de 5 g, pour un geste quotidien lisible.",
+        stat: "250 g",
       },
       {
         title: "Mention obligatoire",
@@ -546,30 +584,30 @@ const copy: Record<
       },
     ],
     materials: [
-      { label: "Composition", value: "Collagène marin" },
-      { label: "Format", value: "30 gélules" },
+      { label: "Composition", value: "Collagène marin hydrolysé" },
+      { label: "Format", value: "Pot 250 g" },
       { label: "Catégorie", value: "Complément alimentaire" },
     ],
     certificates: [],
     specs: [
-      { label: "Contenance", value: "30 gélules" },
+      { label: "Contenance", value: "250 g" },
       { label: "Prix", value: "199 DH · livraison offerte" },
       { label: "Paiement", value: "À la livraison" },
     ],
     faq: [
-      { q: "Comment le prendre ?", a: "Selon l'indication de l'emballage, sans augmenter la dose." },
+      { q: "Comment le prendre ?", a: "Dissoudre 1 cuillère de 5 g dans un verre d'eau ou de jus, une fois par jour, sans augmenter la dose." },
       {
         q: "Est-ce un médicament ?",
         a: "Non. C'est un complément alimentaire. Il ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
       },
-      { q: "Puis-je prendre une cure de 2 mois ?", a: "Oui. Deux boîtes, 60 gélules, 299 DH, livraison offerte." },
+      { q: "Puis-je prendre une cure de 2 mois ?", a: "Oui. Deux pots de 250 g, 299 DH, livraison offerte." },
       { q: "Comment payer ?", a: "Paiement à la livraison. La livraison est offerte." },
     ],
     reviews: [],
     crossSell: ["masque-cheveux", "niacinamide"],
     metaTitle: "Collagène Marin — Beauté Intérieure | Lamsa Glow",
     metaDescription:
-      "Complément alimentaire à base de collagène marin, 30 gélules, 199 DH. Livraison offerte. Ce produit n'est pas un médicament.",
+      "Complément alimentaire en poudre à base de collagène marin, pot de 250 g, 199 DH. Livraison offerte. Ce produit n'est pas un médicament.",
     legalNotice:
       "Complément alimentaire à base de collagène marin. Ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
   },
@@ -588,7 +626,7 @@ export const products: Product[] = catalogProducts.map((item) => {
     price: item.price,
     benefits: detail.benefits.map((benefit) => ({
       ...benefit,
-      image: productImage(item.slug),
+      image: benefit.image || productImage(item.slug),
     })),
   };
 });
