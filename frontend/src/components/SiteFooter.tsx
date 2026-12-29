@@ -48,11 +48,6 @@ export function SiteFooter() {
               <ShieldCheck className="h-4 w-4 text-brand-gold" /> {f.guarantee}
             </span>
           </div>
-          <div className="mt-4 flex gap-3 text-sm">
-            <a href="https://tiktok.com" className="hover:text-brand-gold">TikTok</a>
-            <a href="https://snapchat.com" className="hover:text-brand-gold">Snapchat</a>
-            <a href="https://instagram.com" className="hover:text-brand-gold">Instagram</a>
-          </div>
         </div>
 
         {/* Desktop columns */}

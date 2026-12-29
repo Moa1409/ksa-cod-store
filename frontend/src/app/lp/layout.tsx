@@ -8,11 +8,11 @@ export function generateMetadata(): Metadata {
     title: lp.metaTitle,
     description: lp.metaDescription,
     openGraph: {
-      title: `Lamsa Glow | ${lp.metaTitle}`,
+      title: `${lp.metaTitle} | Lamsa Glow`,
       description: lp.metaDescription,
     },
     twitter: {
-      title: `Lamsa Glow | ${lp.metaTitle}`,
+      title: `${lp.metaTitle} | Lamsa Glow`,
       description: lp.metaDescription,
     },
     alternates: { canonical: "/lp" },

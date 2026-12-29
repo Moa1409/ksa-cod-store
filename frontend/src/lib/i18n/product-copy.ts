@@ -97,7 +97,7 @@ export const productCopy = {
         { q: "Is it a treatment for hair loss?", a: "No. It is a cosmetic care for the look of the hair. It is not a medical treatment." },
         { q: "How do I pay?", a: "Cash on delivery. Delivery is free. An advisor confirms the order before it is sent." },
       ],
-      metaTitle: "Hydrating Hair Mask | Lamsa Glow",
+      metaTitle: "Hydrating Hair Mask",
       metaDescription: "Hair mask for softer lengths. 249 DH, free delivery, cash on delivery in Morocco.",
     },
     niacinamide: {
@@ -192,7 +192,7 @@ export const productCopy = {
         { q: "When do I apply it?", a: "Morning or evening, on clean skin, before moisturizer. In the morning, add sun protection." },
         { q: "How do I pay?", a: "Cash on delivery. Delivery is free." },
       ],
-      metaTitle: "Niacinamide Radiance Serum 50 ml | Lamsa Glow",
+      metaTitle: "Niacinamide Radiance Serum 50 ml",
       metaDescription: "Niacinamide serum, 50 ml, for the look of the complexion. 239 DH, free delivery, cash on delivery in Morocco.",
     },
     "eclat-zone-intime": {
@@ -285,7 +285,7 @@ export const productCopy = {
         { q: "Is it a medical treatment?", a: "No. It is a unifying and soothing cosmetic care. Results vary." },
         { q: "How do I pay?", a: "Cash on delivery. Delivery is free." },
       ],
-      metaTitle: "Intimate Cream | Lamsa Glow",
+      metaTitle: "Intimate Cream",
       metaDescription:
         "A unifying and soothing care for sensitive areas and areas of friction: underarms, elbows, knees, bikini line. 239 DH, free delivery.",
     },
@@ -380,7 +380,7 @@ export const productCopy = {
         { q: "Can I take a two-month course?", a: "Yes. Two 250 g jars, 299 DH, free delivery." },
         { q: "How do I pay?", a: "Cash on delivery. Delivery is free." },
       ],
-      metaTitle: "Marine Collagen — Inner Beauty | Lamsa Glow",
+      metaTitle: "Marine Collagen — Inner Beauty",
       metaDescription:
         "Powdered food supplement based on marine collagen, 250 g jar, 199 DH. Free delivery. This product is not a medicine.",
     },
@@ -461,7 +461,7 @@ export const productCopy = {
         { q: "هل هو علاج لتساقط الشعر؟", a: "لا. عناية تجميلية لمظهر الشعر. ليس علاجاً طبياً." },
         { q: "كيف أدفع؟", a: "الدفع عند الاستلام. التوصيل مجاني. مستشارة تؤكد الطلب قبل الإرسال." },
       ],
-      metaTitle: "قناع الشعر المرطّب | لمسة توهج",
+      metaTitle: "قناع الشعر المرطّب",
       metaDescription: "قناع شعر لأطراف أكثر ليونة. 249 درهماً، توصيل مجاني، دفع عند الاستلام في المغرب.",
     },
     niacinamide: {
@@ -540,7 +540,7 @@ export const productCopy = {
         { q: "متى أضعه؟", a: "صباحاً أو مساءً، على بشرة نظيفة، قبل الكريم. في الصباح أضيفي واقي الشمس." },
         { q: "كيف أدفع؟", a: "الدفع عند الاستلام. التوصيل مجاني." },
       ],
-      metaTitle: "سيروم النياسيناميد 50 مل | لمسة توهج",
+      metaTitle: "سيروم النياسيناميد 50 مل",
       metaDescription: "سيروم نياسيناميد 50 مل لمظهر البشرة. 239 درهماً، توصيل مجاني، دفع عند الاستلام في المغرب.",
     },
     "eclat-zone-intime": {
@@ -617,7 +617,7 @@ export const productCopy = {
         { q: "هل هو علاج طبي؟", a: "لا. عناية تجميلية موحِّدة ومهدِّئة. النتائج تختلف." },
         { q: "كيف أدفع؟", a: "الدفع عند الاستلام. التوصيل مجاني." },
       ],
-      metaTitle: "الكريم الحميم | لمسة توهج",
+      metaTitle: "الكريم الحميم",
       metaDescription: "عناية موحِّدة ومهدِّئة للمناطق الحساسة ومناطق الاحتكاك: الإبطان، المرفقان، الركبتان، منطقة المايوه. 239 درهماً، توصيل مجاني.",
     },
     "collagen-marin": {
@@ -695,7 +695,7 @@ export const productCopy = {
         { q: "هل يمكن دورة لشهرين؟", a: "نعم. علبتان من 250 غ، 299 درهماً، والتوصيل مجاني." },
         { q: "كيف أدفع؟", a: "الدفع عند الاستلام. التوصيل مجاني." },
       ],
-      metaTitle: "الكولاجين البحري — جمال من الداخل | لمسة توهج",
+      metaTitle: "الكولاجين البحري — جمال من الداخل",
       metaDescription: "مكمّل غذائي مسحوق أساسه الكولاجين البحري، علبة 250 غ، 199 درهماً. التوصيل مجاني. هذا المنتج ليس دواء.",
     },
   },

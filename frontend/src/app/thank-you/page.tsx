@@ -62,6 +62,7 @@ function ProductThumb({
 const RESULT_KEYS = {
   "masque-cheveux": "mask",
   niacinamide: "mist",
+  "eclat-zone-intime": "cream",
   "collagen-marin": "gummies",
 } as const;
 

@@ -34,7 +34,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: p.metaTitle,
     description: p.metaDescription,
     openGraph: {
-      title: p.metaTitle,
+      title: `${p.metaTitle} | Lamsa Glow`,
       description: p.metaDescription,
       images: p.image ? [{ url: p.image, width: 1200, height: 1500, alt: p.name }] : undefined,
     },

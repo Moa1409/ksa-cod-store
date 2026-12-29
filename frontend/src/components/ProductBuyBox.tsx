@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Banknote, Check, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { PackSelector } from "@/components/PackSelector";
 import { useCart } from "@/context/CartContext";
@@ -14,6 +14,8 @@ export function ProductBuyBox({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { locale, m } = useLocale();
   const unitPrice = productPrice(product.slug);
+  const addRef = useRef<HTMLButtonElement>(null);
+  const [showSticky, setShowSticky] = useState(false);
 
   useEffect(() => {
     track("ViewContent", {
@@ -21,6 +23,26 @@ export function ProductBuyBox({ product }: { product: Product }) {
       contents: [{ id: product.slug, quantity: 1, price: unitPrice, name: product.name }],
     });
   }, [product.slug, product.name, unitPrice]);
+
+  useEffect(() => {
+    const updateSticky = () => {
+      const target = addRef.current;
+      if (!target) return;
+      setShowSticky(target.getBoundingClientRect().bottom < 0);
+    };
+    updateSticky();
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    window.addEventListener("resize", updateSticky);
+    return () => {
+      window.removeEventListener("scroll", updateSticky);
+      window.removeEventListener("resize", updateSticky);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("has-sticky-buy", showSticky);
+    return () => document.body.classList.remove("has-sticky-buy");
+  }, [showSticky]);
 
   function add() {
     addItem(
@@ -57,7 +79,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
         </p>
       ) : null}
 
-      <button type="button" onClick={add} className="btn-primary mt-5 w-full text-lg">
+      <button ref={addRef} type="button" onClick={add} className="btn-primary mt-5 w-full text-lg">
         <ShoppingBag className="h-5 w-5" /> {m.buy.add}
       </button>
 
@@ -77,7 +99,11 @@ export function ProductBuyBox({ product }: { product: Product }) {
         <PackSelector currentSlug={product.slug} />
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E6D8C8] bg-[#F6F0E6] p-3 md:hidden">
+      <div
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-[#E6D8C8] bg-[#F6F0E6] p-3 transition-transform md:hidden ${
+          showSticky ? "translate-y-0" : "pointer-events-none translate-y-full"
+        }`}
+      >
         <div className="container-lg flex items-center gap-3">
           <div className="shrink-0">
             <div className="text-xs text-ui-muted">{m.buy.total}</div>

@@ -333,7 +333,7 @@ const fr = {
     finalNote: "ISO 22716 · GMPC · MSDS · COA · GMP · garantie 30 jours · livraison 24–72 h dans les grandes villes",
   },
   shop: {
-    title: "Boutique | Lamsa Glow",
+    title: "Boutique",
     description: "Masque capillaire, sérum niacinamide 50 ml, crème pour les zones délicates et collagène marin. Livraison offerte, paiement à la livraison.",
     kicker: "La collection",
     h1: "Choisissez le soin",
@@ -411,7 +411,7 @@ const fr = {
         body: [
           { h: "", p: "Nous livrons dans toutes les villes du Maroc." },
           { h: "Délai de livraison", p: "En général 24 à 72 heures dans les grandes villes, et 3 à 5 jours ouvrés ailleurs, après confirmation téléphonique." },
-          { h: "Frais de livraison", p: "Les détails de suivi vous sont communiqués après confirmation de la commande." },
+          { h: "Frais de livraison", p: "La livraison est offerte dans toutes les villes du Maroc." },
           { h: "Paiement à la livraison", p: "Vous payez le livreur à la réception — aucun paiement à l'avance." },
         ],
       },
@@ -496,6 +496,7 @@ const fr = {
     results: {
       mask: "Le masque est en route. Posez-le sur les longueurs, laissez-le agir, puis rincez.",
       mist: "Le sérum niacinamide est en route. Quelques gouttes, matin ou soir, avant la crème.",
+      cream: "La crème est en route. Une petite quantité, sur peau propre et sèche.",
       gummies: "Le collagène marin est en route. Suivez la dose de l'emballage. Ce n'est pas un médicament.",
     },
     proofEyebrow: "Le même parcours",
@@ -516,7 +517,7 @@ const fr = {
     laterDetail: "Les appels ont lieu de 9 h à 21 h (heure du Maroc).",
   },
   lp: {
-    metaTitle: "Lamsa Glow | Une commande simple, jusqu'à votre porte",
+    metaTitle: "Une commande simple, jusqu'à votre porte",
     metaDescription: "Paiement à la livraison, livraison dans les villes du Maroc, et une équipe qui confirme avant l'envoi.",
     badge: "Maison de soin au Maroc",
     title: "Une commande simple, jusqu'à votre porte",
@@ -558,7 +559,7 @@ const en: typeof fr = {
   },
   lang: { label: "Language" },
   brand: { tagline: "Care house" },
-  nav: { home: "Home", shop: "Shop", about: "About", products: "Our cares", contact: "Write to us", cart: "Bag", menu: "Menu" },
+  nav: { home: "Home", shop: "Shop", about: "About", products: "Our products", contact: "Write to us", cart: "Bag", menu: "Menu" },
   footer: {
     blurb: "Well-being and refinement for women in Morocco. Free delivery, payment on delivery.",
     certs: "Free delivery",
@@ -860,7 +861,7 @@ const en: typeof fr = {
     finalNote: "ISO 22716 · GMPC · MSDS · COA · GMP · 30-day guarantee · delivery in 24–72 h in major cities",
   },
   shop: {
-    title: "Shop | Lamsa Glow",
+    title: "Shop",
     description: "Hair mask, niacinamide serum 50 ml, delicate-areas cream, and marine collagen. Free delivery, cash on delivery.",
     kicker: "The collection",
     h1: "Choose the care",
@@ -1003,6 +1004,7 @@ const en: typeof fr = {
     results: {
       mask: "The mask is on its way. Apply it to the lengths, leave it on, then rinse.",
       mist: "The niacinamide serum is on its way. A few drops, morning or evening, before moisturizer.",
+      cream: "The cream is on its way. A small amount, on clean, dry skin.",
       gummies: "The marine collagen is on its way. Follow the dose on the packaging. It is not a medicine.",
     },
     proofEyebrow: "The same path",
@@ -1023,7 +1025,7 @@ const en: typeof fr = {
     laterDetail: "Calls are made from 9:00 to 21:00 (Morocco time).",
   },
   lp: {
-    metaTitle: "Lamsa Glow | A simple order, to your door",
+    metaTitle: "A simple order, to your door",
     metaDescription: "Cash on delivery, delivery in Moroccan cities, and a team that confirms before shipping.",
     badge: "A care house in Morocco",
     title: "A simple order, all the way to your door",
@@ -1362,7 +1364,7 @@ const ar: typeof fr = {
     finalNote: "ISO 22716 · GMPC · MSDS · COA · GMP · ضمان 30 يوماً · توصيل 24–72 ساعة في المدن الكبرى",
   },
   shop: {
-    title: "المتجر | لمسة توهج",
+    title: "المتجر",
     description: "قناع شعر، سيروم نياسيناميد 50 مل، كريم للمناطق الحساسة، وكولاجين بحري. التوصيل مجاني، والدفع عند الاستلام.",
     kicker: "المجموعة",
     h1: "اختاري العناية",
@@ -1505,6 +1507,7 @@ const ar: typeof fr = {
     results: {
       mask: "القناع في الطريق. ضعيه على الأطراف، اتركيه، ثم اشطفي.",
       mist: "سيروم النياسيناميد في الطريق. بضع قطرات، صباحاً أو مساءً، قبل الكريم.",
+      cream: "الكريم في الطريق. كمية صغيرة، على بشرة نظيفة وجافة.",
       gummies: "الكولاجين البحري في الطريق. التزمي بجرعة العبوة. إنه ليس دواء.",
     },
     proofEyebrow: "المسار نفسه",
@@ -1525,7 +1528,7 @@ const ar: typeof fr = {
     laterDetail: "الاتصالات من 9 صباحاً إلى 9 مساءً (توقيت المغرب).",
   },
   lp: {
-    metaTitle: "لمسة توهج | طلب بسيط، حتى بابك",
+    metaTitle: "طلب بسيط، حتى بابك",
     metaDescription: "دفع عند الاستلام، وتوصيل في مدن المغرب، وفريق يؤكد قبل الشحن.",
     badge: "دار عناية في المغرب",
     title: "طلب بسيط، حتى بابك",

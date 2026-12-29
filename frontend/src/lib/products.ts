@@ -207,7 +207,7 @@ const copy: Record<
     ],
     reviews: [],
     crossSell: ["niacinamide", "collagen-marin"],
-    metaTitle: "Masque Capillaire Hydratant | Lamsa Glow",
+    metaTitle: "Masque Capillaire Hydratant",
     metaDescription:
       "Masque capillaire pour des longueurs plus souples. 249 DH, livraison offerte, paiement à la livraison.",
   },
@@ -340,7 +340,7 @@ const copy: Record<
     ],
     reviews: [],
     crossSell: ["eclat-zone-intime", "collagen-marin"],
-    metaTitle: "Sérum Éclat Niacinamide 50 ml | Lamsa Glow",
+    metaTitle: "Sérum Éclat Niacinamide 50 ml",
     metaDescription:
       "Sérum niacinamide 50 ml pour l'apparence du teint. 239 DH, livraison offerte, paiement à la livraison au Maroc.",
   },
@@ -474,7 +474,7 @@ const copy: Record<
     ],
     reviews: [],
     crossSell: ["niacinamide", "collagen-marin"],
-    metaTitle: "Crème Intime | Lamsa Glow",
+    metaTitle: "Crème Intime",
     metaDescription:
       "Soin unifiant et apaisant pour zones sensibles et de frottement : aisselles, coudes, genoux, maillot. 239 DH, livraison offerte.",
   },
@@ -605,7 +605,7 @@ const copy: Record<
     ],
     reviews: [],
     crossSell: ["masque-cheveux", "niacinamide"],
-    metaTitle: "Collagène Marin — Beauté Intérieure | Lamsa Glow",
+    metaTitle: "Collagène Marin — Beauté Intérieure",
     metaDescription:
       "Complément alimentaire en poudre à base de collagène marin, pot de 250 g, 199 DH. Livraison offerte. Ce produit n'est pas un médicament.",
     legalNotice:

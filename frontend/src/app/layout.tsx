@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Amiri, Cormorant_Garamond, Noto_Sans_Arabic, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { HeadPixels } from "@/components/HeadPixels";
 import { Providers } from "@/components/Providers";
@@ -11,31 +11,34 @@ import { messages } from "@/lib/i18n/messages";
 import { htmlDir, htmlLang } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+const sourceSans = localFont({
+  src: "./fonts/SourceSans3.woff2",
+  weight: "400 600",
   variable: "--font-source",
   display: "swap",
   preload: true,
 });
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/CormorantGaramond.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/CormorantGaramond-Italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
   preload: true,
 });
-const arabic = Noto_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600"],
+const arabic = localFont({
+  src: "./fonts/NotoSansArabic.woff2",
+  weight: "400 600",
   variable: "--font-arabic",
   display: "swap",
   preload: false,
 });
-const amiri = Amiri({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
+const amiri = localFont({
+  src: [
+    { path: "./fonts/Amiri-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Amiri-Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-amiri",
   display: "swap",
   preload: false,
@@ -56,11 +59,10 @@ export function generateMetadata(): Metadata {
   authors: [{ name: "Lamsa Glow" }],
   keywords: [
     "Lamsa Glow",
-    "masque cheveux",
-    "parfum cheveux",
-    "gummies beauté",
-    "kératine",
-    "collagène",
+    "masque capillaire",
+    "sérum niacinamide",
+    "crème zones délicates",
+    "collagène marin",
     "paiement à la livraison",
     "Maroc",
   ],
@@ -78,13 +80,6 @@ export function generateMetadata(): Metadata {
         height: 630,
         alt: "Lamsa Glow — routine de la maison de soin",
         type: "image/jpeg",
-      },
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Lamsa Glow — routine de la maison de soin",
-        type: "image/png",
       },
     ],
   },
@@ -109,7 +104,6 @@ export function generateMetadata(): Metadata {
     other: [{ rel: "mask-icon", url: "/logo.png" }],
   },
   manifest: "/site.webmanifest",
-  alternates: { canonical: "/" },
 };
 }
 
