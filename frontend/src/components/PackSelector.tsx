@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { CARE_SKUS, COLLAGEN_SKU, packs, type PackId } from "@/data/products";
+import { Media } from "@/components/Media";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { getCatalog } from "@/lib/i18n/catalog";
+import { pairImage } from "@/lib/pair-images";
 import { formatMad } from "@/lib/utils";
 
 function defaultCare(current?: string): string {
@@ -56,28 +58,98 @@ export function PackSelector({ currentSlug }: { currentSlug?: string }) {
 
   const selected = packs.find((pack) => pack.id === packId) || packs[0];
 
+  function slugsFor(id: PackId): string[] {
+    if (id === "cure-collagene") return [COLLAGEN_SKU];
+    if (id === "duo-glow") return [careA, COLLAGEN_SKU];
+    if (id === "duo-soins") return careA === careB ? [careA] : [careA, careB];
+    return [...new Set(ritual)];
+  }
+
+  function visualFor(id: PackId) {
+    const slugs = slugsFor(id);
+    const names = slugs.map((slug) => bySlug[slug]?.name || slug);
+    if (id === "rituel-complet") {
+      return { src: "/images/ritual-collection.jpg", label: m.packs.items["rituel-complet"].name, pair: true, slugs };
+    }
+    if (slugs.length === 2) {
+      const pair = pairImage(slugs[0], slugs[1]);
+      if (pair) return { src: pair, label: names.join(" + "), pair: true, slugs };
+    }
+    if (slugs.length === 1) {
+      const product = bySlug[slugs[0]];
+      return { src: product?.image, label: product?.name || slugs[0], pair: false, slugs };
+    }
+    return { src: undefined, label: names.join(" + "), pair: false, slugs };
+  }
+
+  const preview = visualFor(packId);
+
   return (
     <div className="rounded-3xl border border-[#E6D8C8] bg-white p-5">
       <p className="text-xs uppercase tracking-[0.18em] text-brand-ink/50">{m.packs.eyebrow}</p>
       <h2 className="mt-1 font-display text-2xl font-medium text-brand-plum">{m.packs.title}</h2>
+
+      <div className="mt-4">
+        {preview.pair || preview.slugs.length === 1 ? (
+          <Media
+            label={preview.label}
+            src={preview.src}
+            aspect="portrait"
+            fit={preview.pair ? "contain" : "cover"}
+            sizes="(max-width: 768px) 100vw, 420px"
+            className="w-full rounded-[1.35rem]"
+          />
+        ) : (
+          <div className={`grid gap-2 ${preview.slugs.length > 2 ? "grid-cols-3" : "grid-cols-2"}`}>
+            {preview.slugs.map((slug) => {
+              const product = bySlug[slug];
+              return (
+                <Media
+                  key={slug}
+                  label={product?.name || slug}
+                  src={product?.image}
+                  aspect="portrait"
+                  fit="cover"
+                  sizes="(max-width: 768px) 50vw, 200px"
+                  className="rounded-2xl"
+                />
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       <div className="mt-4 grid gap-2">
-        {packs.map((pack) => (
-          <button
-            key={pack.id}
-            type="button"
-            onClick={() => setPackId(pack.id)}
-            className={`rounded-2xl border px-4 py-3 text-start ${
-              pack.id === packId ? "border-brand-primary bg-[#F6F0E6]" : "border-[#E6D8C8] bg-white"
-            }`}
-          >
-            <span className="flex items-baseline justify-between gap-3">
-              <span className="font-semibold text-brand-plum">{m.packs.items[pack.id].name}</span>
-              <span className="font-semibold text-brand-plum">{formatMad(pack.price, locale)}</span>
-            </span>
-            <span className="mt-1 block text-sm text-brand-ink/70">{m.packs.items[pack.id].composition}</span>
-            <span className="mt-1 block text-xs text-brand-ink/55">{m.packs.items[pack.id].savings}</span>
-          </button>
-        ))}
+        {packs.map((pack) => {
+          const visual = visualFor(pack.id);
+          return (
+            <button
+              key={pack.id}
+              type="button"
+              onClick={() => setPackId(pack.id)}
+              className={`flex items-center gap-3 rounded-2xl border px-3 py-3 text-start ${
+                pack.id === packId ? "border-brand-primary bg-[#F6F0E6]" : "border-[#E6D8C8] bg-white"
+              }`}
+            >
+              <Media
+                label={visual.label}
+                src={visual.src || bySlug[visual.slugs[0]]?.image}
+                aspect="portrait"
+                fit="cover"
+                sizes="72px"
+                className="h-[4.5rem] w-14 shrink-0 rounded-xl"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold text-brand-plum">{m.packs.items[pack.id].name}</span>
+                  <span className="shrink-0 font-semibold text-brand-plum">{formatMad(pack.price, locale)}</span>
+                </span>
+                <span className="mt-1 block text-sm text-brand-ink/70">{m.packs.items[pack.id].composition}</span>
+                <span className="mt-1 block text-xs text-brand-ink/55">{m.packs.items[pack.id].savings}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {packId === "duo-glow" ? (
