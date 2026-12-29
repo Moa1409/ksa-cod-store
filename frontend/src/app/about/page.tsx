@@ -42,10 +42,10 @@ export default function AboutPage() {
 
       <section className="section">
         <div className="container-lg space-y-14">
-          <Section imageLabel={m.visionAlt} imageSrc="/images/about-vision.jpg?v=2" aspect="wide" imageFit="cover" eyebrow={m.visionEyebrow} title={m.visionTitle}>
+          <Section imageLabel={m.visionAlt} imageSrc="/images/about-vision.jpg?v=3" aspect="wide" imageFit="cover" eyebrow={m.visionEyebrow} title={m.visionTitle}>
             <p className="text-lg">{m.vision}</p>
           </Section>
-          <Section imageLabel={m.standardsAlt} imageSrc="/images/about-standards.jpg?v=1" aspect="wide" imageFit="cover" eyebrow={m.standardsEyebrow} title={m.standardsTitle} reverse>
+          <Section imageLabel={m.standardsAlt} imageSrc="/images/about-standards.jpg?v=2" aspect="wide" imageFit="cover" eyebrow={m.standardsEyebrow} title={m.standardsTitle} reverse>
             <p className="text-lg">{m.standards}</p>
           </Section>
         </div>
