@@ -60,6 +60,7 @@ export type Metrics = {
     upsells: number;
     upsell_rate: number;
     by_status: Record<string, number>;
+    test_count?: number;
   };
   conversion: {
     session_to_order_pct: number;
@@ -81,6 +82,8 @@ export type AdminOrder = {
   created_at: string | null;
   customer_name: string;
   phone: string;
+  phone_local?: string;
+  is_test?: boolean;
   city?: string | null;
   items: { slug: string; name: string; qty: number; unit_price: number; upsell?: boolean }[];
   num_items: number;

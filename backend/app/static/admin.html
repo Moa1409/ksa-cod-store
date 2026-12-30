@@ -211,12 +211,22 @@
   }
   function money(n) { return num(n) + " DH"; }
   function pct(n) { return num(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%"; }
-  function iso(d) { return d.toISOString().slice(0, 10); }
+  function iso(d) { return d.toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" }); }
   function defaultRange(days) {
     const to = new Date();
     const from = new Date();
     from.setDate(to.getDate() - (days - 1));
     return { from: iso(from), to: iso(to) };
+  }
+  function localPhone(raw) {
+    var d = String(raw || "").replace(/\D+/g, "");
+    if (d.indexOf("212") === 0) d = d.slice(3);
+    if (d.charAt(0) === "0") d = d.slice(1);
+    if (d.length === 9) return "0" + d;
+    return raw || "";
+  }
+  function isTestPhone(raw) {
+    return localPhone(raw) === "0600000000";
   }
   function getToken() { return sessionStorage.getItem(TOKEN_KEY); }
   function setToken(t) { sessionStorage.setItem(TOKEN_KEY, t); }
@@ -236,8 +246,17 @@
 
   function mergeDaily(m) {
     const map = {};
+    var cursor = new Date(m.range.from + "T12:00:00Z");
+    var end = new Date(m.range.to + "T12:00:00Z");
+    while (cursor <= end) {
+      var day = cursor.toISOString().slice(0, 10);
+      map[day] = { day: day, orders: 0, revenue: 0, views: 0, clicks: 0 };
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
     (m.daily.orders || []).forEach(function (d) {
-      map[d.day] = { day: d.day, orders: d.count, revenue: d.revenue, views: 0, clicks: 0 };
+      if (!map[d.day]) map[d.day] = { day: d.day, orders: 0, revenue: 0, views: 0, clicks: 0 };
+      map[d.day].orders = d.count;
+      map[d.day].revenue = d.revenue;
     });
     (m.daily.page_views || []).forEach(function (d) {
       if (!map[d.day]) map[d.day] = { day: d.day, orders: 0, revenue: 0, views: 0, clicks: 0 };
@@ -308,8 +327,8 @@
         metric("Clics", num(m.traffic.clicks), "Clics CTA") +
         metric("Sessions uniques", num(m.traffic.unique_sessions), "") +
         metric("Bloqué / hors Maroc", num(m.traffic.blocked_or_non_ma_events || m.traffic.blocked_or_non_ksa_events), "Exclu") +
-        metric("Commandes", num(m.orders.count), "") +
-        metric("Chiffre d'affaires", money(m.orders.revenue), "") +
+        metric("Commandes", num(m.orders.count), m.orders.test_count ? (num(m.orders.test_count) + " test hors CA") : "") +
+        metric("Chiffre d'affaires", money(m.orders.revenue), "Hors tests") +
         metric("Panier moyen", money(m.orders.aov), "") +
         metric("Session → commande", pct(m.conversion.session_to_order_pct),
           "Clic→commande " + pct(m.conversion.click_to_order_pct)) +
@@ -383,11 +402,11 @@
         (data.orders.map(function (o) {
           return '<tr class="clickable" data-order="' + o.order_number + '">' +
             '<td><code>' + o.order_number + '</code></td>' +
-            '<td><strong>' + o.customer_name + '</strong><div class="muted"><code>' + o.phone + '</code></div></td>' +
+            '<td><strong>' + o.customer_name + (o.is_test || isTestPhone(o.phone) ? ' · Test' : '') + '</strong><div class="muted"><code>' + (o.phone_local || localPhone(o.phone)) + '</code></div></td>' +
             '<td>' + (o.city || "—") + '</td>' +
             '<td><strong class="num">' + money(o.total) + '</strong></td>' +
             '<td>' + (STATUS[o.status] || o.status) + '</td>' +
-            '<td class="muted">' + ((o.geo && o.geo.country) || "—") + ((o.geo && o.geo.vpn) ? " · VPN" : "") + '</td></tr>';
+            '<td class="muted">' + ((o.is_test || isTestPhone(o.phone)) ? "Test" : ((o.geo && o.geo.country) || (o.geo && o.geo.allowed ? "MA" : "—"))) + ((o.geo && o.geo.vpn) ? " · VPN" : "") + '</td></tr>';
         }).join("") || '<tr><td colspan="6" class="muted" style="text-align:center;padding:2rem">Aucune commande</td></tr>') +
       '</tbody></table>' +
       '<div class="flex-between" style="padding:.75rem">' +
@@ -411,7 +430,8 @@
       '<div class="flex-between"><div><div class="muted">Détail de la commande</div><strong><code>' + o.order_number +
       '</code></strong></div><button type="button" class="btn" id="close-modal">Fermer</button></div>' +
       '<p><span class="muted">Nom :</span> <strong>' + o.customer_name + '</strong></p>' +
-      '<p><span class="muted">Téléphone :</span> <code>' + o.phone + '</code></p>' +
+      '<p><span class="muted">Téléphone :</span> <code>' + (o.phone_local || localPhone(o.phone)) + '</code>' +
+      ((o.is_test || isTestPhone(o.phone)) ? ' · Test' : '') + '</p>' +
       '<p><span class="muted">Ville :</span> ' + (o.city || "—") + '</p>' +
       '<p><span class="muted">Total :</span> <strong class="num">' + money(o.total) + '</strong></p>' +
       '<p><span class="muted">Géo :</span> ' + ((o.geo && o.geo.country) || "—") +

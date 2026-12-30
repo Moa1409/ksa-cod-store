@@ -29,6 +29,7 @@ import {
   updateOrder,
 } from "@/lib/admin-api";
 import { formatMoney, formatNumber, formatPct } from "@/lib/admin-format";
+import { formatMaDisplay, isTestOrderPhone } from "@/lib/phone";
 
 const STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled", "returned"] as const;
 
@@ -41,8 +42,14 @@ const STATUS_LABEL: Record<string, string> = {
   returned: "Retournée",
 };
 
+const CLICK_LABELS: Record<string, string> = {
+  "إتمام الطلب": "Finaliser la commande",
+  "Add to bag": "Ajouter au panier",
+  "اعرفي المنتجات": "Voir la collection",
+};
+
 function isoDate(d: Date) {
-  return d.toISOString().slice(0, 10);
+  return d.toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" });
 }
 
 function defaultRange(days = 29) {
@@ -50,6 +57,33 @@ function defaultRange(days = 29) {
   const from = new Date();
   from.setDate(to.getDate() - days);
   return { from: isoDate(from), to: isoDate(to) };
+}
+
+function eachDay(from: string, to: string) {
+  const days: string[] = [];
+  const cursor = new Date(`${from}T12:00:00Z`);
+  const end = new Date(`${to}T12:00:00Z`);
+  while (cursor <= end) {
+    days.push(cursor.toISOString().slice(0, 10));
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+  return days;
+}
+
+function orderPhone(order: AdminOrder) {
+  return formatMaDisplay(order.phone_local || order.phone);
+}
+
+function isTestOrder(order: AdminOrder) {
+  return Boolean(order.is_test) || isTestOrderPhone(order.phone_local || order.phone);
+}
+
+function geoLabel(order: AdminOrder) {
+  if (isTestOrder(order)) return "Test";
+  if (order.geo?.country) return `${order.geo.country}${order.geo.vpn ? " · VPN" : ""}`;
+  if (order.geo?.reason === "geoip_unavailable_allow") return "MA · geo indisponible";
+  if (order.geo?.allowed) return "MA";
+  return "—";
 }
 
 function MetricCard({
@@ -81,8 +115,14 @@ function MetricCard({
 
 function mergeDaily(metrics: Metrics) {
   const map = new Map<string, { day: string; orders: number; revenue: number; views: number; clicks: number }>();
+  for (const day of eachDay(metrics.range.from, metrics.range.to)) {
+    map.set(day, { day, orders: 0, revenue: 0, views: 0, clicks: 0 });
+  }
   for (const d of metrics.daily.orders) {
-    map.set(d.day, { day: d.day, orders: d.count, revenue: d.revenue, views: 0, clicks: 0 });
+    const row = map.get(d.day) || { day: d.day, orders: 0, revenue: 0, views: 0, clicks: 0 };
+    row.orders = d.count;
+    row.revenue = d.revenue;
+    map.set(d.day, row);
   }
   for (const d of metrics.daily.page_views) {
     const row = map.get(d.day) || { day: d.day, orders: 0, revenue: 0, views: 0, clicks: 0 };
@@ -247,7 +287,7 @@ export default function AdminPage() {
             <p className="mt-2 text-sm text-ui-muted">
               Les statistiques comptent uniquement le trafic Maroc (MaxMind · hors VPN).
             </p>
-            <p className="mt-1 text-[10px] uppercase tracking-wider text-ui-muted/70">build admin-cod-v3</p>
+            <p className="mt-1 text-[10px] uppercase tracking-wider text-ui-muted/70">build admin-cod-v4</p>
           </div>
           <label className="mt-6 block text-sm font-bold text-brand-plum">
             Identifiant
@@ -375,13 +415,17 @@ export default function AdminPage() {
               <MetricCard
                 label="Commandes"
                 value={formatNumber(metrics.orders.count)}
-                hint={`Évolution vs 1re moitié : ${formatPct(growth.ordersPct)}`}
+                hint={
+                  metrics.orders.test_count
+                    ? `${formatNumber(metrics.orders.test_count)} test hors CA · évolution ${formatPct(growth.ordersPct)}`
+                    : `Évolution vs 1re moitié : ${formatPct(growth.ordersPct)}`
+                }
                 icon={ShoppingBag}
               />
               <MetricCard
                 label="Chiffre d'affaires"
                 value={formatMoney(metrics.orders.revenue)}
-                hint={`Évolution vs 1re moitié : ${formatPct(growth.revenuePct)}`}
+                hint={`Hors tests · évolution ${formatPct(growth.revenuePct)}`}
                 icon={TrendingUp}
               />
               <MetricCard label="Panier moyen" value={formatMoney(metrics.orders.aov)} icon={Package} />
@@ -418,7 +462,7 @@ export default function AdminPage() {
                 clicks={metrics.traffic.clicks}
                 orders={metrics.orders.count}
               />
-              <StatusDonut title="Commandes par statut" data={metrics.orders.by_status} />
+              <StatusDonut title="Commandes par statut" data={metrics.orders.by_status} labels={STATUS_LABEL} />
               <div className="rounded-2xl border border-brand-rose/40 bg-white p-5 shadow-card">
                 <h2 className="font-display text-lg font-bold text-brand-plum">Santé de l'upsell</h2>
                 <p className="mt-0.5 text-xs text-ui-muted">Taux d'ajout après le checkout</p>
@@ -452,7 +496,7 @@ export default function AdminPage() {
                 title="Libellés les plus cliqués"
                 subtitle="CTA / éléments d'interface"
                 items={metrics.top_clicks.map((c) => ({
-                  label: c.label || "(sans titre)",
+                  label: CLICK_LABELS[c.label || ""] || c.label || "(sans titre)",
                   value: c.count,
                 }))}
               />
@@ -552,21 +596,29 @@ export default function AdminPage() {
                       >
                         <td className="px-3 py-3 font-bold tabular-nums text-brand-primary">{o.order_number}</td>
                         <td className="px-3 py-3">
-                          <div className="font-semibold">{o.customer_name}</div>
-                          <div className="text-xs tabular-nums text-ui-muted">{o.phone}</div>
+                          <div className="font-semibold">
+                            {o.customer_name}
+                            {isTestOrder(o) ? (
+                              <span className="ms-2 rounded-full bg-brand-gold/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-plum">
+                                Test
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="text-xs tabular-nums text-ui-muted">{orderPhone(o)}</div>
                         </td>
                         <td className="px-3 py-3">{o.city || "—"}</td>
                         <td className="px-3 py-3 font-bold tabular-nums">{formatMoney(o.total)}</td>
                         <td className="px-3 py-3">{STATUS_LABEL[o.status] || o.status}</td>
-                        <td className="px-3 py-3 text-xs">
-                          {o.geo?.country || "—"}
-                          {o.geo?.vpn ? " · VPN" : ""}
-                        </td>
+                        <td className="px-3 py-3 text-xs">{geoLabel(o)}</td>
                         <td className="px-3 py-3">
-                          {o.sheet_synced ? (
-                            <CheckCircle2 className="h-4 w-4 text-brand-gold" />
+                          {isTestOrder(o) ? (
+                            <span className="text-xs font-bold text-brand-plum">Test</span>
+                          ) : o.sheet_synced ? (
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-gold">
+                              <CheckCircle2 className="h-4 w-4" /> Envoyée
+                            </span>
                           ) : (
-                            <span className="text-ui-muted">—</span>
+                            <span className="text-xs text-ui-muted">En attente</span>
                           )}
                         </td>
                       </tr>
@@ -639,7 +691,7 @@ export default function AdminPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-ui-muted">Téléphone</span>
-                <span className="tabular-nums">{selected.phone}</span>
+                <span className="tabular-nums">{orderPhone(selected)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-ui-muted">Ville</span>
@@ -656,8 +708,12 @@ export default function AdminPage() {
               <div className="flex justify-between gap-2">
                 <span className="text-ui-muted">Géo</span>
                 <span className="text-right text-xs">
-                  {selected.geo?.country || "—"} · autorisé={String(selected.geo?.allowed)} · vpn={String(selected.geo?.vpn)}
+                  {geoLabel(selected)} · autorisé={String(selected.geo?.allowed)} · vpn={String(selected.geo?.vpn)}
                 </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-ui-muted">Sheet</span>
+                <span>{isTestOrder(selected) ? "Test · non envoyée" : selected.sheet_synced ? "Envoyée" : "En attente"}</span>
               </div>
             </div>
 

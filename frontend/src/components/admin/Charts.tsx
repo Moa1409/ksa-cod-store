@@ -170,9 +170,11 @@ export function BarList({
 export function StatusDonut({
   title,
   data,
+  labels,
 }: {
   title: string;
   data: Record<string, number>;
+  labels?: Record<string, string>;
 }) {
   const entries = Object.entries(data);
   const total = entries.reduce((s, [, n]) => s + n, 0) || 1;
@@ -214,7 +216,7 @@ export function StatusDonut({
               <li key={s.key} className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-semibold capitalize text-brand-plum">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: s.color }} />
-                  {s.key}
+                  {labels?.[s.key] || s.key}
                 </span>
                 <span className="tabular-nums text-ui-muted">
                   {formatNumber(s.value)} · {((s.value / total) * 100).toFixed(0)}%
