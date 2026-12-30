@@ -5,6 +5,10 @@
  * Colonnes, dans cet ordre :
  * date_order, full_name, phone, address, sku, qte, price, note, delivery_note
  *
+ * date_order : YYYY-MM-DD HH:mm:ss, fuseau Africa/Casablanca
+ * phone      : 06XXXXXXXX / 07XXXXXXXX
+ * price      : montant COD en DH (MAD), sans symbole
+ *
  * SETUP
  * 1) Ouvrir la feuille Orders et copier l'ID depuis l'URL.
  * 2) Coller l'ID dans SPREADSHEET_ID.
@@ -40,21 +44,44 @@ function getSpreadsheet_() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
+function ensureHeaders_(sh) {
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  var lastCol = Math.max(sh.getLastColumn(), HEADERS.length);
+  if (lastCol > HEADERS.length) {
+    sh.getRange(1, HEADERS.length + 1, 1, lastCol - HEADERS.length).clearContent();
+  }
+  sh.setFrozenRows(1);
+}
+
 function getSheet_() {
   var ss = getSpreadsheet_();
-  var sh = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
-  if (!sh) throw new Error('No sheet tab found');
-  if (sh.getLastRow() === 0) {
-    sh.appendRow(HEADERS);
-    sh.setFrozenRows(1);
+  var sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.getSheets()[0];
+    if (sh && SHEET_NAME && sh.getName() !== SHEET_NAME) {
+      sh.setName(SHEET_NAME);
+    }
   }
+  if (!sh) throw new Error('No sheet tab found');
+  ensureHeaders_(sh);
+  sh.getRange('A:A').setNumberFormat('@');
+  sh.getRange('C:C').setNumberFormat('@');
   return sh;
 }
 
 function setupHeader() {
-  var sh = getSheet_();
-  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-  sh.setFrozenRows(1);
+  ensureHeaders_(getSheet_());
+}
+
+function localMaPhone_(raw) {
+  var d = String(raw || '').replace(/\D+/g, '');
+  if (d.indexOf('00212') === 0) d = d.substring(2);
+  if (d.indexOf('212') === 0) d = d.substring(3);
+  else if (d.indexOf('0') === 0) d = d.substring(1);
+  if (d.length === 9 && (d.charAt(0) === '6' || d.charAt(0) === '7')) {
+    return '0' + d;
+  }
+  return String(raw || '');
 }
 
 function doPost(e) {
@@ -83,7 +110,19 @@ function doPost(e) {
       ];
     }
 
-    getSheet_().appendRow(row);
+    row[2] = localMaPhone_(row[2]);
+    if (row[6] !== '' && row[6] != null) {
+      row[6] = Number(row[6]);
+    }
+    if (row[5] !== '' && row[5] != null) {
+      row[5] = Number(row[5]);
+    }
+
+    var sh = getSheet_();
+    sh.appendRow(row);
+    var last = sh.getLastRow();
+    sh.getRange(last, 1).setNumberFormat('@').setValue(String(row[0] || ''));
+    sh.getRange(last, 3).setNumberFormat('@').setValue(String(row[2] || ''));
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -98,7 +137,10 @@ function doGet() {
       service: 'lamsa-glow-spaceseller',
       sheet: sh.getName(),
       spreadsheet: getSpreadsheet_().getName(),
-      columns: HEADERS
+      columns: HEADERS,
+      currency: 'MAD',
+      country: 'MA',
+      timezone: 'Africa/Casablanca'
     });
   } catch (err) {
     return json_({ ok: false, error: String(err) });

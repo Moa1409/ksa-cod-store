@@ -10,7 +10,7 @@ import { cityLabel } from "@/lib/i18n/cities";
 import { getProduct } from "@/lib/products";
 import { allocatedLineTotals, productPrice, resolveOffer } from "@/lib/pricing";
 import { MA_CITIES } from "@/lib/cities";
-import { isLegitimateOrderPhone, isValidMaPhone, toLocalMaPhone } from "@/lib/phone";
+import { isLegitimateOrderPhone, isTestOrderPhone, isValidMaPhone, toLocalMaPhone } from "@/lib/phone";
 import { newEventId, saveLastOrder, submitOrder } from "@/lib/order";
 import { track } from "@/lib/tracking";
 import { formatMad } from "@/lib/utils";
@@ -97,12 +97,15 @@ export function CheckoutModal() {
     setSubmitting(true);
     setError(null);
     const eventId = newEventId();
-    track(
-      "InitiateCheckout",
-      { value: subtotal, num_items: count },
-      eventId,
-      { phone, firstName: name.trim().split(" ")[0] },
-    );
+    const testOrder = isTestOrderPhone(phone);
+    if (!testOrder) {
+      track(
+        "InitiateCheckout",
+        { value: subtotal, num_items: count },
+        eventId,
+        { phone, firstName: name.trim().split(" ")[0] },
+      );
+    }
 
     try {
       const res = await submitOrder({
@@ -115,21 +118,23 @@ export function CheckoutModal() {
         event_id: eventId,
       });
 
-      track(
-        "Purchase",
-        {
-          value: res.total,
-          num_items: count,
-          contents: items.map((item) => ({
-            id: item.slug,
-            quantity: item.qty,
-            price: productPrice(item.slug),
-            name: item.name,
-          })),
-        },
-        eventId,
-        { phone, firstName: name.trim().split(" ")[0] },
-      );
+      if (!testOrder) {
+        track(
+          "Purchase",
+          {
+            value: res.total,
+            num_items: count,
+            contents: items.map((item) => ({
+              id: item.slug,
+              quantity: item.qty,
+              price: productPrice(item.slug),
+              name: item.name,
+            })),
+          },
+          eventId,
+          { phone, firstName: name.trim().split(" ")[0] },
+        );
+      }
 
       markCooldown(phone, offer.sku);
       saveLastOrder({

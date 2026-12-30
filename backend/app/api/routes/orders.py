@@ -28,6 +28,7 @@ from app.services.phone import normalize_ma, to_e164
 from app.services.geoip import check_order_ip, geo_block_message, is_whitelisted_phone
 from app.services.phone_legitimacy import (
     is_legitimate_order_phone,
+    is_test_order_phone,
     phone_rejection_message,
 )
 from app.services.sheets import forward_order
@@ -54,6 +55,12 @@ def _process_side_effects(order_id) -> None:
             return
         synced = forward_order(order)
         order.sheet_synced = synced
+
+        if is_test_order_phone(order.phone or ""):
+            log.info("test order %s kept in store; sheet and CAPI skipped", order.order_number)
+            db.add(order)
+            db.commit()
+            return
 
         line_items = order.items_as_dicts()
         purchase_event_id = order.event_id or f"purchase_{order.order_number}"

@@ -56,6 +56,7 @@ function isSequential(digits: string): boolean {
 
 /** Reject obvious fake/placeholder numbers; real Moroccan mobiles pass. */
 export function isLegitimateOrderPhone(raw: string): boolean {
+  if (isTestOrderPhone(raw)) return true;
   const normalized = normalizeMaPhone(raw);
   if (!normalized) return false;
 

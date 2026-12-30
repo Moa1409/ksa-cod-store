@@ -3,7 +3,7 @@ import { isBackendNetworkError, postBackendJson } from "@/lib/backend-fetch";
 import { cartSubtotal, CURRENCY, type CartLine } from "@/lib/pricing";
 import { formatApiErrorDetail } from "@/lib/api-error";
 import { getServerApiUrl } from "@/lib/server-api";
-import { normalizeMaPhone } from "@/lib/phone";
+import { isTestOrderPhone, normalizeMaPhone, toLocalMaPhone } from "@/lib/phone";
 import { getProduct } from "@/lib/products";
 
 const API_URL = getServerApiUrl();
@@ -54,6 +54,10 @@ async function forwardSheetEmergency(order: {
   items: Item[];
   total: number;
 }): Promise<boolean> {
+  if (isTestOrderPhone(order.phone)) {
+    console.info("[/api/order] emergency sheet sync skipped for test phone");
+    return false;
+  }
   const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.GOOGLE_SHEET_WEBHOOK_URL;
   if (!url) return false;
   const secret = process.env.SHEET_SHARED_SECRET || "";
@@ -76,7 +80,7 @@ async function forwardSheetEmergency(order: {
     order: {
       date_order: date,
       full_name: order.customer_name,
-      phone: order.phone,
+      phone: toLocalMaPhone(order.phone) || order.phone,
       address: "",
       sku: getProduct(first?.slug || "")?.sku || first?.slug || "",
       qte: first?.qty || 1,

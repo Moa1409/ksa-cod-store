@@ -11,6 +11,7 @@ from app.core.config import settings
 from app.models.order import Order
 from app.services.catalog import resolve_offer, CartLine
 from app.services.phone import to_local_ma
+from app.services.phone_legitimacy import is_test_order_phone
 
 log = logging.getLogger(__name__)
 
@@ -125,6 +126,9 @@ def _post(url: str, payload: dict) -> httpx.Response:
 
 def forward_order(order: Order) -> bool:
     """Send order to the Google Apps Script webhook. Returns True on success."""
+    if is_test_order_phone(order.phone or ""):
+        log.info("sheet sync skipped for test order %s", order.order_number)
+        return False
     url = sheet_webhook_url()
     if not url:
         log.warning("GOOGLE_SHEETS_WEBHOOK_URL not set; skipping sheet sync")

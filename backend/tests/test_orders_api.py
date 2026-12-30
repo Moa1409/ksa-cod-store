@@ -54,7 +54,11 @@ def test_create_order_persists_order_items(client):
         "items": [{"slug": "masque-cheveux", "qty": 2}],
         "event_id": "pytest_order_1",
     }
-    with patch("app.services.geoip.check_order_ip"):
+    with (
+        patch("app.services.geoip.check_order_ip"),
+        patch("app.services.sheets._post") as post,
+        patch("app.api.routes.orders.dispatch") as dispatch,
+    ):
         res = test_client.post("/api/orders", json=payload)
 
     assert res.status_code == 201, res.text
@@ -65,3 +69,5 @@ def test_create_order_persists_order_items(client):
     rows = session.scalars(select(OrderItem).where(OrderItem.order_id == order.id)).all()
     assert len(rows) == 1
     assert rows[0].slug == "masque-cheveux"
+    post.assert_not_called()
+    dispatch.assert_not_called()
