@@ -58,14 +58,14 @@ def test_cure_collagene_sheet_mapping():
         address="Agdal",
         items=[{"slug": "collagen-marin", "name": "Collagène Marin", "qty": 2, "unit_price": 149.5}],
         num_items=2,
-        total=299.0,
+        total=449.0,
         currency="MAD",
         created_at=datetime(2026, 5, 1, 19, 0, tzinfo=timezone.utc),
     )
     row = build_sheet_payload(order)["order"]
-    assert row["sku"] == "collagen-marin"
-    assert row["qte"] == 2
-    assert row["price"] == 299.0
+    assert row["sku"] == "pack-lamsa-cure-collagen-x2"
+    assert row["qte"] == 1
+    assert row["price"] == 449.0
     assert row["phone"] == "0712345678"
 
 
@@ -73,7 +73,7 @@ def test_catalog_skus_are_set():
     assert product_sku("masque-cheveux") == "masque-cheveux"
     assert product_sku("niacinamide") == "niacinamide"
     assert product_sku("eclat-zone-intime") == "eclat-zone-intime"
-    assert product_sku("collagen-marin") == "collagen-marin"
+    assert product_sku("collagen-marin") == "collagen-prodre"
 
 
 def test_forward_order_skips_test_phone():

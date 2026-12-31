@@ -14,7 +14,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # EasyPanel "Deploy" can reuse a cached image. Bump CACHEBUST to force a real rebuild.
-ARG CACHEBUST=capi-payloads-2026-08-12
+ARG CACHEBUST=pricing-sku-2026-12-31
 RUN echo "cachebust=$CACHEBUST"
 
 COPY . .

@@ -308,7 +308,7 @@ export const productCopy = {
         "Hydrolyzed marine collagen, 250 g jar",
         "A food supplement, not a medicine",
         "It does not replace a varied and balanced diet",
-        "199 DH · free delivery · cash on delivery",
+        "299 DH · free delivery · cash on delivery",
       ],
       valueProps: ["250 g jar", "Marine collagen", "A daily gesture", "Cash on delivery"],
       problem:
@@ -322,7 +322,7 @@ export const productCopy = {
         { value: "250 g", label: "jar" },
         { value: "5 g", label: "scoop" },
         { value: "1×", label: "a day" },
-        { value: "199 DH", label: "free delivery" },
+        { value: "299 DH", label: "free delivery" },
       ],
       results: [
         { when: "During use", text: "The gesture is daily: one 5 g scoop, dissolved in a glass of water or juice. Results vary from person to person." },
@@ -340,7 +340,7 @@ export const productCopy = {
           { title: "Once a day", body: "The supplement does not replace a varied diet." },
         ],
         tip: "Keep out of the reach of children. Do not exceed the recommended daily dose. Ask a doctor if you are pregnant, breastfeeding, or on treatment.",
-        ritualLine: "The two-month course is two jars for 299 DH. The Glow Duo pairs the collagen with one care of your choice, for 349 DH.",
+        ritualLine: "The two-month course is two jars for 449 DH. The Glow Duo pairs the collagen with one care of your choice, for 399 DH.",
       },
       expert: {
         name: "Lamsa Glow",
@@ -350,7 +350,7 @@ export const productCopy = {
       benefits: [
         {
           title: "A gesture one can follow",
-          body: "A 250 g jar, a 5 g scoop, a glass of water or juice, once a day. The format is readable. The two-month course continues the gesture for 299 DH.",
+          body: "A 250 g jar, a 5 g scoop, a glass of water or juice, once a day. The format is readable. The two-month course continues the gesture for 449 DH.",
           imageLabel: "Marine Collagen",
         },
         {
@@ -371,18 +371,18 @@ export const productCopy = {
       ],
       specs: [
         { label: "Contents", value: "250 g" },
-        { label: "Price", value: "199 DH · free delivery" },
+        { label: "Price", value: "299 DH · free delivery" },
         { label: "Payment", value: "On delivery" },
       ],
       faq: [
         { q: "How do I take it?", a: "Dissolve 1 scoop of 5 g in a glass of water or juice, once a day, without increasing the dose." },
         { q: "Is it a medicine?", a: legalEn },
-        { q: "Can I take a two-month course?", a: "Yes. Two 250 g jars, 299 DH, free delivery." },
+        { q: "Can I take a two-month course?", a: "Yes. Two 250 g jars, 449 DH, free delivery." },
         { q: "How do I pay?", a: "Cash on delivery. Delivery is free." },
       ],
       metaTitle: "Marine Collagen — Inner Beauty",
       metaDescription:
-        "Powdered food supplement based on marine collagen, 250 g jar, 199 DH. Free delivery. This product is not a medicine.",
+        "Powdered food supplement based on marine collagen, 250 g jar, 299 DH. Free delivery. This product is not a medicine.",
     },
   },
   ar: {
@@ -636,7 +636,7 @@ export const productCopy = {
         "كولاجين بحري متحلل، علبة 250 غ",
         "مكمّل غذائي، وليس دواء",
         "لا يغني عن غذاء متنوع ومتوازن",
-        "199 درهماً · التوصيل مجاني · الدفع عند الاستلام",
+        "299 درهماً · التوصيل مجاني · الدفع عند الاستلام",
       ],
       valueProps: ["علبة 250 غ", "كولاجين بحري", "حركة يومية", "الدفع عند الاستلام"],
       problem: "العناية الخارجية لا تقول كل شيء عن الروتين. يمكن أن تُضاف حركة داخلية، بشرط أن تكون واضحة: ما هو، وكيف يُحضَّر، وما الذي ليس هو. هكذا يُقدَّم الكولاجين البحري.",
@@ -645,7 +645,7 @@ export const productCopy = {
         { value: "250 غ", label: "علبة" },
         { value: "5 غ", label: "ملعقة" },
         { value: "1×", label: "في اليوم" },
-        { value: "199", label: "درهماً · توصيل مجاني" },
+        { value: "299", label: "درهماً · توصيل مجاني" },
       ],
       results: [
         { when: "خلال الاستعمال", text: "الحركة يومية: ملعقة من 5 غ، تُذاب في كأس ماء أو عصير. النتائج تختلف من شخص إلى آخر." },
@@ -663,7 +663,7 @@ export const productCopy = {
           { title: "مرة في اليوم", body: "المكمّل لا يغني عن غذاء متنوع." },
         ],
         tip: "يُحفظ بعيداً عن متناول الأطفال. لا تتجاوزي الجرعة اليومية الموصى بها. استشيري طبيباً في حال الحمل أو الرضاعة أو العلاج.",
-        ritualLine: "دورة الشهرين علبتان بـ 299 درهماً. ثنائي التوهج يجمع الكولاجين مع عناية من اختيارك بـ 349 درهماً.",
+        ritualLine: "دورة الشهرين علبتان بـ 449 درهماً. ثنائي التوهج يجمع الكولاجين مع عناية من اختيارك بـ 399 درهماً.",
       },
       expert: {
         name: "لمسة توهج",
@@ -671,7 +671,7 @@ export const productCopy = {
         quote: "المكمّل يطمئن حين يصرّح بطبيعته وجرعته وحدّه: إنه ليس دواء.",
       },
       benefits: [
-        { title: "حركة يمكن اتباعها", body: "علبة 250 غ، ملعقة من 5 غ، كأس ماء أو عصير، مرة في اليوم. الشكل مقروء. ودورة الشهرين تواصل الحركة بـ 299 درهماً.", imageLabel: "الكولاجين البحري" },
+        { title: "حركة يمكن اتباعها", body: "علبة 250 غ، ملعقة من 5 غ، كأس ماء أو عصير، مرة في اليوم. الشكل مقروء. ودورة الشهرين تواصل الحركة بـ 449 درهماً.", imageLabel: "الكولاجين البحري" },
         { title: "الذكر جزء من العناية", body: legalAr, imageLabel: "الكولاجين البحري" },
       ],
       science: [
@@ -686,17 +686,17 @@ export const productCopy = {
       ],
       specs: [
         { label: "المحتوى", value: "250 غ" },
-        { label: "السعر", value: "199 درهماً · التوصيل مجاني" },
+        { label: "السعر", value: "299 درهماً · التوصيل مجاني" },
         { label: "الدفع", value: "عند الاستلام" },
       ],
       faq: [
         { q: "كيف أتناوله؟", a: "أذيبي ملعقة واحدة من 5 غ في كأس ماء أو عصير، مرة في اليوم، من دون زيادة الجرعة." },
         { q: "هل هو دواء؟", a: legalAr },
-        { q: "هل يمكن دورة لشهرين؟", a: "نعم. علبتان من 250 غ، 299 درهماً، والتوصيل مجاني." },
+        { q: "هل يمكن دورة لشهرين؟", a: "نعم. علبتان من 250 غ، 449 درهماً، والتوصيل مجاني." },
         { q: "كيف أدفع؟", a: "الدفع عند الاستلام. التوصيل مجاني." },
       ],
       metaTitle: "الكولاجين البحري — جمال من الداخل",
-      metaDescription: "مكمّل غذائي مسحوق أساسه الكولاجين البحري، علبة 250 غ، 199 درهماً. التوصيل مجاني. هذا المنتج ليس دواء.",
+      metaDescription: "مكمّل غذائي مسحوق أساسه الكولاجين البحري، علبة 250 غ، 299 درهماً. التوصيل مجاني. هذا المنتج ليس دواء.",
     },
   },
 };

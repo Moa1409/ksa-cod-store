@@ -3,24 +3,26 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # Server-side catalog + pricing — never trust client totals.
-# SKUs SpaceSeller : masque-cheveux, niacinamide, eclat-zone-intime, collagen-marin.
-# Packs : duo glow 349, duo soins 379, cure collagène 299, rituel 499.
-# packSku vide tant que My Packs n'est pas créé — le détail part dans la note.
+# Store slugs stay stable. SpaceSeller SKUs: masque-cheveux, niacinamide,
+# eclat-zone-intime, collagen-prodre. `collagen-marin` is the store URL slug
+# and a different SpaceSeller item (30 capsules).
+# Packs: duo glow 399, duo soins 379, cure collagène 449, rituel 499.
 
 CARE_SKUS = ("masque-cheveux", "niacinamide", "eclat-zone-intime")
-COLLAGEN_SKU = "collagen-marin"
+COLLAGEN_SLUG = "collagen-marin"
+COLLAGEN_SKU = "collagen-prodre"
 
 PRODUCT_PRICES: dict[str, float] = {
     "masque-cheveux": 249.0,
     "niacinamide": 239.0,
     "eclat-zone-intime": 239.0,
-    "collagen-marin": 199.0,
+    "collagen-marin": 299.0,
 }
 
 PACKS: dict[str, dict] = {
     "duo-glow": {
         "name": "Duo Glow Intérieur & Extérieur",
-        "price": 349.0,
+        "price": 399.0,
         "packSku": "",
     },
     "duo-soins": {
@@ -30,7 +32,7 @@ PACKS: dict[str, dict] = {
     },
     "cure-collagene": {
         "name": "Cure Collagène 2 Mois",
-        "price": 299.0,
+        "price": 449.0,
         "packSku": "",
     },
     "rituel-complet": {
@@ -38,6 +40,39 @@ PACKS: dict[str, dict] = {
         "price": 499.0,
         "packSku": "",
     },
+}
+
+PACK_SKUS: dict[str, str] = {
+    "masque-cheveux+masque-cheveux": "pack-lamsa-ds-mask-x2",
+    "masque-cheveux+niacinamide": "pack-lamsa-duo-soins-masque-serum",
+    "eclat-zone-intime+masque-cheveux": "pack-lamsa-ds-mask-cream",
+    "niacinamide+niacinamide": "pack-lamsa-ds-serum-x2",
+    "eclat-zone-intime+niacinamide": "pack-lamsa-ds-serum-cream",
+    "eclat-zone-intime+eclat-zone-intime": "pack-lamsa-ds-cream-x2",
+    "collagen-marin+masque-cheveux": "pack-lamsa-dg-mask-collagen",
+    "collagen-marin+niacinamide": "pack-lamsa-dg-serum-collagen",
+    "collagen-marin+eclat-zone-intime": "pack-lamsa-dg-cream-collagen",
+    "collagen-marin+collagen-marin": "pack-lamsa-cure-collagen-x2",
+    "masque-cheveux+masque-cheveux+masque-cheveux": "pack-lamsa-r-mask-x3",
+    "niacinamide+niacinamide+niacinamide": "pack-lamsa-r-serum-x3",
+    "eclat-zone-intime+eclat-zone-intime+eclat-zone-intime": "pack-lamsa-r-cream-x3",
+    "collagen-marin+collagen-marin+collagen-marin": "pack-lamsa-r-collagen-x3",
+    "masque-cheveux+masque-cheveux+niacinamide": "pack-lamsa-r-mask-x2-serum",
+    "eclat-zone-intime+masque-cheveux+masque-cheveux": "pack-lamsa-r-mask-x2-cream",
+    "collagen-marin+masque-cheveux+masque-cheveux": "pack-lamsa-r-mask-x2-collagen",
+    "masque-cheveux+niacinamide+niacinamide": "pack-lamsa-r-serum-x2-mask",
+    "eclat-zone-intime+niacinamide+niacinamide": "pack-lamsa-r-serum-x2-cream",
+    "collagen-marin+niacinamide+niacinamide": "pack-lamsa-r-serum-x2-collagen",
+    "eclat-zone-intime+eclat-zone-intime+masque-cheveux": "pack-lamsa-r-cream-x2-mask",
+    "eclat-zone-intime+eclat-zone-intime+niacinamide": "pack-lamsa-r-cream-x2-serum",
+    "collagen-marin+eclat-zone-intime+eclat-zone-intime": "pack-lamsa-r-cream-x2-collagen",
+    "collagen-marin+collagen-marin+masque-cheveux": "pack-lamsa-r-collagen-x2-mask",
+    "collagen-marin+collagen-marin+niacinamide": "pack-lamsa-r-collagen-x2-serum",
+    "collagen-marin+collagen-marin+eclat-zone-intime": "pack-lamsa-r-collagen-x2-cream",
+    "eclat-zone-intime+masque-cheveux+niacinamide": "pack-lamsa-r-mask-serum-cream",
+    "collagen-marin+masque-cheveux+niacinamide": "pack-lamsa-r-mask-serum-collagen",
+    "collagen-marin+eclat-zone-intime+masque-cheveux": "pack-lamsa-r-mask-cream-collagen",
+    "collagen-marin+eclat-zone-intime+niacinamide": "pack-lamsa-r-serum-cream-collagen",
 }
 
 CURRENCY = "MAD"
@@ -61,7 +96,7 @@ CATALOG: dict[str, dict] = {
     "collagen-marin": {
         "slug": "collagen-marin",
         "name": "Collagène Marin — Beauté Intérieure",
-        "sku": "collagen-marin",
+        "sku": "collagen-prodre",
     },
 }
 
@@ -106,13 +141,17 @@ def _expand_units(lines: list[CartLine]) -> list[str]:
     return units
 
 
+def combination_key(slugs: list[str]) -> str:
+    return "+".join(sorted(slugs))
+
+
 def msrp_total(lines: list[CartLine]) -> float:
     return sum(product_price(line.slug) * line.qty for line in lines)
 
 
 def _pack_for_units(units: list[str]) -> str | None:
     count = len(units)
-    collagen = sum(1 for slug in units if slug == COLLAGEN_SKU)
+    collagen = sum(1 for slug in units if slug == COLLAGEN_SLUG)
     cares = sum(1 for slug in units if slug in CARE_SKUS)
     if count == 2 and collagen == 2:
         return "cure-collagene"
@@ -156,16 +195,19 @@ def resolve_offer(lines: list[CartLine]) -> ResolvedOffer:
     pack = PACKS[pack_id]
     names = " + ".join(product_name(slug) for slug in units)
     note = f"{pack['name']} : {names}"
+    pack_sku = PACK_SKUS.get(combination_key(units), "")
+    if pack_sku:
+        return ResolvedOffer(pack_id, float(pack["price"]), note, pack_sku, 1)
+
     if pack_id == "cure-collagene":
         return ResolvedOffer(pack_id, float(pack["price"]), note, COLLAGEN_SKU, 2)
 
-    pack_sku = str(pack.get("packSku") or "")
     return ResolvedOffer(
         pack_id,
         float(pack["price"]),
         note,
-        pack_sku or product_sku(units[0]),
-        1 if pack_sku else len(units),
+        product_sku(units[0]),
+        len(units),
     )
 
 

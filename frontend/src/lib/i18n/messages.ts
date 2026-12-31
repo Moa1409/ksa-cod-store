@@ -134,10 +134,10 @@ const fr = {
     add: "Ajouter le pack",
     note: "La remise s'applique uniquement aux packs. Livraison offerte.",
     items: {
-      "duo-glow": { name: "Duo Glow Intérieur & Extérieur", composition: "1 soin au choix + Collagène Marin", savings: "Jusqu'à -99 DH" },
-      "duo-soins": { name: "Duo Soins au Choix", composition: "2 soins au choix", savings: "Jusqu'à -109 DH" },
-      "cure-collagene": { name: "Cure Collagène 2 Mois", composition: "2 × Collagène Marin (250 g)", savings: "-99 DH" },
-      "rituel-complet": { name: "Rituel Complet Lamsa Glow", composition: "3 produits au choix dans la gamme", savings: "Jusqu'à -228 DH" },
+      "duo-glow": { name: "Duo Glow Intérieur & Extérieur", composition: "1 soin au choix + Collagène Marin", savings: "Jusqu'à -149 DH" },
+      "duo-soins": { name: "Duo Soins au Choix", composition: "2 soins au choix", savings: "Jusqu'à -119 DH" },
+      "cure-collagene": { name: "Cure Collagène 2 Mois", composition: "2 × Collagène Marin (250 g)", savings: "-149 DH" },
+      "rituel-complet": { name: "Rituel Complet Lamsa Glow", composition: "3 produits au choix dans la gamme", savings: "Jusqu'à -398 DH" },
     },
   },
   buy: {
@@ -343,7 +343,7 @@ const fr = {
     offerTitle: "Une routine plus complète, un tarif à part",
     offerSub: "La remise concerne uniquement les packs. Le prix unitaire reste affiché sur chaque soin.",
     tiers: [
-      { t: "Duo Glow", p: "349 DH", note: "1 soin au choix + collagène marin" },
+      { t: "Duo Glow", p: "399 DH", note: "1 soin au choix + collagène marin" },
       { t: "Duo Soins", p: "379 DH", note: "2 soins au choix" },
       { t: "Rituel Complet", p: "499 DH", note: "3 produits au choix" },
     ],
@@ -353,7 +353,7 @@ const fr = {
     faqEyebrow: "Avant de confirmer",
     faqTitle: "Quelques réponses",
     faq: [
-      { q: "Comment fonctionnent les packs ?", a: "Duo Glow 349 DH, Duo Soins 379 DH, Cure Collagène 299 DH, Rituel Complet 499 DH. La livraison est offerte." },
+      { q: "Comment fonctionnent les packs ?", a: "Duo Glow 399 DH, Duo Soins 379 DH, Cure Collagène 449 DH, Rituel Complet 499 DH. La livraison est offerte." },
       { q: "Puis-je choisir mes soins ?", a: "Oui. Les packs indiquent quels soins vous pouvez choisir." },
       { q: "Quand dois-je payer ?", a: "À la livraison uniquement. Vous vérifiez la commande auprès du livreur, puis vous payez — sans virement préalable." },
     ],
@@ -675,10 +675,10 @@ const en: typeof fr = {
     add: "Add the pack",
     note: "The saving applies only to packs. Delivery is free.",
     items: {
-      "duo-glow": { name: "Inner & Outer Glow Duo", composition: "1 care of your choice + Marine Collagen", savings: "Up to 99 DH off" },
-      "duo-soins": { name: "Two Cares of Your Choice", composition: "2 cares of your choice", savings: "Up to 109 DH off" },
-      "cure-collagene": { name: "Two-Month Collagen Course", composition: "2 × Marine Collagen (250 g)", savings: "99 DH off" },
-      "rituel-complet": { name: "Complete Lamsa Glow Ritual", composition: "3 products of your choice", savings: "Up to 228 DH off" },
+      "duo-glow": { name: "Inner & Outer Glow Duo", composition: "1 care of your choice + Marine Collagen", savings: "Up to 149 DH off" },
+      "duo-soins": { name: "Two Cares of Your Choice", composition: "2 cares of your choice", savings: "Up to 119 DH off" },
+      "cure-collagene": { name: "Two-Month Collagen Course", composition: "2 × Marine Collagen (250 g)", savings: "149 DH off" },
+      "rituel-complet": { name: "Complete Lamsa Glow Ritual", composition: "3 products of your choice", savings: "Up to 398 DH off" },
     },
   },
   buy: {
@@ -871,7 +871,7 @@ const en: typeof fr = {
     offerTitle: "A fuller routine, a separate price",
     offerSub: "The saving applies only to packs. The unit price stays visible on each care.",
     tiers: [
-      { t: "Glow Duo", p: "349 DH", note: "1 care of your choice + marine collagen" },
+      { t: "Glow Duo", p: "399 DH", note: "1 care of your choice + marine collagen" },
       { t: "Two Cares", p: "379 DH", note: "2 cares of your choice" },
       { t: "Complete Ritual", p: "499 DH", note: "3 products of your choice" },
     ],
@@ -881,7 +881,7 @@ const en: typeof fr = {
     faqEyebrow: "Before you confirm",
     faqTitle: "A few answers",
     faq: [
-      { q: "How do the packs work?", a: "Glow Duo 349 DH, Two Cares 379 DH, Collagen Course 299 DH, Complete Ritual 499 DH. Delivery is free." },
+      { q: "How do the packs work?", a: "Glow Duo 399 DH, Two Cares 379 DH, Collagen Course 449 DH, Complete Ritual 499 DH. Delivery is free." },
       { q: "Can I choose my cares?", a: "Yes. Each pack says which cares you can choose." },
       { q: "When do I pay?", a: "On delivery only. You check the order with the courier, then you pay. No advance transfer." },
     ],
@@ -1178,10 +1178,10 @@ const ar: typeof fr = {
     add: "أضيفي الباقة",
     note: "التوفير يخص الباقات فقط. التوصيل مجاني.",
     items: {
-      "duo-glow": { name: "ثنائي التوهج من الداخل والخارج", composition: "عناية من اختيارك + الكولاجين البحري", savings: "حتى 99 درهماً أقل" },
-      "duo-soins": { name: "عنايتان من اختيارك", composition: "عنايتان من اختيارك", savings: "حتى 109 دراهم أقل" },
-      "cure-collagene": { name: "دورة الكولاجين لشهرين", composition: "2 × كولاجين بحري (250 غ)", savings: "99 درهماً أقل" },
-      "rituel-complet": { name: "روتين لمسة توهج الكامل", composition: "3 منتجات من اختيارك", savings: "حتى 228 درهماً أقل" },
+      "duo-glow": { name: "ثنائي التوهج من الداخل والخارج", composition: "عناية من اختيارك + الكولاجين البحري", savings: "حتى 149 درهماً أقل" },
+      "duo-soins": { name: "عنايتان من اختيارك", composition: "عنايتان من اختيارك", savings: "حتى 119 درهماً أقل" },
+      "cure-collagene": { name: "دورة الكولاجين لشهرين", composition: "2 × كولاجين بحري (250 غ)", savings: "149 درهماً أقل" },
+      "rituel-complet": { name: "روتين لمسة توهج الكامل", composition: "3 منتجات من اختيارك", savings: "حتى 398 درهماً أقل" },
     },
   },
   buy: {
@@ -1374,7 +1374,7 @@ const ar: typeof fr = {
     offerTitle: "روتين أكمل، وسعر مستقل",
     offerSub: "التوفير يخص الباقات فقط. سعر القطعة يبقى ظاهراً على كل عناية.",
     tiers: [
-      { t: "ثنائي التوهج", p: "349 درهماً", note: "عناية من اختيارك + كولاجين بحري" },
+      { t: "ثنائي التوهج", p: "399 درهماً", note: "عناية من اختيارك + كولاجين بحري" },
       { t: "عنايتان", p: "379 درهماً", note: "عنايتان من اختيارك" },
       { t: "الروتين الكامل", p: "499 درهماً", note: "3 منتجات من اختيارك" },
     ],
@@ -1384,7 +1384,7 @@ const ar: typeof fr = {
     faqEyebrow: "قبل أن تؤكدي",
     faqTitle: "بعض الأجوبة",
     faq: [
-      { q: "كيف تعمل الباقات؟", a: "ثنائي التوهج 349 درهماً، عنايتان 379 درهماً، دورة الكولاجين 299 درهماً، الروتين الكامل 499 درهماً. التوصيل مجاني." },
+      { q: "كيف تعمل الباقات؟", a: "ثنائي التوهج 399 درهماً، عنايتان 379 درهماً، دورة الكولاجين 449 درهماً، الروتين الكامل 499 درهماً. التوصيل مجاني." },
       { q: "هل أختار عناياتي؟", a: "نعم. كل باقة تبيّن العنايات التي يمكنك اختيارها." },
       { q: "متى أدفع؟", a: "عند الاستلام فقط. تتفقدين الطلب مع المندوب ثم تدفعين. بلا تحويل مسبق." },
     ],

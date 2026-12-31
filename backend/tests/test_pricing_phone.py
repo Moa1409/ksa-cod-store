@@ -7,7 +7,7 @@ def test_unit_prices():
     assert product_price("masque-cheveux") == 249
     assert product_price("niacinamide") == 239
     assert product_price("eclat-zone-intime") == 239
-    assert product_price("collagen-marin") == 199
+    assert product_price("collagen-marin") == 299
     assert cart_subtotal([CartLine(slug="masque-cheveux", qty=1)]) == 249
 
 
@@ -15,20 +15,27 @@ def test_pack_prices():
     assert cart_subtotal([
         CartLine(slug="masque-cheveux", qty=1),
         CartLine(slug="collagen-marin", qty=1),
-    ]) == 349
+    ]) == 399
     assert cart_subtotal([
         CartLine(slug="masque-cheveux", qty=1),
         CartLine(slug="niacinamide", qty=1),
     ]) == 379
-    assert cart_subtotal([CartLine(slug="collagen-marin", qty=2)]) == 299
+    assert cart_subtotal([CartLine(slug="collagen-marin", qty=2)]) == 449
     assert cart_subtotal([
         CartLine(slug="masque-cheveux", qty=1),
         CartLine(slug="niacinamide", qty=1),
         CartLine(slug="collagen-marin", qty=1),
     ]) == 499
     offer = resolve_offer([CartLine(slug="collagen-marin", qty=2)])
-    assert offer.sku == "collagen-marin"
-    assert offer.qte == 2
+    assert offer.sku == "pack-lamsa-cure-collagen-x2"
+    assert offer.qte == 1
+    cream_duo = resolve_offer([
+        CartLine(slug="masque-cheveux", qty=1),
+        CartLine(slug="eclat-zone-intime", qty=1),
+    ])
+    assert cream_duo.sku == "pack-lamsa-ds-mask-cream"
+    assert cream_duo.qte == 1
+    assert resolve_offer([CartLine(slug="collagen-marin", qty=1)]).sku == "collagen-prodre"
 
 
 def test_phone_normalize_valid():

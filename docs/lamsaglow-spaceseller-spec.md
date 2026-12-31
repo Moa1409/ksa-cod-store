@@ -22,7 +22,7 @@
 | 1 | **Masque Capillaire Réparateur** | `masque-cheveux` | Pot | **249 DH** | `PLACEHOLDER_MASQUE_CHEVEUX` |
 | 2 | **Sérum Éclat Niacinamide** | `niacinamide` | Flacon 50 ml *(mettre en avant le format généreux 50 ml)* | **239 DH** | `PLACEHOLDER_NIACINAMIDE` |
 | 3 | **Crème Éclat Zones Délicates** | `eclat-zone-intime` | Tube / Crème *(wording sobre : aisselles, coudes, genoux, maillot)* | **239 DH** | `PLACEHOLDER_ZONES_DELICATES` |
-| 4 | **Collagène Marin — Beauté Intérieure** | `collagen-marin` | 30 gélules | **199 DH** | `PLACEHOLDER_COLLAGENE_MARIN` |
+| 4 | **Collagène Marin — Beauté Intérieure** | `collagen-prodre` | Pot 250 g | **299 DH** | `PLACEHOLDER_COLLAGENE_MARIN` |
 
 ### Mentions & Conformité obligatoires
 - **Crème Éclat Zones Délicates** : utiliser un wording élégant et conforme aux politiques Meta/TikTok (*« soin unifiant et apaisant pour zones sensibles et de frottement : aisselles, coudes, genoux, maillot »*). Aucune promesse médicale.
@@ -36,10 +36,10 @@ Afficher des offres de packs propres et transparentes (remise réservée aux pac
 
 | Pack | Composition | Prix Pack (livraison offerte) | Économie affichée | SKU / Mapping SpaceSeller |
 | :--- | :--- | :---: | :---: | :--- |
-| **Duo Glow Intérieur & Extérieur** | 1 soin au choix (`masque-cheveux`, `niacinamide` ou `eclat-zone-intime`) + `collagen-marin` | **349 DH** | Jusqu'à -99 DH | Configurable via SKU Pack (`My Packs`) ou détail dans `note` |
-| **Duo Soins au Choix** | 2 soins au choix parmi `masque-cheveux`, `niacinamide`, `eclat-zone-intime` | **379 DH** | Jusqu'à -109 DH | Configurable via SKU Pack (`My Packs`) |
-| **Cure Collagène 2 Mois** | 2 × `collagen-marin` (60 gélules) | **299 DH** | -99 DH | `sku: collagen-marin`, `qte: 2`, `price: 299` |
-| **Rituel Complet Lamsa Glow** | 3 produits au choix dans la gamme | **499 DH** | Jusqu'à -228 DH | Configurable via SKU Pack (`My Packs`) |
+| **Duo Glow Intérieur & Extérieur** | 1 soin au choix (`masque-cheveux`, `niacinamide` ou `eclat-zone-intime`) + collagène | **399 DH** | Jusqu'à -149 DH | Un SKU pack par combinaison, voir `PACK_SKUS` |
+| **Duo Soins au Choix** | 2 soins au choix parmi `masque-cheveux`, `niacinamide`, `eclat-zone-intime` | **379 DH** | Jusqu'à -119 DH | Un SKU pack par combinaison, y compris deux fois le même soin |
+| **Cure Collagène 2 Mois** | 2 pots de collagène | **449 DH** | -149 DH | `pack-lamsa-cure-collagen-x2`, `qte: 1` |
+| **Rituel Complet Lamsa Glow** | 3 produits au choix dans la gamme | **499 DH** | Jusqu'à -398 DH | Un SKU pack par combinaison |
 
 - Mettre un sélecteur de pack clair et fluide sur chaque fiche produit et sur la page d'accueil (afficher le prix unitaire visible sur chaque carte produit de la grille).
 - Prévoir un champ `packSku` facilement éditable dans le fichier de configuration dès que les SKUs exacts des packs seront créés dans SpaceSeller (`My Packs`).
@@ -55,7 +55,7 @@ SpaceSeller synchronise automatiquement les commandes depuis un **Google Sheet**
 2. `full_name` — Nom complet de la cliente
 3. `phone` — Téléphone marocain nettoyé (10 chiffres commençant par `06` ou `07`)
 4. `address` — Ville + adresse complète de livraison
-5. `sku` — SKU exact SpaceSeller (`masque-cheveux`, `niacinamide`, `eclat-zone-intime`, `collagen-marin`, ou SKU du pack)
+5. `sku` — SKU exact SpaceSeller (`masque-cheveux`, `niacinamide`, `eclat-zone-intime`, `collagen-prodre`, ou SKU du pack)
 6. `qte` — Quantité (entier, ex. `1` ou `2`)
 7. `price` — Montant total COD à encaisser en DH (nombre, ex. `349`)
 8. `note` — Détails utiles pour la confirmation (ex. nom du pack et choix des produits)

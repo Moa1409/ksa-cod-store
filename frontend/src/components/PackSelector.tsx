@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CARE_SKUS, COLLAGEN_SKU, packs, type PackId } from "@/data/products";
+import { CARE_SKUS, COLLAGEN_SLUG, packs, type PackId } from "@/data/products";
 import { Media } from "@/components/Media";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
@@ -21,21 +21,21 @@ export function PackSelector({ currentSlug }: { currentSlug?: string }) {
   const bySlug = useMemo(() => Object.fromEntries(catalog.map((p) => [p.slug, p])), [catalog]);
 
   const [packId, setPackId] = useState<PackId>(
-    currentSlug === COLLAGEN_SKU ? "cure-collagene" : "duo-glow",
+    currentSlug === COLLAGEN_SLUG ? "cure-collagene" : "duo-glow",
   );
   const [careA, setCareA] = useState(defaultCare(currentSlug));
   const [careB, setCareB] = useState<string>(CARE_SKUS[1]);
   const [ritual, setRitual] = useState<string[]>([
     currentSlug || CARE_SKUS[0],
-    COLLAGEN_SKU,
+    COLLAGEN_SLUG,
     CARE_SKUS[1],
   ]);
 
   function addPack() {
     const lines: { slug: string; qty: number }[] = [];
-    if (packId === "cure-collagene") lines.push({ slug: COLLAGEN_SKU, qty: 2 });
+    if (packId === "cure-collagene") lines.push({ slug: COLLAGEN_SLUG, qty: 2 });
     if (packId === "duo-glow") {
-      lines.push({ slug: careA, qty: 1 }, { slug: COLLAGEN_SKU, qty: 1 });
+      lines.push({ slug: careA, qty: 1 }, { slug: COLLAGEN_SLUG, qty: 1 });
     }
     if (packId === "duo-soins") {
       if (careA === careB) lines.push({ slug: careA, qty: 2 });
@@ -59,8 +59,8 @@ export function PackSelector({ currentSlug }: { currentSlug?: string }) {
   const selected = packs.find((pack) => pack.id === packId) || packs[0];
 
   function slugsFor(id: PackId): string[] {
-    if (id === "cure-collagene") return [COLLAGEN_SKU];
-    if (id === "duo-glow") return [careA, COLLAGEN_SKU];
+    if (id === "cure-collagene") return [COLLAGEN_SLUG];
+    if (id === "duo-glow") return [careA, COLLAGEN_SLUG];
     if (id === "duo-soins") return careA === careB ? [careA] : [careA, careB];
     return [...new Set(ritual)];
   }

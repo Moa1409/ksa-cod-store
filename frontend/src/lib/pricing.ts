@@ -4,10 +4,13 @@
 import {
   CARE_SKUS,
   COLLAGEN_SKU,
+  COLLAGEN_SLUG,
+  PACK_SKUS,
   catalogBySlug,
+  combinationKey,
   packsById,
   type PackId,
-  type ProductSku,
+  type ProductSlug,
 } from "@/data/products";
 
 export const PRODUCT_PRICES: Record<string, number> = Object.fromEntries(
@@ -56,7 +59,7 @@ export function msrpTotal(lines: CartLine[]): number {
 
 function packForUnits(units: string[]): PackId | null {
   const count = units.length;
-  const collagen = units.filter((slug) => slug === COLLAGEN_SKU).length;
+  const collagen = units.filter((slug) => slug === COLLAGEN_SLUG).length;
   const cares = units.filter(isCare).length;
   if (count === 2 && collagen === 2) return "cure-collagene";
   if (count === 2 && cares === 2) return "duo-soins";
@@ -98,16 +101,29 @@ export function resolveOffer(lines: CartLine[]): ResolvedOffer {
       packId: null,
       total,
       savings: 0,
-      label: catalogBySlug[slug as ProductSku]?.name || slug,
-      note: catalogBySlug[slug as ProductSku]?.name || slug,
-      sku: catalogBySlug[slug as ProductSku]?.sku || slug,
+      label: catalogBySlug[slug as ProductSlug]?.name || slug,
+      note: catalogBySlug[slug as ProductSlug]?.name || slug,
+      sku: catalogBySlug[slug as ProductSlug]?.sku || slug,
       qte: qty,
     };
   }
 
   const pack = packsById[packId];
-  const names = units.map((slug) => catalogBySlug[slug as ProductSku]?.name || slug);
+  const names = units.map((slug) => catalogBySlug[slug as ProductSlug]?.name || slug);
   const note = `${pack.name} : ${names.join(" + ")}`;
+  const packSku = PACK_SKUS[combinationKey(units)] || "";
+
+  if (packSku) {
+    return {
+      packId,
+      total: pack.price,
+      savings: Math.max(0, msrp - pack.price),
+      label: pack.name,
+      note,
+      sku: packSku,
+      qte: 1,
+    };
+  }
 
   if (packId === "cure-collagene") {
     return {
@@ -127,8 +143,8 @@ export function resolveOffer(lines: CartLine[]): ResolvedOffer {
     savings: Math.max(0, msrp - pack.price),
     label: pack.name,
     note,
-    sku: pack.packSku || units[0],
-    qte: pack.packSku ? 1 : units.length,
+    sku: catalogBySlug[units[0] as ProductSlug]?.sku || units[0],
+    qte: units.length,
   };
 }
 
@@ -160,7 +176,7 @@ export function offersForProduct(slug: string): { id: string; label: string; tot
   const offers: { id: string; label: string; total: number; savings?: number }[] = [
     { id: "unit", label: "À l'unité", total: unit },
   ];
-  if (slug === COLLAGEN_SKU) {
+  if (slug === COLLAGEN_SLUG) {
     offers.push({
       id: "cure-collagene",
       label: packsById["cure-collagene"].name,
@@ -177,7 +193,7 @@ export function offersForProduct(slug: string): { id: string; label: string; tot
       id: "duo-glow",
       label: packsById["duo-glow"].name,
       total: PACK_DUO_GLOW,
-      savings: Math.max(0, unit + productPrice(COLLAGEN_SKU) - PACK_DUO_GLOW),
+      savings: Math.max(0, unit + productPrice(COLLAGEN_SLUG) - PACK_DUO_GLOW),
     });
     offers.push({
       id: "duo-soins",

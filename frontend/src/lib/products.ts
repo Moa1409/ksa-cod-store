@@ -505,7 +505,7 @@ const copy: Record<
       "Collagène marin hydrolysé, pot de 250 g",
       "Complément alimentaire, pas un médicament",
       "Ne se substitue pas à une alimentation variée et équilibrée",
-      "199 DH · livraison offerte · paiement à la livraison",
+      "299 DH · livraison offerte · paiement à la livraison",
     ],
     valueProps: ["Pot 250 g", "Collagène marin", "Geste quotidien", "Paiement à la livraison"],
     problem:
@@ -519,7 +519,7 @@ const copy: Record<
       { value: "250 g", label: "pot" },
       { value: "5 g", label: "cuillère" },
       { value: "1×", label: "par jour" },
-      { value: "199 DH", label: "livraison offerte" },
+      { value: "299 DH", label: "livraison offerte" },
     ],
     results: [
       {
@@ -543,7 +543,7 @@ const copy: Record<
         { title: "Une fois par jour", body: "Le complément ne se substitue pas à une alimentation variée." },
       ],
       tip: "Tenir hors de portée des enfants. Ne pas dépasser la dose journalière recommandée. Demandez l'avis d'un médecin en cas de grossesse, d'allaitement ou de traitement.",
-      ritualLine: "La cure de 2 mois réunit deux pots à 299 DH. Le Duo Glow associe le collagène à un soin au choix, à 349 DH.",
+      ritualLine: "La cure de 2 mois réunit deux pots à 449 DH. Le Duo Glow associe le collagène à un soin au choix, à 399 DH.",
     },
     expert: {
       name: "Lamsa Glow",
@@ -553,7 +553,7 @@ const copy: Record<
     benefits: [
       {
         title: "Un geste que l'on peut suivre",
-        body: "Un pot de 250 g, une cuillère de 5 g, un verre d'eau ou de jus, une fois par jour. Le format est lisible. La cure de 2 mois prolonge le geste à 299 DH.",
+        body: "Un pot de 250 g, une cuillère de 5 g, un verre d'eau ou de jus, une fois par jour. Le format est lisible. La cure de 2 mois prolonge le geste à 449 DH.",
         imageLabel: "Collagène Marin",
         image: "/images/products/collagen-marin-preparation.jpg",
         imageAspect: "portrait",
@@ -591,7 +591,7 @@ const copy: Record<
     certificates: [],
     specs: [
       { label: "Contenance", value: "250 g" },
-      { label: "Prix", value: "199 DH · livraison offerte" },
+      { label: "Prix", value: "299 DH · livraison offerte" },
       { label: "Paiement", value: "À la livraison" },
     ],
     faq: [
@@ -600,14 +600,14 @@ const copy: Record<
         q: "Est-ce un médicament ?",
         a: "Non. C'est un complément alimentaire. Il ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
       },
-      { q: "Puis-je prendre une cure de 2 mois ?", a: "Oui. Deux pots de 250 g, 299 DH, livraison offerte." },
+      { q: "Puis-je prendre une cure de 2 mois ?", a: "Oui. Deux pots de 250 g, 449 DH, livraison offerte." },
       { q: "Comment payer ?", a: "Paiement à la livraison. La livraison est offerte." },
     ],
     reviews: [],
     crossSell: ["masque-cheveux", "niacinamide"],
     metaTitle: "Collagène Marin — Beauté Intérieure",
     metaDescription:
-      "Complément alimentaire en poudre à base de collagène marin, pot de 250 g, 199 DH. Livraison offerte. Ce produit n'est pas un médicament.",
+      "Complément alimentaire en poudre à base de collagène marin, pot de 250 g, 299 DH. Livraison offerte. Ce produit n'est pas un médicament.",
     legalNotice:
       "Complément alimentaire à base de collagène marin. Ne se substitue pas à une alimentation variée et équilibrée. Ce produit n'est pas un médicament. Tenir hors de portée des enfants.",
   },
